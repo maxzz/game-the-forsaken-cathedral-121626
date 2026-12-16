@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "knight_attack_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_attack_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 436,
+    "image": "attack_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 288,
+      "y": 472
+    },
+    "alignMode": "feet",
+    "qa": {
+      "pass": false,
+      "maxFeetDriftPx": 106,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 492,
+          "contactX": 182.5,
+          "contactSpan": 4,
+          "appliedDx": 26,
+          "appliedDy": -20,
+          "driftX": -105.9,
+          "driftY": 20
+        },
+        {
+          "frame": 1,
+          "groundY": 473,
+          "contactX": 294,
+          "contactSpan": 5,
+          "appliedDx": -6,
+          "appliedDy": -1,
+          "driftX": 5.6,
+          "driftY": 1
+        },
+        {
+          "frame": 2,
+          "groundY": 472,
+          "contactX": 295.6,
+          "contactSpan": 1,
+          "appliedDx": -7,
+          "appliedDy": 0,
+          "driftX": 7.2,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 472,
+          "contactX": 295.1,
+          "contactSpan": 2,
+          "appliedDx": -7,
+          "appliedDy": 0,
+          "driftX": 6.7,
+          "driftY": 0
+        },
+        {
+          "frame": 4,
+          "groundY": 471,
+          "contactX": 291.7,
+          "contactSpan": 11,
+          "appliedDx": -3,
+          "appliedDy": 1,
+          "driftX": 3.3,
+          "driftY": -1
+        },
+        {
+          "frame": 5,
+          "groundY": 471,
+          "contactX": 290.6,
+          "contactSpan": 13,
+          "appliedDx": -2,
+          "appliedDy": 1,
+          "driftX": 2.2,
+          "driftY": -1
+        },
+        {
+          "frame": 6,
+          "groundY": 471,
+          "contactX": 289.5,
+          "contactSpan": 15,
+          "appliedDx": -1,
+          "appliedDy": 1,
+          "driftX": 1.1,
+          "driftY": -1
+        },
+        {
+          "frame": 7,
+          "groundY": 472,
+          "contactX": 289.5,
+          "contactSpan": 15,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 1.1,
+          "driftY": 0
+        },
+        {
+          "frame": 8,
+          "groundY": 471,
+          "contactX": 288.4,
+          "contactSpan": 17,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": 0,
+          "driftY": -1
+        },
+        {
+          "frame": 9,
+          "groundY": 471,
+          "contactX": 288.4,
+          "contactSpan": 18,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": 0,
+          "driftY": -1
+        },
+        {
+          "frame": 10,
+          "groundY": 471,
+          "contactX": 287.4,
+          "contactSpan": 19,
+          "appliedDx": 1,
+          "appliedDy": 1,
+          "driftX": -1,
+          "driftY": -1
+        },
+        {
+          "frame": 11,
+          "groundY": 471,
+          "contactX": 286.3,
+          "contactSpan": 21,
+          "appliedDx": 2,
+          "appliedDy": 1,
+          "driftX": -2.1,
+          "driftY": -1
+        },
+        {
+          "frame": 12,
+          "groundY": 471,
+          "contactX": 285.7,
+          "contactSpan": 22,
+          "appliedDx": 3,
+          "appliedDy": 1,
+          "driftX": -2.7,
+          "driftY": -1
+        },
+        {
+          "frame": 13,
+          "groundY": 493,
+          "contactX": 196.1,
+          "contactSpan": 29,
+          "appliedDx": 26,
+          "appliedDy": -21,
+          "driftX": -92.3,
+          "driftY": 21
+        },
+        {
+          "frame": 14,
+          "groundY": 493,
+          "contactX": 203.7,
+          "contactSpan": 35,
+          "appliedDx": 26,
+          "appliedDy": -21,
+          "driftX": -84.7,
+          "driftY": 21
+        },
+        {
+          "frame": 15,
+          "groundY": 493,
+          "contactX": 209.7,
+          "contactSpan": 37,
+          "appliedDx": 26,
+          "appliedDy": -21,
+          "driftX": -78.7,
+          "driftY": 21
+        }
+      ]
+    }
+  }
+}

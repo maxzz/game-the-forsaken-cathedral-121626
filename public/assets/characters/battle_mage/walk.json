@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "battle_mage_walk_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_walk_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 453,
+    "image": "walk_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 206,
+      "y": 489
+    },
+    "alignMode": "ground",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 90,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 490,
+          "contactX": 180.7,
+          "contactSpan": 29,
+          "appliedDx": 0,
+          "appliedDy": -1,
+          "driftX": -25.2,
+          "driftY": 1
+        },
+        {
+          "frame": 1,
+          "groundY": 494,
+          "contactX": 242.8,
+          "contactSpan": 30,
+          "appliedDx": 0,
+          "appliedDy": -5,
+          "driftX": 37,
+          "driftY": 5
+        },
+        {
+          "frame": 2,
+          "groundY": 487,
+          "contactX": 282.6,
+          "contactSpan": 47,
+          "appliedDx": 0,
+          "appliedDy": 2,
+          "driftX": 76.8,
+          "driftY": -2
+        },
+        {
+          "frame": 3,
+          "groundY": 492,
+          "contactX": 239.7,
+          "contactSpan": 33,
+          "appliedDx": 0,
+          "appliedDy": -3,
+          "driftX": 33.8,
+          "driftY": 3
+        },
+        {
+          "frame": 4,
+          "groundY": 487,
+          "contactX": 280.5,
+          "contactSpan": 52,
+          "appliedDx": 0,
+          "appliedDy": 2,
+          "driftX": 74.6,
+          "driftY": -2
+        },
+        {
+          "frame": 5,
+          "groundY": 489,
+          "contactX": 143.9,
+          "contactSpan": 25,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -61.9,
+          "driftY": 0
+        },
+        {
+          "frame": 6,
+          "groundY": 489,
+          "contactX": 157.2,
+          "contactSpan": 26,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -48.7,
+          "driftY": 0
+        },
+        {
+          "frame": 7,
+          "groundY": 489,
+          "contactX": 164.3,
+          "contactSpan": 26,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -41.5,
+          "driftY": 0
+        },
+        {
+          "frame": 8,
+          "groundY": 488,
+          "contactX": 295.8,
+          "contactSpan": 54,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": 89.9,
+          "driftY": -1
+        },
+        {
+          "frame": 9,
+          "groundY": 491,
+          "contactX": 227.8,
+          "contactSpan": 33,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 22,
+          "driftY": 2
+        },
+        {
+          "frame": 10,
+          "groundY": 491,
+          "contactX": 226.6,
+          "contactSpan": 31,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 20.8,
+          "driftY": 2
+        },
+        {
+          "frame": 11,
+          "groundY": 487,
+          "contactX": 155.7,
+          "contactSpan": 27,
+          "appliedDx": 0,
+          "appliedDy": 2,
+          "driftX": -50.1,
+          "driftY": -2
+        },
+        {
+          "frame": 12,
+          "groundY": 487,
+          "contactX": 150.6,
+          "contactSpan": 28,
+          "appliedDx": 0,
+          "appliedDy": 2,
+          "driftX": -55.2,
+          "driftY": -2
+        },
+        {
+          "frame": 13,
+          "groundY": 488,
+          "contactX": 168.3,
+          "contactSpan": 28,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": -37.5,
+          "driftY": -1
+        },
+        {
+          "frame": 14,
+          "groundY": 492,
+          "contactX": 280.3,
+          "contactSpan": 27,
+          "appliedDx": 0,
+          "appliedDy": -3,
+          "driftX": 74.5,
+          "driftY": 3
+        },
+        {
+          "frame": 15,
+          "groundY": 489,
+          "contactX": 185.1,
+          "contactSpan": 28,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -20.8,
+          "driftY": 0
+        }
+      ]
+    }
+  }
+}

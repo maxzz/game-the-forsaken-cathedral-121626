@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "boss_cave_hurt_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_hurt_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 465,
+    "image": "hurt_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 356,
+      "y": 495
+    },
+    "alignMode": "feet",
+    "qa": {
+      "pass": false,
+      "maxFeetDriftPx": 20,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 496,
+          "contactX": 361.8,
+          "contactSpan": 79,
+          "appliedDx": -6,
+          "appliedDy": -1,
+          "driftX": 6,
+          "driftY": 1
+        },
+        {
+          "frame": 1,
+          "groundY": 495,
+          "contactX": 336.3,
+          "contactSpan": 80,
+          "appliedDx": 19,
+          "appliedDy": 0,
+          "driftX": -19.4,
+          "driftY": 0
+        },
+        {
+          "frame": 2,
+          "groundY": 495,
+          "contactX": 337.5,
+          "contactSpan": 81,
+          "appliedDx": 18,
+          "appliedDy": 0,
+          "driftX": -18.3,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 495,
+          "contactX": 337.9,
+          "contactSpan": 82,
+          "appliedDx": 18,
+          "appliedDy": 0,
+          "driftX": -17.9,
+          "driftY": 0
+        },
+        {
+          "frame": 4,
+          "groundY": 495,
+          "contactX": 336.1,
+          "contactSpan": 83,
+          "appliedDx": 20,
+          "appliedDy": 0,
+          "driftX": -19.7,
+          "driftY": 0
+        },
+        {
+          "frame": 5,
+          "groundY": 495,
+          "contactX": 360.3,
+          "contactSpan": 81,
+          "appliedDx": -5,
+          "appliedDy": 0,
+          "driftX": 4.5,
+          "driftY": 0
+        },
+        {
+          "frame": 6,
+          "groundY": 495,
+          "contactX": 359.4,
+          "contactSpan": 81,
+          "appliedDx": -4,
+          "appliedDy": 0,
+          "driftX": 3.6,
+          "driftY": 0
+        },
+        {
+          "frame": 7,
+          "groundY": 495,
+          "contactX": 340.2,
+          "contactSpan": 80,
+          "appliedDx": 16,
+          "appliedDy": 0,
+          "driftX": -15.5,
+          "driftY": 0
+        },
+        {
+          "frame": 8,
+          "groundY": 495,
+          "contactX": 350.6,
+          "contactSpan": 82,
+          "appliedDx": 5,
+          "appliedDy": 0,
+          "driftX": -5.2,
+          "driftY": 0
+        },
+        {
+          "frame": 9,
+          "groundY": 495,
+          "contactX": 338.7,
+          "contactSpan": 250,
+          "appliedDx": 17,
+          "appliedDy": 0,
+          "driftX": -17.1,
+          "driftY": 0
+        },
+        {
+          "frame": 10,
+          "groundY": 495,
+          "contactX": 352.7,
+          "contactSpan": 250,
+          "appliedDx": 3,
+          "appliedDy": 0,
+          "driftX": -3.1,
+          "driftY": 0
+        },
+        {
+          "frame": 11,
+          "groundY": 495,
+          "contactX": 359.9,
+          "contactSpan": 81,
+          "appliedDx": -4,
+          "appliedDy": 0,
+          "driftX": 4.1,
+          "driftY": 0
+        },
+        {
+          "frame": 12,
+          "groundY": 495,
+          "contactX": 358.9,
+          "contactSpan": 74,
+          "appliedDx": -3,
+          "appliedDy": 0,
+          "driftX": 3.1,
+          "driftY": 0
+        },
+        {
+          "frame": 13,
+          "groundY": 495,
+          "contactX": 363.6,
+          "contactSpan": 79,
+          "appliedDx": -8,
+          "appliedDy": 0,
+          "driftX": 7.8,
+          "driftY": 0
+        },
+        {
+          "frame": 14,
+          "groundY": 495,
+          "contactX": 365.8,
+          "contactSpan": 79,
+          "appliedDx": -10,
+          "appliedDy": 0,
+          "driftX": 10,
+          "driftY": 0
+        },
+        {
+          "frame": 15,
+          "groundY": 495,
+          "contactX": 371.5,
+          "contactSpan": 81,
+          "appliedDx": -16,
+          "appliedDy": 0,
+          "driftX": 15.7,
+          "driftY": 0
+        }
+      ]
+    }
+  }
+}

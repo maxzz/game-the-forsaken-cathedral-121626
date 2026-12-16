@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "knight_walk_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "knight_walk_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 454,
+    "image": "walk_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 227,
+      "y": 490
+    },
+    "alignMode": "ground",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 71,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 489,
+          "contactX": 170.7,
+          "contactSpan": 32,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": -56.4,
+          "driftY": -1
+        },
+        {
+          "frame": 1,
+          "groundY": 492,
+          "contactX": 253.6,
+          "contactSpan": 44,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 26.5,
+          "driftY": 2
+        },
+        {
+          "frame": 2,
+          "groundY": 492,
+          "contactX": 254.2,
+          "contactSpan": 43,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 27.1,
+          "driftY": 2
+        },
+        {
+          "frame": 3,
+          "groundY": 492,
+          "contactX": 256.1,
+          "contactSpan": 43,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 29,
+          "driftY": 2
+        },
+        {
+          "frame": 4,
+          "groundY": 488,
+          "contactX": 194.4,
+          "contactSpan": 176,
+          "appliedDx": 0,
+          "appliedDy": 2,
+          "driftX": -32.7,
+          "driftY": -2
+        },
+        {
+          "frame": 5,
+          "groundY": 489,
+          "contactX": 169.3,
+          "contactSpan": 33,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": -57.9,
+          "driftY": -1
+        },
+        {
+          "frame": 6,
+          "groundY": 489,
+          "contactX": 163.1,
+          "contactSpan": 35,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": -64,
+          "driftY": -1
+        },
+        {
+          "frame": 7,
+          "groundY": 488,
+          "contactX": 298.1,
+          "contactSpan": 191,
+          "appliedDx": 0,
+          "appliedDy": 2,
+          "driftX": 71,
+          "driftY": -2
+        },
+        {
+          "frame": 8,
+          "groundY": 492,
+          "contactX": 246.1,
+          "contactSpan": 39,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 19,
+          "driftY": 2
+        },
+        {
+          "frame": 9,
+          "groundY": 491,
+          "contactX": 253.5,
+          "contactSpan": 43,
+          "appliedDx": 0,
+          "appliedDy": -1,
+          "driftX": 26.3,
+          "driftY": 1
+        },
+        {
+          "frame": 10,
+          "groundY": 484,
+          "contactX": 201.8,
+          "contactSpan": 168,
+          "appliedDx": 0,
+          "appliedDy": 6,
+          "driftX": -25.4,
+          "driftY": -6
+        },
+        {
+          "frame": 11,
+          "groundY": 485,
+          "contactX": 186.6,
+          "contactSpan": 182,
+          "appliedDx": 0,
+          "appliedDy": 5,
+          "driftX": -40.6,
+          "driftY": -5
+        },
+        {
+          "frame": 12,
+          "groundY": 486,
+          "contactX": 172,
+          "contactSpan": 177,
+          "appliedDx": 0,
+          "appliedDy": 4,
+          "driftX": -55.2,
+          "driftY": -4
+        },
+        {
+          "frame": 13,
+          "groundY": 491,
+          "contactX": 214.5,
+          "contactSpan": 40,
+          "appliedDx": 0,
+          "appliedDy": -1,
+          "driftX": -12.6,
+          "driftY": 1
+        },
+        {
+          "frame": 14,
+          "groundY": 492,
+          "contactX": 239.8,
+          "contactSpan": 39,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 12.6,
+          "driftY": 2
+        },
+        {
+          "frame": 15,
+          "groundY": 493,
+          "contactX": 270.7,
+          "contactSpan": 40,
+          "appliedDx": 0,
+          "appliedDy": -3,
+          "driftX": 43.6,
+          "driftY": 3
+        }
+      ]
+    }
+  }
+}

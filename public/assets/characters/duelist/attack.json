@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "duelist_attack_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_attack_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 372,
+    "image": "attack_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 168,
+      "y": 435
+    },
+    "alignMode": "feet",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 18,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 446,
+          "contactX": 167.3,
+          "contactSpan": 1,
+          "appliedDx": 0,
+          "appliedDy": -11,
+          "driftX": -0.4,
+          "driftY": 11
+        },
+        {
+          "frame": 1,
+          "groundY": 443,
+          "contactX": 167.7,
+          "contactSpan": 2,
+          "appliedDx": 0,
+          "appliedDy": -8,
+          "driftX": 0,
+          "driftY": 8
+        },
+        {
+          "frame": 2,
+          "groundY": 440,
+          "contactX": 167.7,
+          "contactSpan": 2,
+          "appliedDx": 0,
+          "appliedDy": -5,
+          "driftX": 0,
+          "driftY": 5
+        },
+        {
+          "frame": 3,
+          "groundY": 438,
+          "contactX": 167.7,
+          "contactSpan": 2,
+          "appliedDx": 0,
+          "appliedDy": -3,
+          "driftX": 0,
+          "driftY": 3
+        },
+        {
+          "frame": 4,
+          "groundY": 435,
+          "contactX": 167.4,
+          "contactSpan": 1,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.3,
+          "driftY": 0
+        },
+        {
+          "frame": 5,
+          "groundY": 417,
+          "contactX": 167.7,
+          "contactSpan": 2,
+          "appliedDx": 0,
+          "appliedDy": 18,
+          "driftX": 0,
+          "driftY": -18
+        },
+        {
+          "frame": 6,
+          "groundY": 421,
+          "contactX": 167.7,
+          "contactSpan": 2,
+          "appliedDx": 0,
+          "appliedDy": 14,
+          "driftX": 0,
+          "driftY": -14
+        },
+        {
+          "frame": 7,
+          "groundY": 422,
+          "contactX": 167.4,
+          "contactSpan": 1,
+          "appliedDx": 0,
+          "appliedDy": 13,
+          "driftX": -0.3,
+          "driftY": -13
+        },
+        {
+          "frame": 8,
+          "groundY": 418,
+          "contactX": 167.7,
+          "contactSpan": 2,
+          "appliedDx": 0,
+          "appliedDy": 17,
+          "driftX": 0,
+          "driftY": -17
+        },
+        {
+          "frame": 9,
+          "groundY": 439,
+          "contactX": 168.1,
+          "contactSpan": 3,
+          "appliedDx": 0,
+          "appliedDy": -4,
+          "driftX": 0.5,
+          "driftY": 4
+        },
+        {
+          "frame": 10,
+          "groundY": 437,
+          "contactX": 167.3,
+          "contactSpan": 1,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": -0.4,
+          "driftY": 2
+        },
+        {
+          "frame": 11,
+          "groundY": 433,
+          "contactX": 167.4,
+          "contactSpan": 1,
+          "appliedDx": 0,
+          "appliedDy": 2,
+          "driftX": -0.3,
+          "driftY": -2
+        },
+        {
+          "frame": 12,
+          "groundY": 435,
+          "contactX": 167.7,
+          "contactSpan": 2,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0,
+          "driftY": 0
+        },
+        {
+          "frame": 13,
+          "groundY": 434,
+          "contactX": 167.7,
+          "contactSpan": 2,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": 0,
+          "driftY": -1
+        },
+        {
+          "frame": 14,
+          "groundY": 435,
+          "contactX": 167.4,
+          "contactSpan": 1,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.3,
+          "driftY": 0
+        },
+        {
+          "frame": 15,
+          "groundY": 435,
+          "contactX": 167.7,
+          "contactSpan": 2,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0,
+          "driftY": 0
+        }
+      ]
+    }
+  }
+}

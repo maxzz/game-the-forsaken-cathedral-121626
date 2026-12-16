@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "boss_lake_idle_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_idle_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 453,
+    "image": "idle_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 8,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 318,
+      "y": 492
+    },
+    "alignMode": "feet",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 4,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 492,
+          "contactX": 319,
+          "contactSpan": 156,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 1.1,
+          "driftY": 0
+        },
+        {
+          "frame": 1,
+          "groundY": 492,
+          "contactX": 317.1,
+          "contactSpan": 157,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -0.8,
+          "driftY": 0
+        },
+        {
+          "frame": 2,
+          "groundY": 492,
+          "contactX": 315.3,
+          "contactSpan": 156,
+          "appliedDx": 3,
+          "appliedDy": 0,
+          "driftX": -2.5,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 492,
+          "contactX": 314.3,
+          "contactSpan": 157,
+          "appliedDx": 4,
+          "appliedDy": 0,
+          "driftX": -3.6,
+          "driftY": 0
+        },
+        {
+          "frame": 4,
+          "groundY": 492,
+          "contactX": 317,
+          "contactSpan": 158,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -0.9,
+          "driftY": 0
+        },
+        {
+          "frame": 5,
+          "groundY": 492,
+          "contactX": 317.8,
+          "contactSpan": 158,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0,
+          "driftY": 0
+        },
+        {
+          "frame": 6,
+          "groundY": 492,
+          "contactX": 317.9,
+          "contactSpan": 158,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0,
+          "driftY": 0
+        },
+        {
+          "frame": 7,
+          "groundY": 492,
+          "contactX": 316.4,
+          "contactSpan": 158,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -1.4,
+          "driftY": 0
+        },
+        {
+          "frame": 8,
+          "groundY": 492,
+          "contactX": 318.8,
+          "contactSpan": 156,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 1,
+          "driftY": 0
+        },
+        {
+          "frame": 9,
+          "groundY": 492,
+          "contactX": 319.3,
+          "contactSpan": 155,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 1.5,
+          "driftY": 0
+        },
+        {
+          "frame": 10,
+          "groundY": 492,
+          "contactX": 317.7,
+          "contactSpan": 104,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.2,
+          "driftY": 0
+        },
+        {
+          "frame": 11,
+          "groundY": 492,
+          "contactX": 317.8,
+          "contactSpan": 104,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.1,
+          "driftY": 0
+        },
+        {
+          "frame": 12,
+          "groundY": 491,
+          "contactX": 318.7,
+          "contactSpan": 156,
+          "appliedDx": -1,
+          "appliedDy": 1,
+          "driftX": 0.8,
+          "driftY": -1
+        },
+        {
+          "frame": 13,
+          "groundY": 491,
+          "contactX": 319.2,
+          "contactSpan": 156,
+          "appliedDx": -1,
+          "appliedDy": 1,
+          "driftX": 1.3,
+          "driftY": -1
+        },
+        {
+          "frame": 14,
+          "groundY": 491,
+          "contactX": 318.1,
+          "contactSpan": 157,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": 0.3,
+          "driftY": -1
+        },
+        {
+          "frame": 15,
+          "groundY": 491,
+          "contactX": 319.1,
+          "contactSpan": 156,
+          "appliedDx": -1,
+          "appliedDy": 1,
+          "driftX": 1.2,
+          "driftY": -1
+        }
+      ]
+    }
+  }
+}

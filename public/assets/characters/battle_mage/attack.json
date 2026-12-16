@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "battle_mage_attack_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "battle_mage_attack_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 456,
+    "image": "attack_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 221,
+      "y": 498
+    },
+    "alignMode": "feet",
+    "qa": {
+      "pass": false,
+      "maxFeetDriftPx": 57,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 498,
+          "contactX": 224.8,
+          "contactSpan": 31,
+          "appliedDx": -4,
+          "appliedDy": 0,
+          "driftX": 4,
+          "driftY": 0
+        },
+        {
+          "frame": 1,
+          "groundY": 498,
+          "contactX": 223.3,
+          "contactSpan": 32,
+          "appliedDx": -2,
+          "appliedDy": 0,
+          "driftX": 2.5,
+          "driftY": 0
+        },
+        {
+          "frame": 2,
+          "groundY": 498,
+          "contactX": 217.2,
+          "contactSpan": 31,
+          "appliedDx": 4,
+          "appliedDy": 0,
+          "driftX": -3.6,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 498,
+          "contactX": 214.5,
+          "contactSpan": 31,
+          "appliedDx": 6,
+          "appliedDy": 0,
+          "driftX": -6.3,
+          "driftY": 0
+        },
+        {
+          "frame": 4,
+          "groundY": 497,
+          "contactX": 181.8,
+          "contactSpan": 7,
+          "appliedDx": 26,
+          "appliedDy": 1,
+          "driftX": -39,
+          "driftY": -1
+        },
+        {
+          "frame": 5,
+          "groundY": 494,
+          "contactX": 179,
+          "contactSpan": 0,
+          "appliedDx": 26,
+          "appliedDy": 4,
+          "driftX": -41.8,
+          "driftY": -4
+        },
+        {
+          "frame": 6,
+          "groundY": 480,
+          "contactX": 277.3,
+          "contactSpan": 30,
+          "appliedDx": -26,
+          "appliedDy": 18,
+          "driftX": 56.5,
+          "driftY": -18
+        },
+        {
+          "frame": 7,
+          "groundY": 497,
+          "contactX": 180.3,
+          "contactSpan": 3,
+          "appliedDx": 26,
+          "appliedDy": 1,
+          "driftX": -40.5,
+          "driftY": -1
+        },
+        {
+          "frame": 8,
+          "groundY": 497,
+          "contactX": 181.7,
+          "contactSpan": 6,
+          "appliedDx": 26,
+          "appliedDy": 1,
+          "driftX": -39.1,
+          "driftY": -1
+        },
+        {
+          "frame": 9,
+          "groundY": 498,
+          "contactX": 214.3,
+          "contactSpan": 29,
+          "appliedDx": 6,
+          "appliedDy": 0,
+          "driftX": -6.5,
+          "driftY": 0
+        },
+        {
+          "frame": 10,
+          "groundY": 498,
+          "contactX": 218.3,
+          "contactSpan": 29,
+          "appliedDx": 2,
+          "appliedDy": 0,
+          "driftX": -2.5,
+          "driftY": 0
+        },
+        {
+          "frame": 11,
+          "groundY": 498,
+          "contactX": 223.3,
+          "contactSpan": 30,
+          "appliedDx": -3,
+          "appliedDy": 0,
+          "driftX": 2.6,
+          "driftY": 0
+        },
+        {
+          "frame": 12,
+          "groundY": 498,
+          "contactX": 226.5,
+          "contactSpan": 30,
+          "appliedDx": -6,
+          "appliedDy": 0,
+          "driftX": 5.7,
+          "driftY": 0
+        },
+        {
+          "frame": 13,
+          "groundY": 498,
+          "contactX": 228,
+          "contactSpan": 30,
+          "appliedDx": -7,
+          "appliedDy": 0,
+          "driftX": 7.2,
+          "driftY": 0
+        },
+        {
+          "frame": 14,
+          "groundY": 498,
+          "contactX": 227.3,
+          "contactSpan": 30,
+          "appliedDx": -7,
+          "appliedDy": 0,
+          "driftX": 6.5,
+          "driftY": 0
+        },
+        {
+          "frame": 15,
+          "groundY": 498,
+          "contactX": 227.7,
+          "contactSpan": 30,
+          "appliedDx": -7,
+          "appliedDy": 0,
+          "driftX": 6.9,
+          "driftY": 0
+        }
+      ]
+    }
+  }
+}

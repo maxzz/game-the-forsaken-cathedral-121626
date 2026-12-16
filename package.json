@@ -1,0 +1,27 @@
+{
+  "name": "forsaken-cathedral-cave-campaign",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3000",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "slice": "node tools/slicer/slice.mjs"
+  },
+  "dependencies": {
+    "cannon-es": "latest",
+    "gsap": "latest",
+    "pixi.js": "latest",
+    "three": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "latest",
+    "sharp": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest"
+  }
+}
