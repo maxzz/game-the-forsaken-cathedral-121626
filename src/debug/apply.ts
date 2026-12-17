@@ -3,7 +3,7 @@
 // game modules, so no game file needs to know about debug mode.
 import { SCENES } from '../modules/config';
 import { createAppState, startScene, type AppState } from '../modules/app';
-import { advanceScene } from '../modules/campaign';
+import { advanceScene, type CampaignState } from '../modules/campaign';
 import type { DebugSnapshot } from './snapshot';
 
 /** Clamp a typed value into 0..max. Non-numbers and NaN become null. */
@@ -30,12 +30,12 @@ export function setBossHp(state: AppState, hp: number): boolean {
 }
 
 /**
- * True when the enemy field was given a negative zero, typed as "-0". The
- * number field turns it into -0, which clampHp would otherwise flatten to 0.
- * The raw text is checked too, in case a browser reports it as plain 0.
+ * True when the enemy field was committed with 0 or less. Entering such a value
+ * ends the fight now and opens the chest (or finale on the last room).
+ * NaN (cleared field) is not a defeat.
  */
-export function isNegativeZeroEntry(value: number, raw: string): boolean {
-  return Object.is(value, -0) || /^-0(\.0*)?$/.test(raw.trim());
+export function isDefeatEntry(value: number): boolean {
+  return Number.isFinite(value) && value <= 0;
 }
 
 /**
@@ -62,6 +62,35 @@ export function isValidRoom(room: number): boolean {
  */
 export function isValidChest(afterRoom: number): boolean {
   return Number.isInteger(afterRoom) && afterRoom >= 1 && afterRoom < SCENES.length;
+}
+
+/**
+ * Restart the current screen from its beginning.
+ * - Room intro or combat: a fresh encounter for the room, full HP, as a retry.
+ * - Chest: the campaign as it was when the chest opened (the upgrades picked
+ *   here are undone), then the chest screen again. `chestStart` is that copy.
+ * - Finale or ending: nothing to rebuild; the caller re-routes the screen.
+ * Returns false when there is nothing to reload.
+ */
+export function reloadScene(state: AppState, chestStart: CampaignState | null): boolean {
+  if (!state.campaign) return false;
+  switch (state.screen) {
+    case 'intro':
+    case 'combat':
+      startScene(state);
+      return true;
+    case 'chest':
+      if (!chestStart || chestStart.sceneIndex !== state.campaign.sceneIndex) return false;
+      state.campaign = JSON.parse(JSON.stringify(chestStart)) as CampaignState;
+      startScene(state);
+      state.screen = 'chest';
+      return true;
+    case 'finale':
+    case 'ending':
+      return true;
+    default:
+      return false;
+  }
 }
 
 /**

@@ -6,7 +6,8 @@ import type { AppState } from '../modules/app';
 import { ChordBuffer, isChordPress } from './chord';
 import { clearScene, browserStorage, readFlag, readSceneRaw, writeFlag, writeSceneRaw, type KeyValue } from './storage';
 import { captureSnapshot, parseSnapshot } from './snapshot';
-import { defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, restoreSnapshot, setBossHp, setHeroHp } from './apply';
+import { defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, reloadScene, restoreSnapshot, setBossHp, setHeroHp } from './apply';
+import type { CampaignState } from '../modules/campaign';
 import { DebugOverlay } from './overlay';
 
 export interface DebugHost {
@@ -60,7 +61,28 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
     }
   }
 
+  // The campaign as it was when the current chest opened, so Reload can undo
+  // the upgrades picked there. Taken once per chest, when the chest screen is
+  // entered (the key is screen plus room, so upgrades do not refresh it).
+  let chestStart: CampaignState | null = null;
+  let lastKey = '';
+  const trackChestStart = (): void => {
+    const s = state();
+    const key = s.campaign ? `${s.screen}:${s.campaign.sceneIndex}` : '';
+    if (key === lastKey) return;
+    lastKey = key;
+    if (s.screen === 'chest' && s.campaign) chestStart = JSON.parse(JSON.stringify(s.campaign)) as CampaignState;
+  };
+  trackChestStart();
+  store.subscribe(trackChestStart);
+
   const overlay = new DebugOverlay(doc, state, {
+    reloadScene() {
+      if (reloadScene(state(), chestStart)) {
+        host.reroute();
+        save();
+      }
+    },
     setRoom(room) {
       if (jumpToRoom(state(), room)) {
         host.reroute();
