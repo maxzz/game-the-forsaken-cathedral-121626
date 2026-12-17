@@ -66,7 +66,7 @@ export class CombatScene extends Scene {
   private resolvedBossDice = new Set<number>();
   private prevPhase = '';
   private onKeyDown = (e: KeyboardEvent) => this.handleKey(e);
-  private renderDice = () => this.director?.render();
+  private renderDice = () => { if (this.director?.layer.visible) this.director.render(); };
 
   override enter(): void {
     const enc = this.ctx.store.state.encounter;
@@ -190,6 +190,9 @@ export class CombatScene extends Scene {
     this.intent?.update(enc, this.resolvedBossDice);
     this.combatLog?.update(enc.log);
     this.dock?.showPhase(enc, this.resolving);
+    // The tray is only in play while dice are thrown and assigned.
+    if (this.director) this.director.layer.visible = enc.phase === 'roll' || enc.phase === 'plan';
+    if (this.director && enc.phase === 'roll' && this.prevPhase !== 'roll') this.director.hideAllDice();
     this.dock?.resolvePanel.setBusy(this.resolving);
     if (enc.phase === 'confirm' && this.prevPhase !== 'confirm') {
       this.dock.confirmPanel.resetOrder(enc);
