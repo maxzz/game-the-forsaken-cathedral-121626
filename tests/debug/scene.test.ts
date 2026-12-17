@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { beginCampaign, createAppState, type AppState } from '../../src/modules/app';
 import { addPlayer } from '../../src/modules/session';
-import { clampHp, isValidRoom, jumpToRoom, restoreSnapshot, setBossHp, setHeroHp } from '../../src/debug/apply';
+import { clampHp, isValidRoom, jumpToFinale, jumpToRoom, restoreSnapshot, setBossHp, setHeroHp } from '../../src/debug/apply';
 import { captureSnapshot, parseSnapshot } from '../../src/debug/snapshot';
 
 function startedCampaign(): AppState {
@@ -66,6 +66,30 @@ describe('room jump', () => {
     const started = startedCampaign();
     expect(jumpToRoom(started, 9)).toBe(false);
     expect(started.campaign!.sceneIndex).toBe(0);
+  });
+});
+
+describe('finale jump', () => {
+  it('opens the finale from any room and marks the last boss slain', () => {
+    const state = startedCampaign();
+    expect(jumpToFinale(state)).toBe(true);
+    expect(state.screen).toBe('finale');
+    expect(state.ending).toBeNull();
+    expect(state.campaign!.sceneIndex).toBe(2);
+    expect(state.campaign!.bossesSlain).toHaveLength(1);
+  });
+
+  it('does nothing without a campaign', () => {
+    const state = createAppState();
+    expect(jumpToFinale(state)).toBe(false);
+    expect(state.screen).toBe('roster');
+  });
+
+  it('survives a snapshot round-trip', () => {
+    const state = startedCampaign();
+    jumpToFinale(state);
+    const snap = parseSnapshot(JSON.stringify(captureSnapshot(state)));
+    expect(restoreSnapshot(snap!).screen).toBe('finale');
   });
 });
 

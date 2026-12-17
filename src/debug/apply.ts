@@ -3,6 +3,7 @@
 // game modules, so no game file needs to know about debug mode.
 import { SCENES } from '../modules/config';
 import { createAppState, startScene, type AppState } from '../modules/app';
+import { advanceScene } from '../modules/campaign';
 import type { DebugSnapshot } from './snapshot';
 
 /** Clamp a typed value into 0..max. Non-numbers and NaN become null. */
@@ -47,6 +48,21 @@ export function jumpToRoom(state: AppState, room: number): boolean {
   if (savedHeroes && state.encounter) {
     for (const saved of savedHeroes) setHeroHp(state, saved.id, saved.hp);
   }
+  return true;
+}
+
+/**
+ * Jump the running campaign to the cathedral finale. Same progress as a real
+ * win over the last boss: that boss is recorded as slain and the campaign stays
+ * on the last scene. The finale screen does not use the encounter.
+ */
+export function jumpToFinale(state: AppState): boolean {
+  if (!state.campaign) return false;
+  state.campaign.sceneIndex = SCENES.length - 1;
+  advanceScene(state.campaign);
+  startScene(state);
+  state.screen = 'finale';
+  state.ending = null;
   return true;
 }
 

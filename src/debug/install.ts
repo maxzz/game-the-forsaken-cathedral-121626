@@ -6,7 +6,7 @@ import type { AppState } from '../modules/app';
 import { ChordBuffer, isChordPress } from './chord';
 import { clearScene, browserStorage, readFlag, readSceneRaw, writeFlag, writeSceneRaw, type KeyValue } from './storage';
 import { captureSnapshot, parseSnapshot } from './snapshot';
-import { jumpToRoom, restoreSnapshot, setBossHp, setHeroHp } from './apply';
+import { jumpToFinale, jumpToRoom, restoreSnapshot, setBossHp, setHeroHp } from './apply';
 import { DebugOverlay } from './overlay';
 
 export interface DebugHost {
@@ -61,6 +61,12 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
   const overlay = new DebugOverlay(doc, state, {
     setRoom(room) {
       if (jumpToRoom(state(), room)) {
+        host.reroute();
+        save();
+      }
+    },
+    setFinale() {
+      if (jumpToFinale(state())) {
         host.reroute();
         save();
       }

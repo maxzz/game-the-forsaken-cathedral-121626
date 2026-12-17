@@ -6,8 +6,12 @@ import type { AppState } from '../modules/app';
 import { SCENES } from '../modules/config';
 import { isValidRoom } from './apply';
 
+const FINALE_VALUE = 'finale';
+const FINALE_LABEL = 'Finale: The Cathedral';
+
 export interface OverlayActions {
   setRoom(room: number): void;
+  setFinale(): void;
   setHeroHp(heroId: string, hp: number): void;
   setBossHp(hp: number): void;
 }
@@ -86,18 +90,20 @@ export class DebugOverlay {
       return;
     }
 
-    const sceneTitle = SCENES[campaign.sceneIndex]?.title ?? '';
+    const onFinale = state.screen === 'finale';
+    const sceneTitle = onFinale ? FINALE_LABEL : (SCENES[campaign.sceneIndex]?.title ?? '');
     panel.append(this.el('div', sceneTitle, 'opacity:.8;margin-bottom:6px'));
 
-    const roomInput = this.numberInput(campaign.sceneIndex + 1, 1, SCENES.length, false, (value) => {
-      if (!isValidRoom(value)) {
-        this.render();
-        return;
+    const current = onFinale ? FINALE_VALUE : String(campaign.sceneIndex + 1);
+    const sceneSelect = this.sceneSelect(current, (value) => {
+      if (value === FINALE_VALUE) this.actions.setFinale();
+      else {
+        const room = Number(value);
+        if (isValidRoom(room)) this.actions.setRoom(room);
       }
-      this.actions.setRoom(value);
       this.render();
     });
-    panel.append(this.row('Room', roomInput, `of ${SCENES.length}`));
+    panel.append(this.row('Scene', sceneSelect, ''));
 
     if (!enc) {
       panel.append(this.el('div', 'No encounter loaded.', 'opacity:.8;margin-top:6px'));
@@ -136,6 +142,26 @@ export class DebugOverlay {
     const tail = this.el('span', suffix, 'opacity:.7;min-width:48px');
     row.append(name, input, tail);
     return row;
+  }
+
+  /** Dropdown of the three campaign scenes plus the cathedral finale. */
+  private sceneSelect(current: string, onCommit: (value: string) => void): HTMLSelectElement {
+    const select = this.doc.createElement('select');
+    select.style.cssText = 'width:120px;padding:2px 4px;background:#0e0a07;color:#f4ead2;border:1px solid #6b4f1d;border-radius:3px';
+    select.disabled = !this.readState().campaign;
+    const options: Array<[string, string]> = [
+      ...SCENES.map((scene, i): [string, string] => [String(i + 1), `${i + 1}. ${scene.title}`]),
+      [FINALE_VALUE, FINALE_LABEL],
+    ];
+    for (const [value, label] of options) {
+      const option = this.doc.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      option.selected = value === current;
+      select.append(option);
+    }
+    select.addEventListener('change', () => onCommit(select.value));
+    return select;
   }
 
   /** Commits on change (blur or Enter). NaN means the field was cleared or invalid. */
