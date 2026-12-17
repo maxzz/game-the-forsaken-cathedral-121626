@@ -124,6 +124,19 @@ export function jumpToRoom(state: AppState, room: number): boolean {
 }
 
 /**
+ * Return to the start screen (the roster). The campaign and its encounter are
+ * dropped; the session's players stay, so the next campaign can begin at once.
+ */
+export function jumpToRoster(state: AppState): boolean {
+  if (!state.campaign && state.screen === 'roster') return false;
+  state.campaign = null;
+  state.encounter = null;
+  state.ending = null;
+  state.screen = 'roster';
+  return true;
+}
+
+/**
  * Jump the running campaign to the cathedral finale. Same progress as a real
  * win over the last boss: that boss is recorded as slain and the campaign stays
  * on the last scene. The finale screen does not use the encounter.

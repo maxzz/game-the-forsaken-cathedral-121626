@@ -44,8 +44,9 @@ export class Dock extends Container {
     this.addChild(this.rollPanel, this.planPanel, this.confirmPanel, this.resolvePanel);
   }
 
-  showPhase(enc: EncounterState): void {
-    this.rollPanel.visible = enc.phase === 'roll';
+  showPhase(enc: EncounterState, rolling = false): void {
+    // Hide the roll button for the whole throw so it cannot be pressed again.
+    this.rollPanel.visible = enc.phase === 'roll' && !rolling;
     this.planPanel.visible = enc.phase === 'plan';
     this.confirmPanel.visible = enc.phase === 'confirm';
     this.resolvePanel.visible = enc.phase === 'resolve';

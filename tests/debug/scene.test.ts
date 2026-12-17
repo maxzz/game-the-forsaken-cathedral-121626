@@ -3,7 +3,7 @@ import { beginCampaign, createAppState, type AppState } from '../../src/modules/
 import { addPlayer } from '../../src/modules/session';
 import {
   clampHp, defeatBoss, isDefeatEntry, isValidChest, isValidRoom, jumpToChest, jumpToFinale, jumpToRoom,
-  reloadScene, restoreSnapshot, setBossHp, setHeroHp,
+  jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp,
 } from '../../src/debug/apply';
 import { applyUpgrade, chestOptions, type CampaignState } from '../../src/modules/campaign';
 import { captureSnapshot, parseSnapshot } from '../../src/debug/snapshot';
@@ -169,6 +169,34 @@ describe('reload scene', () => {
     expect(reloadScene(state, null)).toBe(true);
     expect(state.screen).toBe('finale');
     expect(reloadScene(createAppState(), null)).toBe(false);
+  });
+});
+
+describe('roster jump', () => {
+  it('a scene jump from the start screen works once a campaign begins with the party', () => {
+    const state = createAppState();
+    addPlayer(state.session, 'Ann', 'knight', 'p1');
+    expect(beginCampaign(state)).toBe(true);
+    expect(jumpToChest(state, 2)).toBe(true);
+    expect(state.screen).toBe('chest');
+    expect(state.campaign!.sceneIndex).toBe(1);
+  });
+
+  it('returns to the start screen, keeps the party, and drops the campaign', () => {
+    const state = startedCampaign();
+    expect(jumpToRoster(state)).toBe(true);
+    expect(state.screen).toBe('roster');
+    expect(state.campaign).toBeNull();
+    expect(state.encounter).toBeNull();
+    expect(state.session.players.map((p) => p.name)).toEqual(['Ann', 'Ben']);
+  });
+
+  it('survives a snapshot round-trip', () => {
+    const state = startedCampaign();
+    jumpToRoster(state);
+    const restored = restoreSnapshot(parseSnapshot(JSON.stringify(captureSnapshot(state)))!);
+    expect(restored.screen).toBe('roster');
+    expect(restored.campaign).toBeNull();
   });
 });
 

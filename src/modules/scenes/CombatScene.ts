@@ -189,7 +189,7 @@ export class CombatScene extends Scene {
     this.topBar?.update(enc, this.ctx.audio.muted);
     this.intent?.update(enc, this.resolvedBossDice);
     this.combatLog?.update(enc.log);
-    this.dock?.showPhase(enc);
+    this.dock?.showPhase(enc, this.resolving);
     this.dock?.resolvePanel.setBusy(this.resolving);
     if (enc.phase === 'confirm' && this.prevPhase !== 'confirm') {
       this.dock.confirmPanel.resetOrder(enc);
