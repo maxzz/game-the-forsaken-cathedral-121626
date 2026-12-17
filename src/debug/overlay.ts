@@ -4,16 +4,25 @@
 // createElement only.
 import type { AppState } from '../modules/app';
 import { SCENES } from '../modules/config';
-import { isValidRoom } from './apply';
+import { isNegativeZeroEntry, isValidChest, isValidRoom } from './apply';
 
 const FINALE_VALUE = 'finale';
 const FINALE_LABEL = 'Finale: The Cathedral';
+const ROOM_PREFIX = 'room';
+const CHEST_PREFIX = 'chest';
+
+/** Option values: "room:N" for a campaign room, "chest:N" for the chest after room N. */
+const roomValue = (room: number): string => `${ROOM_PREFIX}:${room}`;
+const chestValue = (afterRoom: number): string => `${CHEST_PREFIX}:${afterRoom}`;
 
 export interface OverlayActions {
   setRoom(room: number): void;
+  setChest(afterRoom: number): void;
   setFinale(): void;
   setHeroHp(heroId: string, hp: number): void;
   setBossHp(hp: number): void;
+  /** Enemy field set to -0: the current fight is won now. */
+  defeatBoss(): void;
 }
 
 const BUTTON_CSS = [
@@ -91,15 +100,20 @@ export class DebugOverlay {
     }
 
     const onFinale = state.screen === 'finale';
-    const sceneTitle = onFinale ? FINALE_LABEL : (SCENES[campaign.sceneIndex]?.title ?? '');
+    const onChest = state.screen === 'chest';
+    const roomTitle = SCENES[campaign.sceneIndex]?.title ?? '';
+    const sceneTitle = onFinale ? FINALE_LABEL : onChest ? `Treasure chest after ${roomTitle}` : roomTitle;
     panel.append(this.el('div', sceneTitle, 'opacity:.8;margin-bottom:6px'));
 
-    const current = onFinale ? FINALE_VALUE : String(campaign.sceneIndex + 1);
+    const current = onFinale ? FINALE_VALUE : onChest ? chestValue(campaign.sceneIndex + 1) : roomValue(campaign.sceneIndex + 1);
     const sceneSelect = this.sceneSelect(current, (value) => {
       if (value === FINALE_VALUE) this.actions.setFinale();
       else {
-        const room = Number(value);
-        if (isValidRoom(room)) this.actions.setRoom(room);
+        const [kind, num] = value.split(':');
+        const n = Number(num);
+        if (kind === CHEST_PREFIX) {
+          if (isValidChest(n)) this.actions.setChest(n);
+        } else if (isValidRoom(n)) this.actions.setRoom(n);
       }
       this.render();
     });
@@ -121,8 +135,9 @@ export class DebugOverlay {
 
     panel.append(this.el('div', 'Enemy', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
     const boss = enc.boss;
-    const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, false, (value) => {
-      if (Number.isFinite(value)) this.actions.setBossHp(value);
+    const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, false, (value, raw) => {
+      if (isNegativeZeroEntry(value, raw)) this.actions.defeatBoss();
+      else if (Number.isFinite(value)) this.actions.setBossHp(value);
       this.render();
     });
     panel.append(this.row(boss.def.name, bossInput, `/ ${boss.maxHp}`));
@@ -144,15 +159,17 @@ export class DebugOverlay {
     return row;
   }
 
-  /** Dropdown of the three campaign scenes plus the cathedral finale. */
+  /** Dropdown of the campaign rooms, the treasure chest after each room but the last, and the finale. */
   private sceneSelect(current: string, onCommit: (value: string) => void): HTMLSelectElement {
     const select = this.doc.createElement('select');
     select.style.cssText = 'width:120px;padding:2px 4px;background:#0e0a07;color:#f4ead2;border:1px solid #6b4f1d;border-radius:3px';
     select.disabled = !this.readState().campaign;
-    const options: Array<[string, string]> = [
-      ...SCENES.map((scene, i): [string, string] => [String(i + 1), `${i + 1}. ${scene.title}`]),
-      [FINALE_VALUE, FINALE_LABEL],
-    ];
+    const options: Array<[string, string]> = [];
+    SCENES.forEach((scene, i) => {
+      options.push([roomValue(i + 1), `${i + 1}. ${scene.title}`]);
+      if (isValidChest(i + 1)) options.push([chestValue(i + 1), `   Chest after ${i + 1}`]);
+    });
+    options.push([FINALE_VALUE, FINALE_LABEL]);
     for (const [value, label] of options) {
       const option = this.doc.createElement('option');
       option.value = value;
@@ -170,7 +187,7 @@ export class DebugOverlay {
     min: number,
     max: number,
     disabled: boolean,
-    onCommit: (value: number) => void,
+    onCommit: (value: number, raw: string) => void,
   ): HTMLInputElement {
     const input = this.doc.createElement('input');
     input.type = 'number';
@@ -183,7 +200,7 @@ export class DebugOverlay {
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') input.blur();
     });
-    input.addEventListener('change', () => onCommit(input.valueAsNumber));
+    input.addEventListener('change', () => onCommit(input.valueAsNumber, input.value));
     return input;
   }
 }

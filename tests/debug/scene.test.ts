@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { beginCampaign, createAppState, type AppState } from '../../src/modules/app';
 import { addPlayer } from '../../src/modules/session';
-import { clampHp, isValidRoom, jumpToFinale, jumpToRoom, restoreSnapshot, setBossHp, setHeroHp } from '../../src/debug/apply';
+import {
+  clampHp, defeatBoss, isNegativeZeroEntry, isValidChest, isValidRoom, jumpToChest, jumpToFinale, jumpToRoom,
+  restoreSnapshot, setBossHp, setHeroHp,
+} from '../../src/debug/apply';
 import { captureSnapshot, parseSnapshot } from '../../src/debug/snapshot';
 
 function startedCampaign(): AppState {
@@ -66,6 +69,60 @@ describe('room jump', () => {
     const started = startedCampaign();
     expect(jumpToRoom(started, 9)).toBe(false);
     expect(started.campaign!.sceneIndex).toBe(0);
+  });
+});
+
+describe('negative zero enemy entry', () => {
+  it('recognises a typed -0 and ignores plain zero', () => {
+    expect(isNegativeZeroEntry(-0, '-0')).toBe(true);
+    expect(isNegativeZeroEntry(-0, '')).toBe(true);
+    expect(isNegativeZeroEntry(0, '0')).toBe(false);
+    expect(isNegativeZeroEntry(0, '')).toBe(false);
+    expect(isNegativeZeroEntry(-3, '-3')).toBe(false);
+  });
+
+  it('defeats the current boss and records a victory', () => {
+    const state = startedCampaign();
+    expect(defeatBoss(state)).toBe(true);
+    expect(state.encounter!.boss.hp).toBe(0);
+    expect(state.encounter!.outcome).toBe('victory');
+    expect(state.encounter!.phase).toBe('done');
+  });
+
+  it('does nothing without an encounter', () => {
+    expect(defeatBoss(createAppState())).toBe(false);
+  });
+});
+
+describe('chest jump', () => {
+  it('accepts only the chests between rooms', () => {
+    expect(isValidChest(1)).toBe(true);
+    expect(isValidChest(2)).toBe(true);
+    expect(isValidChest(0)).toBe(false);
+    expect(isValidChest(3)).toBe(false);
+  });
+
+  it('opens the chest screen after the chosen room, without advancing the campaign', () => {
+    const state = startedCampaign();
+    expect(jumpToChest(state, 2)).toBe(true);
+    expect(state.screen).toBe('chest');
+    expect(state.campaign!.sceneIndex).toBe(1);
+    expect(state.encounter!.scene.id).toBe('cave2');
+    expect(state.campaign!.bossesSlain).toHaveLength(0);
+  });
+
+  it('does nothing without a campaign or with a bad chest number', () => {
+    expect(jumpToChest(createAppState(), 1)).toBe(false);
+    expect(jumpToChest(startedCampaign(), 3)).toBe(false);
+  });
+
+  it('survives a snapshot round-trip', () => {
+    const state = startedCampaign();
+    jumpToChest(state, 1);
+    const snap = parseSnapshot(JSON.stringify(captureSnapshot(state)));
+    const restored = restoreSnapshot(snap!);
+    expect(restored.screen).toBe('chest');
+    expect(restored.campaign!.sceneIndex).toBe(0);
   });
 });
 

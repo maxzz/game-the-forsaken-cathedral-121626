@@ -29,9 +29,52 @@ export function setBossHp(state: AppState, hp: number): boolean {
   return true;
 }
 
+/**
+ * True when the enemy field was given a negative zero, typed as "-0". The
+ * number field turns it into -0, which clampHp would otherwise flatten to 0.
+ * The raw text is checked too, in case a browser reports it as plain 0.
+ */
+export function isNegativeZeroEntry(value: number, raw: string): boolean {
+  return Object.is(value, -0) || /^-0(\.0*)?$/.test(raw.trim());
+}
+
+/**
+ * Drop the current enemy to 0 as a real win does: the encounter records the
+ * victory. The caller then runs the game's victory path (chest or finale).
+ */
+export function defeatBoss(state: AppState): boolean {
+  const enc = state.encounter;
+  if (!enc) return false;
+  enc.boss.hp = 0;
+  enc.outcome = 'victory';
+  enc.phase = 'done';
+  return true;
+}
+
 /** Valid room numbers are the campaign scene numbers, 1 through SCENES.length. */
 export function isValidRoom(room: number): boolean {
   return Number.isInteger(room) && room >= 1 && room <= SCENES.length;
+}
+
+/**
+ * Valid chest numbers name the chest that follows a room: 1 through
+ * SCENES.length - 1. There is no chest after the last room; the finale follows it.
+ */
+export function isValidChest(afterRoom: number): boolean {
+  return Number.isInteger(afterRoom) && afterRoom >= 1 && afterRoom < SCENES.length;
+}
+
+/**
+ * Open the treasure chest that follows a room. Same state a real win leaves:
+ * the chest screen on that room's encounter. The boss is recorded as slain only
+ * when the chest's Onward is pressed, as in the real flow.
+ */
+export function jumpToChest(state: AppState, afterRoom: number): boolean {
+  if (!state.campaign || !isValidChest(afterRoom)) return false;
+  state.campaign.sceneIndex = afterRoom - 1;
+  startScene(state);
+  state.screen = 'chest';
+  return true;
 }
 
 /**
