@@ -6,13 +6,15 @@ import type { AppState } from '../modules/app';
 import { ChordBuffer, isChordPress } from './chord';
 import { clearScene, browserStorage, readFlag, readSceneRaw, writeFlag, writeSceneRaw, type KeyValue } from './storage';
 import { captureSnapshot, parseSnapshot } from './snapshot';
-import { jumpToFinale, jumpToRoom, restoreSnapshot, setBossHp, setHeroHp } from './apply';
+import { defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, restoreSnapshot, setBossHp, setHeroHp } from './apply';
 import { DebugOverlay } from './overlay';
 
 export interface DebugHost {
   store: Store;
   /** Re-route the current screen after the state was changed outside a scene. */
   reroute(): void;
+  /** Run the game's victory path for the current encounter (chest, or finale on the last room). */
+  sceneVictory(): void;
 }
 
 export interface DebugOptions {
@@ -65,9 +67,21 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
         save();
       }
     },
+    setChest(afterRoom) {
+      if (jumpToChest(state(), afterRoom)) {
+        host.reroute();
+        save();
+      }
+    },
     setFinale() {
       if (jumpToFinale(state())) {
         host.reroute();
+        save();
+      }
+    },
+    defeatBoss() {
+      if (defeatBoss(state())) {
+        host.sceneVictory();
         save();
       }
     },

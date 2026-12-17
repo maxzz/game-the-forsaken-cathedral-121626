@@ -54,7 +54,8 @@ While the flag is on, a single **Debug** button stays fixed at the top-right of 
 
 Clicking it opens a small popup, not a full-screen page:
 
-- **Scene** is a dropdown: the three campaign scenes (`campaign.sceneIndex` 0, 1, 2 in [src/modules/campaign.ts](src/modules/campaign.ts)): The Forsaken Cave, The Crystal Deep, The Broken Shore, plus **Finale**, the cathedral final scene (screen `finale`). Finale marks the last boss slain and keeps the campaign on the last scene, as a real win does.
+- **Scene** is a dropdown: the three campaign scenes (`campaign.sceneIndex` 0, 1, 2 in [src/modules/campaign.ts](src/modules/campaign.ts)): The Forsaken Cave, The Crystal Deep, The Broken Shore. Each of the first two is followed by a **Chest after N** entry (screen `chest` on that room's encounter; the boss is recorded as slain only when Onward is pressed, as in the real flow). Last is **Finale**, the cathedral final scene (screen `finale`). Finale marks the last boss slain and keeps the campaign on the last scene, as a real win does.
+- **Enemy `-0`**: typing `-0` in the Enemy field drops the boss to 0, records the victory, and runs the game's own victory path (`handleSceneVictory`), so it opens the chest after the current room. On the last room that path opens the finale.
 - **Health** is current HP for each hero in the encounter and for the one boss, shown beside that combatant's max HP.
 
 Before a campaign exists, the popup opens and says there is no active scene. The fields are disabled.

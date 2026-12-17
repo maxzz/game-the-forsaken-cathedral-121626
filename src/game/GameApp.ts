@@ -93,7 +93,11 @@ export class GameApp {
     if (import.meta.env.DEV) {
       (window as unknown as { __game: unknown }).__game = { store: this.store, app: this.app, game: this };
     }
-    installDebug({ store: this.store, reroute: () => this.reroute() });
+    installDebug({
+      store: this.store,
+      reroute: () => this.reroute(),
+      sceneVictory: () => this.handleSceneVictory(),
+    });
     this.route(this.store.state.screen);
   }
 
