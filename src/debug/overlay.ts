@@ -4,7 +4,7 @@
 // createElement only.
 import type { AppState } from '../modules/app';
 import { SCENES } from '../modules/config';
-import { isNegativeZeroEntry, isValidChest, isValidRoom } from './apply';
+import { isDefeatEntry, isValidChest, isValidRoom } from './apply';
 
 const FINALE_VALUE = 'finale';
 const FINALE_LABEL = 'Finale: The Cathedral';
@@ -17,11 +17,13 @@ const chestValue = (afterRoom: number): string => `${CHEST_PREFIX}:${afterRoom}`
 
 export interface OverlayActions {
   setRoom(room: number): void;
+  /** Restart the current screen from its beginning. */
+  reloadScene(): void;
   setChest(afterRoom: number): void;
   setFinale(): void;
   setHeroHp(heroId: string, hp: number): void;
   setBossHp(hp: number): void;
-  /** Enemy field set to -0: the current fight is won now. */
+  /** Enemy field committed with 0 or less: the current fight is won now. */
   defeatBoss(): void;
 }
 
@@ -119,6 +121,20 @@ export class DebugOverlay {
     });
     panel.append(this.row('Scene', sceneSelect, ''));
 
+    const reload = this.doc.createElement('button');
+    reload.type = 'button';
+    reload.textContent = 'Reload scene';
+    reload.disabled = !campaign;
+    reload.style.cssText = 'margin:4px 0 0 auto;padding:2px 10px;font:600 12px system-ui,sans-serif;color:#1a1208;background:#e0b860;border:1px solid #6b4f1d;border-radius:3px;cursor:pointer';
+    reload.addEventListener('click', () => {
+      this.actions.reloadScene();
+      this.render();
+    });
+    const reloadRow = this.doc.createElement('div');
+    reloadRow.style.cssText = 'display:flex;justify-content:flex-end';
+    reloadRow.append(reload);
+    panel.append(reloadRow);
+
     if (!enc) {
       panel.append(this.el('div', 'No encounter loaded.', 'opacity:.8;margin-top:6px'));
       return;
@@ -135,8 +151,8 @@ export class DebugOverlay {
 
     panel.append(this.el('div', 'Enemy', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
     const boss = enc.boss;
-    const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, false, (value, raw) => {
-      if (isNegativeZeroEntry(value, raw)) this.actions.defeatBoss();
+    const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, false, (value) => {
+      if (isDefeatEntry(value)) this.actions.defeatBoss();
       else if (Number.isFinite(value)) this.actions.setBossHp(value);
       this.render();
     });
@@ -187,7 +203,7 @@ export class DebugOverlay {
     min: number,
     max: number,
     disabled: boolean,
-    onCommit: (value: number, raw: string) => void,
+    onCommit: (value: number) => void,
   ): HTMLInputElement {
     const input = this.doc.createElement('input');
     input.type = 'number';
@@ -200,7 +216,7 @@ export class DebugOverlay {
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') input.blur();
     });
-    input.addEventListener('change', () => onCommit(input.valueAsNumber, input.value));
+    input.addEventListener('change', () => onCommit(input.valueAsNumber));
     return input;
   }
 }

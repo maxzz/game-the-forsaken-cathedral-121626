@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { beginCampaign, createAppState, type AppState } from '../../src/modules/app';
 import { addPlayer } from '../../src/modules/session';
 import {
-  clampHp, defeatBoss, isNegativeZeroEntry, isValidChest, isValidRoom, jumpToChest, jumpToFinale, jumpToRoom,
-  restoreSnapshot, setBossHp, setHeroHp,
+  clampHp, defeatBoss, isDefeatEntry, isValidChest, isValidRoom, jumpToChest, jumpToFinale, jumpToRoom,
+  reloadScene, restoreSnapshot, setBossHp, setHeroHp,
 } from '../../src/debug/apply';
+import { applyUpgrade, chestOptions, type CampaignState } from '../../src/modules/campaign';
 import { captureSnapshot, parseSnapshot } from '../../src/debug/snapshot';
 
 function startedCampaign(): AppState {
@@ -72,13 +73,13 @@ describe('room jump', () => {
   });
 });
 
-describe('negative zero enemy entry', () => {
-  it('recognises a typed -0 and ignores plain zero', () => {
-    expect(isNegativeZeroEntry(-0, '-0')).toBe(true);
-    expect(isNegativeZeroEntry(-0, '')).toBe(true);
-    expect(isNegativeZeroEntry(0, '0')).toBe(false);
-    expect(isNegativeZeroEntry(0, '')).toBe(false);
-    expect(isNegativeZeroEntry(-3, '-3')).toBe(false);
+describe('enemy defeat entry', () => {
+  it('treats 0 or less as a defeat, and positive or cleared values as not', () => {
+    expect(isDefeatEntry(0)).toBe(true);
+    expect(isDefeatEntry(-0)).toBe(true);
+    expect(isDefeatEntry(-5)).toBe(true);
+    expect(isDefeatEntry(1)).toBe(false);
+    expect(isDefeatEntry(Number.NaN)).toBe(false);
   });
 
   it('defeats the current boss and records a victory', () => {
@@ -123,6 +124,51 @@ describe('chest jump', () => {
     const restored = restoreSnapshot(snap!);
     expect(restored.screen).toBe('chest');
     expect(restored.campaign!.sceneIndex).toBe(0);
+  });
+});
+
+describe('reload scene', () => {
+  it('restarts a room at full HP and keeps the campaign', () => {
+    const state = startedCampaign();
+    setBossHp(state, 5);
+    setHeroHp(state, state.encounter!.heroes[0].id, 2);
+    state.screen = 'combat';
+    expect(reloadScene(state, null)).toBe(true);
+    expect(state.screen).toBe('intro');
+    expect(state.campaign!.sceneIndex).toBe(0);
+    expect(state.encounter!.boss.hp).toBe(state.encounter!.boss.maxHp);
+    expect(state.encounter!.heroes[0].hp).toBe(state.encounter!.heroes[0].maxHp);
+  });
+
+  it('restarts the chest by undoing the upgrades picked there', () => {
+    const state = startedCampaign();
+    jumpToChest(state, 1);
+    const start: CampaignState = JSON.parse(JSON.stringify(state.campaign));
+    const heroId = state.campaign!.heroes[0].id;
+    expect(applyUpgrade(state.campaign!, heroId, chestOptions(state.campaign!, heroId)[0].id)).toBe(true);
+    expect(state.campaign!.heroes[0].weaponTier).toBe(1);
+
+    expect(reloadScene(state, start)).toBe(true);
+    expect(state.screen).toBe('chest');
+    expect(state.campaign!.sceneIndex).toBe(0);
+    expect(state.campaign!.heroes[0].weaponTier).toBe(0);
+  });
+
+  it('refuses a chest reload without a matching start copy', () => {
+    const state = startedCampaign();
+    jumpToChest(state, 1);
+    expect(reloadScene(state, null)).toBe(false);
+    const other = JSON.parse(JSON.stringify(state.campaign));
+    other.sceneIndex = 1;
+    expect(reloadScene(state, other)).toBe(false);
+  });
+
+  it('re-renders the finale and does nothing without a campaign', () => {
+    const state = startedCampaign();
+    jumpToFinale(state);
+    expect(reloadScene(state, null)).toBe(true);
+    expect(state.screen).toBe('finale');
+    expect(reloadScene(createAppState(), null)).toBe(false);
   });
 });
 
