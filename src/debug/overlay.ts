@@ -8,6 +8,8 @@ import { isDefeatEntry, isValidChest, isValidRoom } from './apply';
 
 const FINALE_VALUE = 'finale';
 const FINALE_LABEL = 'Finale: The Cathedral';
+const ROSTER_VALUE = 'roster';
+const ROSTER_LABEL = 'Start screen (roster)';
 const ROOM_PREFIX = 'room';
 const CHEST_PREFIX = 'chest';
 
@@ -17,6 +19,8 @@ const chestValue = (afterRoom: number): string => `${CHEST_PREFIX}:${afterRoom}`
 
 export interface OverlayActions {
   setRoom(room: number): void;
+  /** Back to the start screen (roster). */
+  setRoster(): void;
   /** Restart the current screen from its beginning. */
   reloadScene(): void;
   setChest(afterRoom: number): void;
@@ -96,20 +100,19 @@ export class DebugOverlay {
 
     panel.append(this.el('div', 'Debug: scene state', 'font-weight:700;color:#e0b860;margin-bottom:8px'));
 
-    if (!campaign) {
-      panel.append(this.el('div', 'No active scene.', 'opacity:.8'));
-      return;
-    }
-
+    // Without a campaign (start screen) the scene list still shows, so a scene
+    // can be picked; choosing one starts a campaign with the roster's party.
     const onFinale = state.screen === 'finale';
     const onChest = state.screen === 'chest';
-    const roomTitle = SCENES[campaign.sceneIndex]?.title ?? '';
+    const roomIndex = campaign?.sceneIndex ?? 0;
+    const roomTitle = campaign ? (SCENES[roomIndex]?.title ?? '') : 'Start screen';
     const sceneTitle = onFinale ? FINALE_LABEL : onChest ? `Treasure chest after ${roomTitle}` : roomTitle;
     panel.append(this.el('div', sceneTitle, 'opacity:.8;margin-bottom:6px'));
 
-    const current = onFinale ? FINALE_VALUE : onChest ? chestValue(campaign.sceneIndex + 1) : roomValue(campaign.sceneIndex + 1);
+    const current = !campaign ? ROSTER_VALUE : onFinale ? FINALE_VALUE : onChest ? chestValue(roomIndex + 1) : roomValue(roomIndex + 1);
     const sceneSelect = this.sceneSelect(current, (value) => {
       if (value === FINALE_VALUE) this.actions.setFinale();
+      else if (value === ROSTER_VALUE) this.actions.setRoster();
       else {
         const [kind, num] = value.split(':');
         const n = Number(num);
@@ -136,7 +139,8 @@ export class DebugOverlay {
     panel.append(reloadRow);
 
     if (!enc) {
-      panel.append(this.el('div', 'No encounter loaded.', 'opacity:.8;margin-top:6px'));
+      const hint = campaign ? 'No encounter loaded.' : 'Pick a scene to start a campaign with this party.';
+      panel.append(this.el('div', hint, 'opacity:.8;margin-top:6px'));
       return;
     }
 
@@ -179,8 +183,7 @@ export class DebugOverlay {
   private sceneSelect(current: string, onCommit: (value: string) => void): HTMLSelectElement {
     const select = this.doc.createElement('select');
     select.style.cssText = 'width:120px;padding:2px 4px;background:#0e0a07;color:#f4ead2;border:1px solid #6b4f1d;border-radius:3px';
-    select.disabled = !this.readState().campaign;
-    const options: Array<[string, string]> = [];
+    const options: Array<[string, string]> = [[ROSTER_VALUE, ROSTER_LABEL]];
     SCENES.forEach((scene, i) => {
       options.push([roomValue(i + 1), `${i + 1}. ${scene.title}`]);
       if (isValidChest(i + 1)) options.push([chestValue(i + 1), `   Chest after ${i + 1}`]);

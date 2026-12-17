@@ -2,11 +2,11 @@
 // route. This module owns the chord listener, the saved flag and scene, the
 // boot restore, and periodic snapshot saves.
 import type { Store } from '../game/store';
-import type { AppState } from '../modules/app';
+import { beginCampaign, type AppState } from '../modules/app';
 import { ChordBuffer, isChordPress } from './chord';
 import { clearScene, browserStorage, readFlag, readSceneRaw, writeFlag, writeSceneRaw, type KeyValue } from './storage';
 import { captureSnapshot, parseSnapshot } from './snapshot';
-import { defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, reloadScene, restoreSnapshot, setBossHp, setHeroHp } from './apply';
+import { defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp } from './apply';
 import type { CampaignState } from '../modules/campaign';
 import { DebugOverlay } from './overlay';
 
@@ -76,6 +76,9 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
   trackChestStart();
   store.subscribe(trackChestStart);
 
+  /** Scene jumps from the start screen begin a campaign with the roster's party. */
+  const ensureCampaign = (): boolean => state().campaign !== null || beginCampaign(state());
+
   const overlay = new DebugOverlay(doc, state, {
     reloadScene() {
       if (reloadScene(state(), chestStart)) {
@@ -84,19 +87,25 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
       }
     },
     setRoom(room) {
-      if (jumpToRoom(state(), room)) {
+      if (ensureCampaign() && jumpToRoom(state(), room)) {
+        host.reroute();
+        save();
+      }
+    },
+    setRoster() {
+      if (jumpToRoster(state())) {
         host.reroute();
         save();
       }
     },
     setChest(afterRoom) {
-      if (jumpToChest(state(), afterRoom)) {
+      if (ensureCampaign() && jumpToChest(state(), afterRoom)) {
         host.reroute();
         save();
       }
     },
     setFinale() {
-      if (jumpToFinale(state())) {
+      if (ensureCampaign() && jumpToFinale(state())) {
         host.reroute();
         save();
       }
