@@ -1,17 +1,17 @@
 // Planning dock: pick a die (tray or chip), click a card to queue it.
 // Queues lock permanently; the planner may reorder their own queue first.
 import { Container, Graphics, Text } from 'pixi.js';
-import { ActionCard, CARD_H, CARD_W } from '../../entities/ActionCard';
-import { Button } from '../../ui/Button';
-import type { GameAssets } from '../../game/assets';
-import { CLASS_DEFS } from '../../modules/config';
-import type { EncounterState, HeroState } from '../../modules/state';
-import { getHero } from '../../modules/state';
-import { COLORS, FONT_BODY } from '../../game/theme';
-import { killDeep } from '../../game/motion';
+import { ActionCard, CARD_H, CARD_W } from '../../../entities/ActionCard';
+import { Button } from '../../../ui/Button';
+import type { GameAssets } from '../../../game/assets';
+import { CLASS_DEFS } from '../../config';
+import type { EncounterState, HeroState } from '../../state';
+import { getHero } from '../../state';
+import { COLORS, FONT_BODY } from '../../../game/theme';
+import { killDeep } from '../../../game/motion';
 
 export interface PlanCallbacks {
-  onPlanDie(dieIndex: number, kind: import('../../modules/config').ActionKind): void;
+  onPlanDie(dieIndex: number, kind: import('../../config').ActionKind): void;
   onUnplanDie(dieIndex: number): void;
   onReorder(dieIndices: number[]): void;
   onLock(): void;

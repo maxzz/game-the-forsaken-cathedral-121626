@@ -1,8 +1,8 @@
 // Resolve phase dock: step one action at a time or resolve the whole round.
 import { Container, Text } from 'pixi.js';
-import { Button } from '../../ui/Button';
-import type { GameAssets } from '../../game/assets';
-import { COLORS, FONT_BODY } from '../../game/theme';
+import { Button } from '../../../ui/Button';
+import type { GameAssets } from '../../../game/assets';
+import { COLORS, FONT_BODY } from '../../../game/theme';
 
 export class ResolvePanel extends Container {
   readonly stepBtn: Button;

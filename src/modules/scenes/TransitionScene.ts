@@ -3,11 +3,11 @@
 import { Container, Graphics } from 'pixi.js';
 import gsap from 'gsap';
 import { Scene } from './Scene';
-import { Backdrop } from '../entities/Backdrop';
-import { Pools } from '../entities/Pools';
-import { createHero } from '../entities/factory';
-import { REDUCED, killDeep } from '../game/motion';
-import type { ClassId } from '../modules/config';
+import { Backdrop } from '../../entities/Backdrop';
+import { Pools } from '../../entities/Pools';
+import { createHero } from '../../entities/factory';
+import { REDUCED, killDeep } from '../../game/motion';
+import type { ClassId } from '../config';
 
 export interface TransitionOpts {
   backdropKey: string;

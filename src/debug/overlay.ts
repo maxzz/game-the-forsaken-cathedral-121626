@@ -1,0 +1,189 @@
+// DOM overlay for debug mode: a fixed Debug button and a small popup with the
+// current room and each combatant's HP. Mounted on document.body above the
+// Pixi canvas so the number fields receive input. Built with textContent and
+// createElement only.
+import type { AppState } from '../modules/app';
+import { SCENES } from '../modules/config';
+import { isValidRoom } from './apply';
+
+const FINALE_VALUE = 'finale';
+const FINALE_LABEL = 'Finale: The Cathedral';
+
+export interface OverlayActions {
+  setRoom(room: number): void;
+  setFinale(): void;
+  setHeroHp(heroId: string, hp: number): void;
+  setBossHp(hp: number): void;
+}
+
+const BUTTON_CSS = [
+  'position:fixed', 'top:8px', 'right:8px', 'z-index:10000',
+  'padding:4px 10px', 'font:600 12px system-ui,sans-serif',
+  'color:#1a1208', 'background:#e0b860', 'border:1px solid #6b4f1d',
+  'border-radius:4px', 'cursor:pointer',
+].join(';');
+
+const PANEL_CSS = [
+  'position:fixed', 'top:42px', 'right:8px', 'z-index:10000', 'width:280px',
+  'padding:10px 12px', 'box-sizing:border-box',
+  'font:13px system-ui,sans-serif', 'color:#eadfc8',
+  'background:#1a1410', 'border:1px solid #6b4f1d', 'border-radius:6px',
+  'box-shadow:0 6px 20px rgba(0,0,0,.5)',
+].join(';');
+
+export class DebugOverlay {
+  private readonly button: HTMLButtonElement;
+  private readonly panel: HTMLDivElement;
+  private open = false;
+
+  constructor(
+    private readonly doc: Document,
+    private readonly readState: () => AppState,
+    private readonly actions: OverlayActions,
+  ) {
+    this.button = doc.createElement('button');
+    this.button.type = 'button';
+    this.button.textContent = 'Debug';
+    this.button.style.cssText = BUTTON_CSS;
+    this.button.hidden = true;
+    this.button.addEventListener('click', () => (this.open ? this.close() : this.openPanel()));
+
+    this.panel = doc.createElement('div');
+    this.panel.style.cssText = PANEL_CSS;
+    this.panel.hidden = true;
+
+    doc.body.append(this.button, this.panel);
+  }
+
+  setVisible(visible: boolean): void {
+    this.button.hidden = !visible;
+    if (!visible) this.close();
+  }
+
+  /** Refresh values while open, unless the user is typing in a field. */
+  tick(): void {
+    if (this.open && !this.panel.contains(this.doc.activeElement)) this.render();
+  }
+
+  private openPanel(): void {
+    this.open = true;
+    this.panel.hidden = false;
+    this.render();
+  }
+
+  private close(): void {
+    this.open = false;
+    this.panel.hidden = true;
+  }
+
+  private render(): void {
+    const state = this.readState();
+    const campaign = state.campaign;
+    const enc = state.encounter;
+    const panel = this.panel;
+    panel.replaceChildren();
+
+    panel.append(this.el('div', 'Debug: scene state', 'font-weight:700;color:#e0b860;margin-bottom:8px'));
+
+    if (!campaign) {
+      panel.append(this.el('div', 'No active scene.', 'opacity:.8'));
+      return;
+    }
+
+    const onFinale = state.screen === 'finale';
+    const sceneTitle = onFinale ? FINALE_LABEL : (SCENES[campaign.sceneIndex]?.title ?? '');
+    panel.append(this.el('div', sceneTitle, 'opacity:.8;margin-bottom:6px'));
+
+    const current = onFinale ? FINALE_VALUE : String(campaign.sceneIndex + 1);
+    const sceneSelect = this.sceneSelect(current, (value) => {
+      if (value === FINALE_VALUE) this.actions.setFinale();
+      else {
+        const room = Number(value);
+        if (isValidRoom(room)) this.actions.setRoom(room);
+      }
+      this.render();
+    });
+    panel.append(this.row('Scene', sceneSelect, ''));
+
+    if (!enc) {
+      panel.append(this.el('div', 'No encounter loaded.', 'opacity:.8;margin-top:6px'));
+      return;
+    }
+
+    panel.append(this.el('div', 'Heroes', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
+    for (const hero of enc.heroes) {
+      const input = this.numberInput(hero.hp, 0, hero.maxHp, false, (value) => {
+        if (Number.isFinite(value)) this.actions.setHeroHp(hero.id, value);
+        this.render();
+      });
+      panel.append(this.row(hero.name, input, `/ ${hero.maxHp}`));
+    }
+
+    panel.append(this.el('div', 'Enemy', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
+    const boss = enc.boss;
+    const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, false, (value) => {
+      if (Number.isFinite(value)) this.actions.setBossHp(value);
+      this.render();
+    });
+    panel.append(this.row(boss.def.name, bossInput, `/ ${boss.maxHp}`));
+  }
+
+  private el(tag: string, text: string, css: string): HTMLElement {
+    const node = this.doc.createElement(tag);
+    node.textContent = text;
+    node.style.cssText = css;
+    return node;
+  }
+
+  private row(label: string, input: HTMLElement, suffix: string): HTMLElement {
+    const row = this.doc.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:6px;margin:3px 0';
+    const name = this.el('span', label, 'flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap');
+    const tail = this.el('span', suffix, 'opacity:.7;min-width:48px');
+    row.append(name, input, tail);
+    return row;
+  }
+
+  /** Dropdown of the three campaign scenes plus the cathedral finale. */
+  private sceneSelect(current: string, onCommit: (value: string) => void): HTMLSelectElement {
+    const select = this.doc.createElement('select');
+    select.style.cssText = 'width:120px;padding:2px 4px;background:#0e0a07;color:#f4ead2;border:1px solid #6b4f1d;border-radius:3px';
+    select.disabled = !this.readState().campaign;
+    const options: Array<[string, string]> = [
+      ...SCENES.map((scene, i): [string, string] => [String(i + 1), `${i + 1}. ${scene.title}`]),
+      [FINALE_VALUE, FINALE_LABEL],
+    ];
+    for (const [value, label] of options) {
+      const option = this.doc.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      option.selected = value === current;
+      select.append(option);
+    }
+    select.addEventListener('change', () => onCommit(select.value));
+    return select;
+  }
+
+  /** Commits on change (blur or Enter). NaN means the field was cleared or invalid. */
+  private numberInput(
+    value: number,
+    min: number,
+    max: number,
+    disabled: boolean,
+    onCommit: (value: number) => void,
+  ): HTMLInputElement {
+    const input = this.doc.createElement('input');
+    input.type = 'number';
+    input.min = String(min);
+    input.max = String(max);
+    input.step = '1';
+    input.value = String(value);
+    input.disabled = disabled || !this.readState().campaign;
+    input.style.cssText = 'width:64px;padding:2px 4px;background:#0e0a07;color:#f4ead2;border:1px solid #6b4f1d;border-radius:3px';
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') input.blur();
+    });
+    input.addEventListener('change', () => onCommit(input.valueAsNumber));
+    return input;
+  }
+}

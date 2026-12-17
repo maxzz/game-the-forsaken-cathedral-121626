@@ -3,15 +3,15 @@
 import { Container, Text } from 'pixi.js';
 import gsap from 'gsap';
 import { Scene } from './Scene';
-import { Backdrop } from '../entities/Backdrop';
-import { Chest } from '../entities/Chest';
-import { createHero } from '../entities/factory';
-import { HealthPlate } from '../entities/HealthPlate';
-import { Button } from '../ui/Button';
-import { CLASS_DEFS } from '../modules/config';
-import { applyUpgrade, chestOptions } from '../modules/campaign';
-import { COLORS, FONT_BODY } from '../game/theme';
-import { killDeep } from '../game/motion';
+import { Backdrop } from '../../entities/Backdrop';
+import { Chest } from '../../entities/Chest';
+import { createHero } from '../../entities/factory';
+import { HealthPlate } from '../../entities/HealthPlate';
+import { Button } from '../../ui/Button';
+import { CLASS_DEFS } from '../config';
+import { applyUpgrade, chestOptions } from '../campaign';
+import { COLORS, FONT_BODY } from '../../game/theme';
+import { killDeep } from '../../game/motion';
 
 const BACKDROP_KEY: Record<string, string> = { cave1: 'backdrop_cave1', cave2: 'backdrop_cave2', lakeside: 'backdrop_lakeside' };
 
@@ -20,7 +20,7 @@ export class ChestScene extends Scene {
   private fxLayer = new Container();
   private panel = new Container();
   private heroIndex = 0;
-  private fighters = new Map<string, import('../entities/Fighter').Fighter>();
+  private fighters = new Map<string, import('../../entities/Fighter').Fighter>();
   private doneBtn: Button | null = null;
 
   override enter(): void {

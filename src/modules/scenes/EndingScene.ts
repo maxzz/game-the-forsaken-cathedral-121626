@@ -1,12 +1,12 @@
 // Campaign ending: victory stats or defeat with retry.
 import { Text } from 'pixi.js';
 import { Scene } from './Scene';
-import { Backdrop } from '../entities/Backdrop';
-import { TreasureHall } from '../entities/TreasureHall';
-import { Button } from '../ui/Button';
-import { BOSS_DEFS } from '../modules/config';
-import { COLORS, FONT_BODY, FONT_TITLE } from '../game/theme';
-import { killDeep } from '../game/motion';
+import { Backdrop } from '../../entities/Backdrop';
+import { TreasureHall } from '../../entities/TreasureHall';
+import { Button } from '../../ui/Button';
+import { BOSS_DEFS } from '../config';
+import { COLORS, FONT_BODY, FONT_TITLE } from '../../game/theme';
+import { killDeep } from '../../game/motion';
 
 export class EndingScene extends Scene {
   override enter(): void {

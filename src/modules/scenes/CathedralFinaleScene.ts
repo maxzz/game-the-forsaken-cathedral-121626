@@ -3,15 +3,15 @@
 import { Container, Text } from 'pixi.js';
 import gsap from 'gsap';
 import { Scene } from './Scene';
-import { Backdrop } from '../entities/Backdrop';
-import { TreasureHall } from '../entities/TreasureHall';
-import { createHero } from '../entities/factory';
+import { Backdrop } from '../../entities/Backdrop';
+import { TreasureHall } from '../../entities/TreasureHall';
+import { createHero } from '../../entities/factory';
 import { DialogueOverlay } from './combat/DialogueOverlay';
-import { Button } from '../ui/Button';
-import { burst } from '../fx/particles';
-import { FINALE_DIALOGUE } from '../modules/config';
-import { COLORS, FONT_TITLE } from '../game/theme';
-import { REDUCED, killDeep } from '../game/motion';
+import { Button } from '../../ui/Button';
+import { burst } from '../../fx/particles';
+import { FINALE_DIALOGUE } from '../config';
+import { COLORS, FONT_TITLE } from '../../game/theme';
+import { REDUCED, killDeep } from '../../game/motion';
 
 export class CathedralFinaleScene extends Scene {
   private fxLayer = new Container();
