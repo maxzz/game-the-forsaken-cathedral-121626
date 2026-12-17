@@ -1,0 +1,62 @@
+// localStorage access for debug mode. Every call is guarded: private mode or a
+// disabled storage must never break the game. The KeyValue interface lets tests
+// pass an in-memory store.
+
+export const FLAG_KEY = 'forsaken-cathedral-debug';
+export const SCENE_KEY = 'forsaken-cathedral-debug-scene';
+
+export interface KeyValue {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+/** The browser's localStorage, or null when it is unavailable. */
+export function browserStorage(): KeyValue | null {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function readFlag(kv: KeyValue | null): boolean {
+  try {
+    return kv?.getItem(FLAG_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function writeFlag(kv: KeyValue | null, on: boolean): void {
+  try {
+    if (on) kv?.setItem(FLAG_KEY, '1');
+    else kv?.removeItem(FLAG_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+export function readSceneRaw(kv: KeyValue | null): string | null {
+  try {
+    return kv?.getItem(SCENE_KEY) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeSceneRaw(kv: KeyValue | null, raw: string): void {
+  try {
+    kv?.setItem(SCENE_KEY, raw);
+  } catch {
+    /* ignore */
+  }
+}
+
+export function clearScene(kv: KeyValue | null): void {
+  try {
+    kv?.removeItem(SCENE_KEY);
+  } catch {
+    /* ignore */
+  }
+}

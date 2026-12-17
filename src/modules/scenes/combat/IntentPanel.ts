@@ -1,11 +1,11 @@
 // The boss's visible preparation: rolled dice and named intentions,
 // shown before anyone locks so the party can answer it.
 import { Container, Graphics, Text } from 'pixi.js';
-import { Panel } from '../../ui/Panel';
-import type { GameAssets } from '../../game/assets';
-import { COLORS, FONT_BODY } from '../../game/theme';
-import type { EncounterState } from '../../modules/state';
-import { getHero } from '../../modules/state';
+import { Panel } from '../../../ui/Panel';
+import type { GameAssets } from '../../../game/assets';
+import { COLORS, FONT_BODY } from '../../../game/theme';
+import type { EncounterState } from '../../state';
+import { getHero } from '../../state';
 
 export class IntentPanel extends Container {
   private diceRow = new Container();

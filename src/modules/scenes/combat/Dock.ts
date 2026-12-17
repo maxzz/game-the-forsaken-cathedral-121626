@@ -1,12 +1,12 @@
 // Bottom dock: shows exactly one phase panel at a time.
 import { Container, Graphics } from 'pixi.js';
-import { COLORS } from '../../game/theme';
+import { COLORS } from '../../../game/theme';
 import { RollPanel } from './RollPanel';
 import { PlanPanel, type PlanCallbacks } from './PlanPanel';
 import { ConfirmPanel } from './ConfirmPanel';
 import { ResolvePanel } from './ResolvePanel';
-import type { GameAssets } from '../../game/assets';
-import type { EncounterState } from '../../modules/state';
+import type { GameAssets } from '../../../game/assets';
+import type { EncounterState } from '../../state';
 
 export interface DockCallbacks extends PlanCallbacks {
   onRoll(): void;

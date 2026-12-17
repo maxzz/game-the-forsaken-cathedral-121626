@@ -1,10 +1,10 @@
 // Dialogue banner: advanced by hand, skippable by the host, shown before results.
 import { Container, Text } from 'pixi.js';
-import { Panel } from '../../ui/Panel';
-import { Button } from '../../ui/Button';
-import type { GameAssets } from '../../game/assets';
-import type { DialogueLine } from '../../modules/config';
-import { COLORS, FONT_BODY } from '../../game/theme';
+import { Panel } from '../../../ui/Panel';
+import { Button } from '../../../ui/Button';
+import type { GameAssets } from '../../../game/assets';
+import type { DialogueLine } from '../../config';
+import { COLORS, FONT_BODY } from '../../../game/theme';
 
 export class DialogueOverlay extends Container {
   private speaker: Text;

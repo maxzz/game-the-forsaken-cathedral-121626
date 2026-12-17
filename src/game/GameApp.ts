@@ -11,14 +11,15 @@ import { Toast } from '../ui/Toast';
 import { COLORS, DESIGN_H, DESIGN_W, FONT_TITLE } from './theme';
 import { advanceScene, currentScene, isFinalScene } from '../modules/campaign';
 import { createAppState, startScene, type Screen } from '../modules/app';
-import { Scene, type SceneCtx } from '../scenes/Scene';
-import { RosterScene } from '../scenes/RosterScene';
-import { CombatScene } from '../scenes/CombatScene';
-import { ChestScene } from '../scenes/ChestScene';
-import { TransitionScene } from '../scenes/TransitionScene';
-import { CathedralFinaleScene } from '../scenes/CathedralFinaleScene';
-import { EndingScene } from '../scenes/EndingScene';
+import { Scene, type SceneCtx } from '../modules/scenes/Scene';
+import { RosterScene } from '../modules/scenes/RosterScene';
+import { CombatScene } from '../modules/scenes/CombatScene';
+import { ChestScene } from '../modules/scenes/ChestScene';
+import { TransitionScene } from '../modules/scenes/TransitionScene';
+import { CathedralFinaleScene } from '../modules/scenes/CathedralFinaleScene';
+import { EndingScene } from '../modules/scenes/EndingScene';
 import { killDeep } from './motion';
+import { installDebug } from '../debug/install';
 
 const BACKDROP_KEY: Record<string, string> = { cave1: 'backdrop_cave1', cave2: 'backdrop_cave2', lakeside: 'backdrop_lakeside' };
 const POOL_COLOR: Record<string, number> = { cave1: 0x2fd8c8, cave2: 0x37e08a, lakeside: 0x7fb8d8 };
@@ -92,7 +93,14 @@ export class GameApp {
     if (import.meta.env.DEV) {
       (window as unknown as { __game: unknown }).__game = { store: this.store, app: this.app, game: this };
     }
-    this.route('roster');
+    installDebug({ store: this.store, reroute: () => this.reroute() });
+    this.route(this.store.state.screen);
+  }
+
+  /** Force the current screen to rebuild, e.g. after a debug room jump. */
+  private reroute(): void {
+    this.currentScreen = 'loading';
+    this.store.notify();
   }
 
   private resize(): void {

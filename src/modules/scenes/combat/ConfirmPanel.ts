@@ -1,11 +1,11 @@
 // Host confirms the turn order before resolution.
 import { Container, Text } from 'pixi.js';
-import { Button } from '../../ui/Button';
-import type { GameAssets } from '../../game/assets';
-import { CLASS_DEFS } from '../../modules/config';
-import type { EncounterState } from '../../modules/state';
-import { getHero, livingHeroes } from '../../modules/state';
-import { COLORS, FONT_BODY } from '../../game/theme';
+import { Button } from '../../../ui/Button';
+import type { GameAssets } from '../../../game/assets';
+import { CLASS_DEFS } from '../../config';
+import type { EncounterState } from '../../state';
+import { getHero, livingHeroes } from '../../state';
+import { COLORS, FONT_BODY } from '../../../game/theme';
 
 export class ConfirmPanel extends Container {
   private list = new Container();

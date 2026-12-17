@@ -4,11 +4,11 @@
 import { Container } from 'pixi.js';
 import gsap from 'gsap';
 import { Scene } from './Scene';
-import { Backdrop } from '../entities/Backdrop';
-import { Pools } from '../entities/Pools';
-import { Fighter } from '../entities/Fighter';
-import { createHero, createBoss } from '../entities/factory';
-import { HealthPlate } from '../entities/HealthPlate';
+import { Backdrop } from '../../entities/Backdrop';
+import { Pools } from '../../entities/Pools';
+import { Fighter } from '../../entities/Fighter';
+import { createHero, createBoss } from '../../entities/factory';
+import { HealthPlate } from '../../entities/HealthPlate';
 import { TopBar } from './combat/TopBar';
 import { IntentPanel } from './combat/IntentPanel';
 import { CombatLog } from './combat/CombatLog';
@@ -16,26 +16,26 @@ import { DialogueOverlay } from './combat/DialogueOverlay';
 import { ResultsOverlay } from './combat/ResultsOverlay';
 import { DiceDirector } from './combat/DiceDirector';
 import { Dock } from './combat/Dock';
-import { DEFEAT_LINES } from '../modules/config';
-import { isFinalScene } from '../modules/campaign';
+import { DEFEAT_LINES } from '../config';
+import { isFinalScene } from '../campaign';
 import {
   confirmOrder, finishIntro, lockQueue, planDie, resolveNext,
   reorderQueue, rollRound, setTurnOrder, unplanDie,
   type ResolutionEvent,
-} from '../modules/encounter';
-import type { EncounterState } from '../modules/state';
-import { getHero } from '../modules/state';
-import { seededRng, type Rng } from '../modules/dice';
-import { slashTrail } from '../fx/SlashTrail';
-import { spellImpact } from '../fx/SpellImpact';
-import { holyBeam } from '../fx/HolyBeam';
-import { groundShockwave } from '../fx/GroundShockwave';
-import { wardFlash } from '../fx/WardFlash';
-import { healMotes } from '../fx/HealMotes';
-import { burst } from '../fx/particles';
-import { floatText } from '../ui/FloatingText';
-import { REDUCED, delay, dur, killDeep, shake } from '../game/motion';
-import type { SfxName } from '../game/audio';
+} from '../encounter';
+import type { EncounterState } from '../state';
+import { getHero } from '../state';
+import { seededRng, type Rng } from '../dice';
+import { slashTrail } from '../../fx/SlashTrail';
+import { spellImpact } from '../../fx/SpellImpact';
+import { holyBeam } from '../../fx/HolyBeam';
+import { groundShockwave } from '../../fx/GroundShockwave';
+import { wardFlash } from '../../fx/WardFlash';
+import { healMotes } from '../../fx/HealMotes';
+import { burst } from '../../fx/particles';
+import { floatText } from '../../ui/FloatingText';
+import { REDUCED, delay, dur, killDeep, shake } from '../../game/motion';
+import type { SfxName } from '../../game/audio';
 
 const BACKDROP_KEY: Record<string, string> = {
   cave1: 'backdrop_cave1', cave2: 'backdrop_cave2', lakeside: 'backdrop_lakeside',
@@ -253,7 +253,7 @@ export class CombatScene extends Scene {
     this.refresh();
   }
 
-  private handlePlan(dieIndex: number, kind: import('../modules/config').ActionKind): void {
+  private handlePlan(dieIndex: number, kind: import('../config').ActionKind): void {
     if (this.storeLocked) return;
     const enc = this.enc;
     const planner = enc.plannerId;

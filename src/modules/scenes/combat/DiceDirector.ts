@@ -3,12 +3,12 @@
 // and flies spent dice to their dock slots.
 import { Container, Graphics } from 'pixi.js';
 import * as THREE from 'three';
-import { simulateThrow, type DieThrowSpec } from '../../dice/throw-simulation';
-import { DiceLayer } from '../../dice/dice-layer';
-import type { AudioDirector } from '../../game/audio';
-import { REDUCED } from '../../game/motion';
-import { CLASS_DEFS } from '../../modules/config';
-import type { EncounterState } from '../../modules/state';
+import { simulateThrow, type DieThrowSpec } from '../../../dice/throw-simulation';
+import { DiceLayer } from '../../../dice/dice-layer';
+import type { AudioDirector } from '../../../game/audio';
+import { REDUCED } from '../../../game/motion';
+import { CLASS_DEFS } from '../../config';
+import type { EncounterState } from '../../state';
 
 interface DieMap { heroId: string | null; dieIndex: number; }
 
