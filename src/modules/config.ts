@@ -41,7 +41,7 @@ export const CLASS_DEFS: Record<ClassId, ClassDef> = {
     ],
   },
   battle_mage: {
-    id: 'battle_mage', name: 'Battle Mage', title: 'Crystal Adept', weapon: 'Crystal Staff',
+    id: 'battle_mage', name: 'Witch', title: 'Crystal Adept', weapon: 'Crystal Staff',
     rimColor: 0x4f7dd9, hp: 28, dice: 2, strikeBonus: 1, healBonus: 0, judgmentBonus: 2,
     actions: [
       act('strike', 'Arc Bolt', 0, 'Deal the die as damage, +1.'),
@@ -76,6 +76,23 @@ export const CLASS_DEFS: Record<ClassId, ClassDef> = {
 };
 
 export const CLASS_ORDER: ClassId[] = ['knight', 'battle_mage', 'duelist', 'cleric'];
+
+export interface CombatCardDef {
+  id: string;
+  name: string;
+  blurb: string;
+  damage: number;
+}
+
+// The combat deck is intentionally small for now. Each card currently has the
+// same effect so the assignment/reveal loop can be tested before card variety
+// is added.
+export const COMBAT_CARDS: CombatCardDef[] = [
+  { id: 'blood_mark', name: 'Blood Mark', blurb: 'Suffer 3 damage.', damage: 1 },
+  { id: 'ashen_oath', name: 'Ashen Oath', blurb: 'Suffer 3 damage.', damage: 3 },
+  { id: 'grave_whisper', name: 'Grave Whisper', blurb: 'Suffer 3 damage.', damage: 5 },
+  { id: 'thorned_fate', name: 'Thorned Fate', blurb: 'Suffer 3 damage.', damage: 3 },
+];
 
 // --- shared combat numbers (prototype stand-ins, doubled from the d6 design) ---
 export const NUMBERS = {

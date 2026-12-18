@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOSS_DEFS, SCENES } from '../src/modules/config';
+import { BOSS_DEFS, COMBAT_CARDS, SCENES } from '../src/modules/config';
 import { seededRng } from '../src/modules/dice';
 import {
   confirmOrder, createEncounterWithBoss, finishIntro, lockQueue,
@@ -40,6 +40,31 @@ describe('session roster', () => {
 });
 
 describe('round flow', () => {
+  it('deals facedown cards and reveals the assigned card at end of turn', () => {
+    expect(COMBAT_CARDS).toHaveLength(4);
+    const enc = makeEncounter([{ id: 'h1', name: 'A', classId: 'knight' }]);
+    expect(enc.combatCards).toHaveLength(1);
+    expect(enc.combatCards[0].revealed).toBe(false);
+
+    finishIntro(enc);
+    rollRound(enc, seededRng(42));
+    expect(enc.combatCards[0].revealed).toBe(false);
+    enc.heroes[0].dice = [5, 2];
+    enc.heroes[0].planned = [null, null];
+    expect(planDie(enc, 'h1', 0, 'strike')).toBeNull();
+    expect(lockQueue(enc, 'h1')).toBeNull();
+    toResolve(enc);
+
+    const strike = resolveNext(enc, seededRng(1))!;
+    expect(strike.kind).toBe('strike');
+    const beforeCard = enc.heroes[0].hp;
+    const card = resolveNext(enc, seededRng(1))!;
+    expect(card.kind).toBe('card');
+    expect(card.damage).toBe(3);
+    expect(enc.heroes[0].hp).toBe(beforeCard - 3);
+    expect(enc.combatCards[0].revealed).toBe(true);
+  });
+
   it('rolls openly, prepares the boss, locks, confirms and resolves', () => {
     const enc = makeEncounter([{ id: 'h1', name: 'A', classId: 'knight' }]);
     finishIntro(enc);

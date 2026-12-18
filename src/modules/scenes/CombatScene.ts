@@ -17,6 +17,7 @@ import { ResultsOverlay } from './combat/ResultsOverlay';
 import { DiceDirector } from './combat/DiceDirector';
 import { Dock } from './combat/Dock';
 import { DEFEAT_LINES } from '../config';
+import { COMBAT_CARDS } from '../config';
 import { isFinalScene } from '../campaign';
 import {
   confirmOrder, finishIntro, lockQueue, planDie, resolveNext,
@@ -34,6 +35,7 @@ import { wardFlash } from '../../fx/WardFlash';
 import { healMotes } from '../../fx/HealMotes';
 import { burst } from '../../fx/particles';
 import { floatText } from '../../ui/FloatingText';
+import { CombatCard } from './combat/CombatCard';
 import { REDUCED, delay, dur, killDeep, shake } from '../../game/motion';
 import type { SfxName } from '../../game/audio';
 
@@ -50,6 +52,7 @@ export class CombatScene extends Scene {
   private enc!: EncounterState;
   private fighters = new Map<string, Fighter>();
   private plates = new Map<string, HealthPlate>();
+  private combatCards = new Map<string, CombatCard>();
   private bossFighter!: Fighter;
   private bossPlate!: HealthPlate;
   private slots = new Map<string, { x: number; y: number }>();
@@ -95,6 +98,10 @@ export class CombatScene extends Scene {
       plate.position.set(x, groundY - f.displayHeight - 34);
       this.plates.set(hero.id, plate);
       this.addChild(plate);
+      const card = new CombatCard();
+      card.position.set(x, groundY - f.displayHeight - 154);
+      this.combatCards.set(hero.id, card);
+      this.addChild(card);
     });
     this.bossFighter = createBoss(assets, enc.boss.def.id);
     this.bossFighter.position.set(1555, groundY);
@@ -186,6 +193,7 @@ export class CombatScene extends Scene {
     const enc = this.enc;
     if (!enc) return;
     this.refreshPlates();
+    this.refreshCombatCards();
     this.topBar?.update(enc, this.ctx.audio.muted);
     this.intent?.update(enc, this.resolvedBossDice);
     this.combatLog?.update(enc.log);
@@ -214,6 +222,13 @@ export class CombatScene extends Scene {
       this.plates.get(hero.id)?.update(hero.hp, hero.maxHp, hero.block, hero.alive);
     }
     this.bossPlate?.update(Math.max(0, this.enc.boss.hp), this.enc.boss.maxHp, this.enc.boss.block, this.enc.boss.hp > 0);
+  }
+
+  private refreshCombatCards(): void {
+    for (const cardState of this.enc.combatCards) {
+      const cardDef = COMBAT_CARDS.find((card) => card.id === cardState.id);
+      if (cardDef) this.combatCards.get(cardState.heroId)?.setCard(cardDef, cardState.revealed);
+    }
   }
 
   private handleKey(e: KeyboardEvent): void {
@@ -379,6 +394,9 @@ export class CombatScene extends Scene {
     const home = this.slots.get(ev.actor === 'hero' ? ev.heroId! : 'boss') ?? { x: actor.position.x, y: actor.position.y };
     const isAttack = ['strike', 'reckless', 'judgment', 'crush', 'smite'].includes(ev.kind);
     const isHeal = ev.kind === 'hymn';
+    const isCard = ev.kind === 'card';
+
+    if (isCard && ev.heroId) this.combatCards.get(ev.heroId)?.reveal();
 
     // Swing sound at the start of the motion.
     if (isAttack) {
@@ -386,6 +404,8 @@ export class CombatScene extends Scene {
       else this.ctx.audio.playSfx(ev.kind === 'crush' ? 'boss_slam' : 'spell', 0.85);
     } else if (isHeal) {
       this.ctx.audio.playSfx('heal', 0.85);
+    } else if (isCard) {
+      this.ctx.audio.playSfx('hero_hurt', 0.7);
     } else if (ev.kind === 'guard' || ev.kind === 'brace' || ev.kind === 'guard-hold') {
       this.ctx.audio.playSfx('guard', 0.7);
     }
@@ -415,6 +435,9 @@ export class CombatScene extends Scene {
       await delay(0.22);
     } else if (isHeal) {
       await delay(0.3);
+      await doImpact();
+    } else if (isCard) {
+      await delay(0.24);
       await doImpact();
     } else {
       // guard / brace / guard-hold
@@ -489,6 +512,10 @@ export class CombatScene extends Scene {
       }
       case 'hymn': {
         void healMotes(this.fxLayer, tf.x, tf.y);
+        break;
+      }
+      case 'card': {
+        void burst(this.fxLayer, tc.x, tc.y, { color: 0xff6b6b, count: 12, speed: 170, size: 24, dirX: 0 });
         break;
       }
       default:

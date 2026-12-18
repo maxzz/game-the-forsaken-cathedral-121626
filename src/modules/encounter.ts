@@ -1,11 +1,11 @@
 // The round: dialogue, roll, plan, confirm, resolve. One action resolves
 // at a time; resolveNext returns a ResolutionEvent for the presentation
 // layer to animate before the next command is accepted.
-import { CLASS_DEFS, NUMBERS, type ActionKind, type ClassId, type SceneDef } from './config';
+import { CLASS_DEFS, COMBAT_CARDS, NUMBERS, type ActionKind, type ClassId, type SceneDef } from './config';
 import { rollDie, type Rng } from './dice';
 import { prepareBoss } from './opponent';
 import { damageBoss, damageHero, healHero, weakestAlly, noteFall } from './combat';
-import type { EncounterState, HeroState, ResolutionItem } from './state';
+import type { CombatCardState, EncounterState, HeroState, ResolutionItem } from './state';
 import { getHero, livingHeroes, pushLog } from './state';
 
 export interface HeroSetup {
@@ -21,7 +21,7 @@ export interface ResolutionEvent {
   actor: 'hero' | 'boss';
   heroId?: string;
   classId?: ClassId;
-  kind: ActionKind | 'crush' | 'smite' | 'brace' | 'guard-hold';
+  kind: ActionKind | 'crush' | 'smite' | 'brace' | 'guard-hold' | 'card';
   die: number;
   dieIndex: number;
   targetId: string | null; // 'boss' or hero id
@@ -34,6 +34,14 @@ export interface ResolutionEvent {
   fallback?: string;
   message: string;
   outcome: EncounterState['outcome'];
+  cardId?: string;
+}
+
+function dealCombatCards(enc: EncounterState, rng?: Rng): void {
+  enc.combatCards = enc.heroes.map((hero, index): CombatCardState => {
+    const cardIndex = rng ? Math.floor(rng() * COMBAT_CARDS.length) : index % COMBAT_CARDS.length;
+    return { id: COMBAT_CARDS[cardIndex].id, heroId: hero.id, revealed: false };
+  });
 }
 
 export function createEncounterWithBoss(
@@ -64,8 +72,10 @@ export function createEncounterWithBoss(
     plannerId: null,
     turnOrder: [],
     resolution: [],
+    combatCards: [],
     log: [],
   };
+  dealCombatCards(enc);
   pushLog(enc, `${bossDef.name} — ${bossDef.title} (${bossHp} HP) bars the way.`);
   return enc;
 }
@@ -78,6 +88,8 @@ export function finishIntro(enc: EncounterState): void {
 export function rollRound(enc: EncounterState, rng: Rng): void {
   if (enc.phase !== 'roll' && enc.phase !== 'resolve') return;
   enc.round += 1;
+  // Deal a fresh facedown card to every hero at the start of each round.
+  dealCombatCards(enc, rng);
   for (const h of enc.heroes) {
     h.block = 0;
     h.queue = [];
@@ -177,6 +189,10 @@ export function confirmOrder(enc: EncounterState): string | null {
     for (const q of hero.queue) {
       items.push({ actor: 'hero', heroId, kind: q.kind, dieIndex: q.dieIndex, die: q.die });
     }
+    const card = enc.combatCards.find((c) => c.heroId === heroId);
+    if (card) {
+      items.push({ actor: 'hero', heroId, kind: 'card', dieIndex: -1, die: 0, cardId: card.id });
+    }
   }
   // Boss acts after the party; primary die first among its actions. The
   // prepared guard is already raised, so it resolves as a logged hold.
@@ -236,7 +252,34 @@ function resolveHero(enc: EncounterState, item: ResolutionItem): ResolutionEvent
     targetId: 'boss', damage: 0, blocked: 0, heal: 0, selfDamage: 0,
     actorDied: false, targetDied: false, outcome: null,
     message: '',
+    cardId: item.cardId,
   };
+
+  if (item.kind === 'card') {
+    const cardState = enc.combatCards.find((card) => card.heroId === hero.id && card.id === item.cardId);
+    const cardDef = COMBAT_CARDS.find((card) => card.id === item.cardId);
+    if (!cardState || !cardDef) {
+      ev.message = `${hero.name}'s card cannot be found.`;
+      ev.outcome = enc.outcome;
+      return ev;
+    }
+    cardState.revealed = true;
+    ev.targetId = hero.id;
+    if (hero.alive && hero.hp > 0) {
+      const hit = damageHero(enc, hero, cardDef.damage);
+      ev.damage = hit.dealt;
+      ev.blocked = hit.blocked;
+      ev.targetDied = hit.died;
+      ev.message = `${hero.name} reveals ${cardDef.name} and suffers ${hit.dealt}${hit.blocked ? ` (${hit.blocked} blocked)` : ''}.`;
+      if (hit.died) noteFall(enc, hero.id);
+    } else {
+      ev.message = `${hero.name} reveals ${cardDef.name}, but the fallen acolyte suffers no further harm.`;
+    }
+    pushLog(enc, ev.message);
+    checkOutcome(enc);
+    ev.outcome = enc.outcome;
+    return ev;
+  }
   pushLog(enc, `${hero.name} — ${aDef.name} (${item.die})`);
 
   // A dead actor's queued actions fall back to Brace (they cannot act).
