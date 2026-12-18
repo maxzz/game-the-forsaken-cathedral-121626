@@ -44,16 +44,23 @@ export interface BossState {
   prepared: BossPreparedAction[];
 }
 
+export interface CombatCardState {
+  id: string;
+  heroId: string;
+  revealed: boolean;
+}
+
 export type EncounterPhase = 'intro' | 'roll' | 'plan' | 'confirm' | 'resolve' | 'done';
 export type Outcome = 'victory' | 'defeat' | null;
 
 export interface ResolutionItem {
   actor: 'hero' | 'boss';
   heroId?: string;
-  kind: ActionKind | 'crush' | 'smite' | 'brace';
+  kind: ActionKind | 'crush' | 'smite' | 'brace' | 'card';
   dieIndex: number;
   die: number;
   bossActionIndex?: number;
+  cardId?: string;
 }
 
 export interface EncounterState {
@@ -67,6 +74,7 @@ export interface EncounterState {
   plannerId: string | null; // hero currently planning (registration order)
   turnOrder: string[]; // confirmed hero order for resolution
   resolution: ResolutionItem[];
+  combatCards: CombatCardState[];
   log: string[];
 }
 
