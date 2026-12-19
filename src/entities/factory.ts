@@ -1,13 +1,13 @@
 // Character factories by id.
 import type { GameAssets } from '../game/assets';
 import { Fighter } from './Fighter';
-import { createKnight } from './Knight';
+import { createKnight } from './2-1-knight';
 import { createBattleMage } from './BattleMage';
-import { createDuelist } from './Duelist';
-import { createCleric } from './Cleric';
-import { createBossCave } from './BossCave';
-import { createBossDeep } from './BossDeep';
-import { createBossLake } from './BossLake';
+import { createDuelist } from './2-4-duelist';
+import { createCleric } from './2-3-cleric';
+import { createBossCave } from './1-1-boss-cave';
+import { createBossDeep } from './1-2-boss-deep';
+import { createBossLake } from './1-3-boss-lake';
 import type { ClassId } from '../modules/config';
 
 export function createHero(assets: GameAssets, classId: ClassId): Fighter {
