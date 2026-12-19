@@ -30,6 +30,9 @@ isProject: false
 - Dice: the player queues a rolled die onto a card (the existing `setQueuedDie` flow). The die value picks that card's effect amount.
 - Status effects: add `bleeding` and `weaken`. `treat` removes one status, and the die value sets the strength.
 - Visuals: should be highlighted the attack, heal, and cure/treat moments for  both heros and anamies.
+- Enemy item effects: each enemy has its own fixed list of Card-style items with `effects`, the same shape as hero cards.
+- Enemy resolution: the enemy rolls its own action dice and queues them onto its items. Die values are random and set amounts through the same EffectLevels lookup as heroes. Enemies do not use a fixed pattern.
+- Symmetry: enemy `damage` hits a hero, enemy `heal` restores the enemy, and enemy `treat` removes a status from the enemy. Statuses (`bleeding`, `weaken`) apply to both heroes and enemies.
 
 ## Changes
 
@@ -46,14 +49,17 @@ isProject: false
    - Keep the queued-die badge and `setQueuedDie`.
    - When a card is selected based on the discarded dice value, you must take the corresponding die from the area where the thrown available  dice are displayed and place it onto the chosen card. This is done purely for visualization, to show that the die has already been selected.
 3. Hand: wherever `ActionCard` is instantiated and `ActionKind` is referenced (config in `src/modules/config`, combat screen), render `cardDefs[hero]` for each chosen hero. Remove the ActionKind mapping.
+   - Enemy item lists: add an `items: Card[]` (or equivalent) to each enemy class (`src/entities/1-1-boss-cave.ts`, `src/entities/1-2-boss-deep.ts`), defined alongside the hero card data.
 4. Effect resolution at attack time
    - On attack, for each queued card, compute the amount per effect type: `damage` to the target enemy, `heal` to the hero, `treat` to the hero.
+   - Enemy turns run the same resolution: each queued enemy item applies `damage` to a hero, `heal` and `treat` to the enemy. Share one resolver for heroes and enemies rather than two code paths.
    - Treat looks up the die value in the level table and removes one matching status, with strength from the die.
    - Hook into `Fighter.watchImpactFrame` (src/entities/Fighter.ts), which fires at the strike frames, so effects apply on impact.
 5. Status system (new, minimal)
    - Add `bleeding` and `weaken` to a status type on the actor (hero and enemy).
    - Apply and tick them in the combat loop. Damage over time and attack reduction are the only behaviour needed for now.
    - There will be more of these, so please implement it in such a way that it’s easy to add new ones in the future.
+   - Statuses apply to heroes and enemies alike, so the status registry must not assume an owner type.
 6. Visual effects
    - Attack: reuse the existing hurt/hit flash on the target.
    - Heal: a green or gold pulse on the hero.
