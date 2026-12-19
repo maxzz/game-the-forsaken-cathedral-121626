@@ -50,9 +50,8 @@ export class IntentPanel extends Container {
     const lines = enc.boss.prepared.map((a) => {
       const done = resolvedBossDice.has(a.dieIndex) ? ' ✓' : '';
       if (a.kind === 'guard') return `${a.label} (${a.die}) — self +${a.die} block${done}`;
-      const target = a.targetHeroId ? getHero(enc, a.targetHeroId)?.name ?? '?' : '?';
-      const val = a.kind === 'crush' ? a.die + enc.boss.def.crushBonus : a.die;
-      return `${a.label} (${a.die}→${val}) at ${target}${a.dieIndex === 0 ? ' — PRIMARY' : ''}${done}`;
+      const target = a.targetHeroId ? getHero(enc, a.targetHeroId)?.name ?? '?' : 'self';
+      return `${a.label} (${a.die}) at ${target}${a.dieIndex === 0 ? ' — PRIMARY' : ''}${done}`;
     });
     const idleText =
       enc.scene.id === 'lakeside'

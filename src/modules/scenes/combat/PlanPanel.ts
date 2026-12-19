@@ -7,11 +7,12 @@ import type { GameAssets } from '../../../game/assets';
 import { CLASS_DEFS } from '../../config';
 import type { EncounterState, HeroState } from '../../state';
 import { getHero } from '../../state';
+import { handFor } from '../../encounter';
 import { COLORS, FONT_BODY } from '../../../game/theme';
 import { killDeep } from '../../../game/motion';
 
 export interface PlanCallbacks {
-  onPlanDie(dieIndex: number, kind: import('../../config').ActionKind): void;
+  onPlanDie(dieIndex: number, cardIndex: number): void;
   onUnplanDie(dieIndex: number): void;
   onReorder(dieIndices: number[]): void;
   onLock(): void;
@@ -20,9 +21,11 @@ export interface PlanCallbacks {
 
 const CHIP_Y = 1012;
 const chipX = (i: number) => 88 + i * 84;
+const CARD_Y = 966;
+const cardX = (i: number) => 552 + i * 180;
 
 export class PlanPanel extends Container {
-  private cards = new Map<string, ActionCard>();
+  private cards = new Map<number, ActionCard>();
   private chips = new Container();
   private queueList = new Container();
   private plannerLabel: Text;
@@ -49,14 +52,17 @@ export class PlanPanel extends Container {
     return { x: chipX(dieIndex), y: CHIP_Y };
   }
 
+  /** Where a die lands when queued onto a card. */
+  getCardDesignPos(cardIndex: number): { x: number; y: number } {
+    return { x: cardX(cardIndex), y: CARD_Y };
+  }
+
   selectDie(dieIndex: number | null): void {
     this.selectedDie = dieIndex;
   }
 
   pressCard(index: number): void {
-    const keys = [...this.cards.keys()];
-    const card = this.cards.get(keys[index] ?? '');
-    if (card) card.onPress?.();
+    this.cards.get(index)?.onPress?.();
   }
 
   refresh(enc: EncounterState): void {
@@ -77,22 +83,25 @@ export class PlanPanel extends Container {
       this.selectedDie = firstFree >= 0 ? firstFree : null;
     }
     const def = CLASS_DEFS[hero.classId];
-    def.actions.forEach((a, i) => {
-      const card = new ActionCard(this.assets, a.kind, a.name, a.minTier, def.rimColor);
-      card.position.set(552 + i * 180, 966);
+    const hand = handFor(hero.classId);
+    hand.forEach((cardDef, i) => {
+      const card = new ActionCard(this.assets, cardDef, i, def.rimColor);
+      card.position.set(cardX(i), CARD_Y);
       card.onPress = () => {
         if (this.selectedDie === null) {
           this.cb.onHint('Pick one of your dice first (in the tray or below).');
           return;
         }
-        this.cb.onPlanDie(this.selectedDie, a.kind);
+        this.cb.onPlanDie(this.selectedDie, i);
       };
-      const queued = hero.planned.findIndex((p) => p?.kind === a.kind);
-      const dieForTier = this.selectedDie !== null ? hero.dice[this.selectedDie] : undefined;
-      card.setDisabled(dieForTier === undefined || dieForTier < a.minTier);
+      const queuedIdx = hero.planned.findIndex((p) => p?.cardIndex === i);
+      const queuedValue = queuedIdx >= 0 ? hero.dice[queuedIdx] : null;
+      // A queued die previews its own range; otherwise the selected die previews.
+      const previewValue = queuedValue ?? (this.selectedDie !== null ? hero.dice[this.selectedDie] ?? null : null);
       card.setSelected(false);
-      card.setQueuedDie(queued >= 0 ? hero.dice[queued] : null);
-      this.cards.set(a.kind, card);
+      card.setQueuedDie(queuedValue);
+      card.setPreviewValue(previewValue);
+      this.cards.set(i, card);
       this.addChild(card);
     });
     // Dice chips
@@ -120,9 +129,9 @@ export class PlanPanel extends Container {
     t.anchor.set(0.5);
     wrap.addChild(t);
     if (queued) {
-      const kindName = hero.planned[i] ? CLASS_DEFS[hero.classId].actions.find((a) => a.kind === hero.planned[i]!.kind)?.name ?? '' : '';
+      const cardName = hero.planned[i] ? handFor(hero.classId)[hero.planned[i]!.cardIndex]?.name ?? '' : '';
       const small = new Text({
-        text: kindName.split(' ')[0],
+        text: cardName.split(' ')[0],
         style: { fontFamily: FONT_BODY, fontSize: 16, fill: COLORS.goldBright },
       });
       small.anchor.set(0.5, 0);
@@ -161,10 +170,9 @@ export class PlanPanel extends Container {
     this.queueList.addChild(title);
     const order = this.displayOrder(hero);
     order.forEach((dieIdx, pos) => {
-      const kind = hero.planned[dieIdx]!.kind;
-      const aDef = CLASS_DEFS[hero.classId].actions.find((a) => a.kind === kind)!;
+      const cardDef = handFor(hero.classId)[hero.planned[dieIdx]!.cardIndex];
       const row = new Text({
-        text: `${pos + 1}. ${aDef.name} (${hero.dice[dieIdx]})`,
+        text: `${pos + 1}. ${cardDef.name} (${hero.dice[dieIdx]})`,
         style: { fontFamily: FONT_BODY, fontSize: 24, fill: COLORS.parchment },
       });
       row.position.set(1408, 922 + pos * 36);

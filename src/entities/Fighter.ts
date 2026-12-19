@@ -161,6 +161,19 @@ export class Fighter extends Container {
     }
   }
 
+  /** Brief colour pulse on the sprite: heal (gold/green), cure, or status feedback. */
+  pulse(color: number, seconds = 0.5): void {
+    const s = this.sprite;
+    if (!s) return;
+    s.tint = color;
+    gsap.to(s, {
+      tint: this.weaponTint,
+      overwrite: 'auto',
+      duration: REDUCED ? 0.1 : seconds,
+      onComplete: () => { s.tint = this.weaponTint; },
+    });
+  }
+
   /** Bosses own a hurt sheet; heroes use hurtFlash. */
   playHurtSheet(): Promise<void> {
     if (!this.assets.animTextures(this.config.id, 'hurt').length) {

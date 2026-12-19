@@ -1,16 +1,8 @@
 // Stand-in numbers and content catalog. Everything tunable lives here:
-// per-class stats and action names, per-boss tiers, scene order, dialogue.
+// per-class stats, per-boss tiers, scene order, dialogue.
+// Hero actions are cards: see src/entities/8-cards-definitions.ts.
 
 export type ClassId = 'knight' | 'battle_mage' | 'duelist' | 'cleric';
-export type ActionKind = 'strike' | 'guard' | 'hymn' | 'reckless' | 'judgment';
-export type BossActionKind = 'crush' | 'smite' | 'guard';
-
-export interface ClassActionDef {
-  kind: ActionKind;
-  name: string;
-  minTier: number;
-  blurb: string;
-}
 
 export interface ClassDef {
   id: ClassId;
@@ -23,55 +15,24 @@ export interface ClassDef {
   strikeBonus: number;
   healBonus: number;
   judgmentBonus: number;
-  actions: ClassActionDef[];
 }
-
-const act = (kind: ActionKind, name: string, minTier: number, blurb: string): ClassActionDef => ({ kind, name, minTier, blurb });
 
 export const CLASS_DEFS: Record<ClassId, ClassDef> = {
   knight: {
     id: 'knight', name: 'Knight', title: 'Oathbound Blade', weapon: 'Greatsword',
     rimColor: 0xb33a3a, hp: 44, dice: 2, strikeBonus: 2, healBonus: 0, judgmentBonus: 4,
-    actions: [
-      act('strike', 'Great Strike', 0, 'Deal the die as damage, +2.'),
-      act('guard', 'Bulwark', 0, 'Block the die until round end.'),
-      act('hymn', 'Vigil', 7, 'Restore 6 health to the weakest ally.'),
-      act('reckless', 'Reckless Charge', 9, 'Die + 8 damage, take 8 yourself.'),
-      act('judgment', 'Skyfall Judgment', 11, 'Deal 24 flat damage.'),
-    ],
   },
   battle_mage: {
     id: 'battle_mage', name: 'Witch', title: 'Crystal Adept', weapon: 'Crystal Staff',
     rimColor: 0x4f7dd9, hp: 28, dice: 2, strikeBonus: 1, healBonus: 0, judgmentBonus: 2,
-    actions: [
-      act('strike', 'Arc Bolt', 0, 'Deal the die as damage, +1.'),
-      act('guard', 'Aegis Ward', 0, 'Block the die until round end.'),
-      act('hymn', 'Mend Rune', 7, 'Restore 6 health to the weakest ally.'),
-      act('reckless', 'Wildfire Surge', 9, 'Die + 8 damage, take 8 yourself.'),
-      act('judgment', 'Starfall', 11, 'Deal 22 flat damage.'),
-    ],
   },
   duelist: {
     id: 'duelist', name: 'Duelist', title: 'Scarlet Fencer', weapon: 'Twin Blades',
     rimColor: 0x2fae8f, hp: 34, dice: 2, strikeBonus: 1, healBonus: 2, judgmentBonus: 0,
-    actions: [
-      act('strike', 'Twin Fang', 0, 'Deal the die as damage, +1.'),
-      act('guard', 'Parry', 0, 'Block the die until round end.'),
-      act('hymn', 'Second Wind', 7, 'Restore 8 health to the weakest ally.'),
-      act('reckless', 'Fury Flurry', 9, 'Die + 8 damage, take 8 yourself.'),
-      act('judgment', 'Execution', 11, 'Deal 20 flat damage.'),
-    ],
   },
   cleric: {
     id: 'cleric', name: 'Cleric', title: 'Sunbound Priest', weapon: 'Holy Mace',
     rimColor: 0xd9a83f, hp: 38, dice: 2, strikeBonus: 0, healBonus: 4, judgmentBonus: 4,
-    actions: [
-      act('strike', 'Mace Blow', 0, 'Deal the die as damage.'),
-      act('guard', 'Sanctuary', 0, 'Block the die until round end.'),
-      act('hymn', 'Hymn of Mending', 7, 'Restore 10 health to the weakest ally.'),
-      act('reckless', "Zealot's Rush", 9, 'Die + 8 damage, take 8 yourself.'),
-      act('judgment', 'Divine Verdict', 11, 'Deal 24 flat damage.'),
-    ],
   },
 };
 
