@@ -16,8 +16,7 @@ import { DialogueOverlay } from './combat/DialogueOverlay';
 import { ResultsOverlay } from './combat/ResultsOverlay';
 import { DiceDirector } from './combat/DiceDirector';
 import { Dock } from './combat/Dock';
-import { DEFEAT_LINES } from '../config';
-import { COMBAT_CARDS } from '../config';
+import { COMBAT_CARDS, DEFEAT_LINES } from '../config';
 import { isFinalScene } from '../campaign';
 import {
   confirmOrder, finishIntro, lockQueue, planDie, resolveNext,
@@ -27,6 +26,7 @@ import {
 import type { EncounterState } from '../state';
 import { getHero } from '../state';
 import { seededRng, type Rng } from '../dice';
+import { statusName } from '../statuses';
 import { slashTrail } from '../../fx/SlashTrail';
 import { spellImpact } from '../../fx/SpellImpact';
 import { holyBeam } from '../../fx/HolyBeam';
@@ -36,7 +36,7 @@ import { healMotes } from '../../fx/HealMotes';
 import { burst } from '../../fx/particles';
 import { floatText } from '../../ui/FloatingText';
 import { CombatCard } from './combat/CombatCard';
-import { REDUCED, delay, dur, killDeep, shake } from '../../game/motion';
+import { REDUCED, delay, killDeep, shake } from '../../game/motion';
 import type { SfxName } from '../../game/audio';
 
 const BACKDROP_KEY: Record<string, string> = {
@@ -47,6 +47,11 @@ const BOSS_SMITE_COLOR: Record<string, number> = { boss_cave: 0xffc46b, boss_dee
 const CLASS_SFX: Record<string, SfxName> = {
   knight: 'sword', duelist: 'duelist', battle_mage: 'spell', cleric: 'holy',
 };
+
+// Feedback colours for support and status effects.
+const HEAL_GOLD = 0xffd978;
+const CURE_GOLD = 0xfff2c0;
+const STATUS_PURPLE = 0xb98cff;
 
 export class CombatScene extends Scene {
   private enc!: EncounterState;
@@ -141,7 +146,7 @@ export class CombatScene extends Scene {
 
     this.dock = new Dock(assets, {
       onRoll: () => void this.doRoll(),
-      onPlanDie: (dieIndex, kind) => this.handlePlan(dieIndex, kind),
+      onPlanDie: (dieIndex, cardIndex) => this.handlePlan(dieIndex, cardIndex),
       onUnplanDie: (dieIndex) => this.handleUnplan(dieIndex),
       onReorder: (order) => {
         const planner = enc.plannerId;
@@ -259,8 +264,11 @@ export class CombatScene extends Scene {
       const campaign = this.ctx.store.state.campaign;
       if (campaign) campaign.roundsPlayed += 1;
       this.resolvedBossDice.clear();
-      const seed = Math.floor(Math.random() * 1e9);
-      await this.director.throwRound(enc, seed);
+      // Upkeep (bleeding) can end the fight before any dice are thrown.
+      if ((enc.phase as string) !== 'done') {
+        const seed = Math.floor(Math.random() * 1e9);
+        await this.director.throwRound(enc, seed);
+      }
     } catch (err) {
       console.error('Dice throw failed', err);
       enc.phase = 'roll';
@@ -269,21 +277,23 @@ export class CombatScene extends Scene {
     this.resolving = false;
     this.ctx.store.setAnimating(false);
     this.refresh();
+    if (enc.outcome) this.showResults(enc.outcome === 'victory');
   }
 
-  private handlePlan(dieIndex: number, kind: import('../config').ActionKind): void {
+  private handlePlan(dieIndex: number, cardIndex: number): void {
     if (this.storeLocked) return;
     const enc = this.enc;
     const planner = enc.plannerId;
     if (!planner) return;
-    const err = planDie(enc, planner, dieIndex, kind);
+    const err = planDie(enc, planner, dieIndex, cardIndex);
     if (err) {
       this.ctx.toast.show(err);
       this.ctx.audio.playSfx('ui_click', 0.4);
       return;
     }
     this.ctx.audio.playSfx('ui_click', 0.85);
-    const slot = this.dock.planPanel.getChipDesignPos(dieIndex);
+    // The die flies onto the chosen card.
+    const slot = this.dock.planPanel.getCardDesignPos(cardIndex);
     void this.director.flyDieTo(planner, dieIndex, slot.x, slot.y);
     this.refresh();
   }
@@ -386,35 +396,34 @@ export class CombatScene extends Scene {
   }
 
   private async choreograph(ev: ResolutionEvent): Promise<void> {
-    const enc = this.enc;
-    void enc;
     const actor = this.fighterFor(ev.actor === 'hero' ? ev.heroId ?? null : 'boss');
     const target = this.fighterFor(ev.targetId);
     if (!actor) return;
     const home = this.slots.get(ev.actor === 'hero' ? ev.heroId! : 'boss') ?? { x: actor.position.x, y: actor.position.y };
-    const isAttack = ['strike', 'reckless', 'judgment', 'crush', 'smite'].includes(ev.kind);
-    const isHeal = ev.kind === 'hymn';
-    const isCard = ev.kind === 'card';
+    // Attacks lunge at a separate target; support and combat stay put.
+    const isAttack = ev.mode === 'attack' && !!target && target !== actor;
+    const isSupport = ev.mode === 'support';
+    const isCombat = ev.mode === 'combat';
 
-    if (isCard && ev.heroId) this.combatCards.get(ev.heroId)?.reveal();
+    if (isCombat && ev.heroId) this.combatCards.get(ev.heroId)?.reveal();
 
     // Swing sound at the start of the motion.
-    if (isAttack) {
+    if (ev.mode === 'attack') {
       if (ev.actor === 'hero' && ev.classId) this.ctx.audio.playSfx(CLASS_SFX[ev.classId] ?? 'sword', 0.85);
-      else this.ctx.audio.playSfx(ev.kind === 'crush' ? 'boss_slam' : 'spell', 0.85);
-    } else if (isHeal) {
+      else this.ctx.audio.playSfx('spell', 0.85);
+    } else if (isSupport) {
       this.ctx.audio.playSfx('heal', 0.85);
-    } else if (isCard) {
+    } else if (isCombat) {
       this.ctx.audio.playSfx('hero_hurt', 0.7);
-    } else if (ev.kind === 'guard' || ev.kind === 'brace' || ev.kind === 'guard-hold') {
+    } else if (ev.mode === 'guard') {
       this.ctx.audio.playSfx('guard', 0.7);
     }
 
     // Move in: as close as possible to the target.
     let moved = false;
-    if ((isAttack || isHeal) && target && !REDUCED) {
+    if (isAttack && target && !REDUCED) {
       const dir = Math.sign(target.position.x - actor.position.x) || (ev.actor === 'hero' ? 1 : -1);
-      const gap = isHeal ? target.halfWidth + 86 : target.halfWidth + actor.halfWidth * 0.35 + actor.reach;
+      const gap = target.halfWidth + actor.halfWidth * 0.35 + actor.reach;
       const strikeX = Math.max(100, Math.min(1820, target.position.x - dir * gap));
       await actor.moveTo(strikeX, actor.position.y, 0.34);
       moved = true;
@@ -433,125 +442,126 @@ export class CombatScene extends Scene {
       await doImpact();
       actor.clearFrameWatch();
       await delay(0.22);
-    } else if (isHeal) {
-      await delay(0.3);
-      await doImpact();
-    } else if (isCard) {
-      await delay(0.24);
+    } else if (isSupport || isCombat) {
+      await delay(0.28);
       await doImpact();
     } else {
-      // guard / brace / guard-hold
+      // guard / idle
       await delay(0.22);
-      const p = actor.chestPoint();
-      void wardFlash(this.fxLayer, p.x, p.y, actor.halfWidth + 70, ev.actor === 'boss' ? 0xb9a8d8 : 0x9fd8ff);
-      if (ev.kind === 'guard' || ev.kind === 'brace') {
-        const amt = ev.kind === 'guard' ? ev.die : 2;
-        floatText(this.fxLayer, `Block +${amt}`, p.x, p.y - 90, 0x9fd8ff, 36);
+      if (ev.mode === 'guard') {
+        const p = actor.chestPoint();
+        void wardFlash(this.fxLayer, p.x, p.y, actor.halfWidth + 70, ev.actor === 'boss' ? 0xb9a8d8 : 0x9fd8ff);
+        floatText(this.fxLayer, `Block +${ev.die}`, p.x, p.y - 90, 0x9fd8ff, 36);
       }
       this.refreshPlates();
     }
 
-    // Deaths land now (target first, then the reckless actor).
+    // Deaths land now.
     if (ev.targetDied && target) {
       if (ev.targetId === 'boss') await target.playDeathSheet();
       else await target.fallDown();
     }
-    if (ev.actorDied && ev.actor === 'hero') {
-      await actor.fallDown();
-    }
 
-    // Return home unless fallen.
-    if (moved && !ev.actorDied) {
+    // Return home unless the attacker just fell.
+    if (moved) {
       await actor.moveTo(home.x, home.y, 0.3);
       actor.playIdle();
-    } else if (!ev.actorDied && isAttack) {
+    } else if (isAttack) {
       actor.playIdle();
     }
   }
 
+  /** Impact FX for the attack itself, then floating text and feedback for each applied effect. */
   private async impactFx(ev: ResolutionEvent, actor: Fighter, target: Fighter | null): Promise<void> {
-    if (!target) return;
-    const tc = target.chestPoint();
-    const tf = target.feetPoint();
-    const dirToTarget = Math.sign(tf.x - actor.position.x) || 1;
+    if (ev.mode === 'attack' && target) this.attackFx(ev, actor, target);
 
-    switch (ev.kind) {
-      case 'strike':
-      case 'reckless':
-      case 'judgment': {
-        const big = ev.kind === 'judgment';
-        const reckless = ev.kind === 'reckless';
-        if (ev.classId === 'battle_mage') {
-          const tip = actor.weaponTipWorld();
-          await spellImpact(this.fxLayer, tip.x, tip.y, tc.x, tc.y, big ? 0x9fe8ff : 0x6fd3ff);
-          if (big) void holyBeam(this.fxLayer, tf.x, tf.y, 0x6fd3ff, true);
-        } else if (ev.classId === 'cleric') {
-          void holyBeam(this.fxLayer, tf.x, tf.y, 0xffd98a, big);
-          void slashTrail(this.fxLayer, tc.x, tc.y, { dir: 1, color: 0xffd98a, size: big ? 210 : 145 });
-        } else if (ev.classId === 'duelist') {
-          void slashTrail(this.fxLayer, tc.x, tc.y, { dir: 1, color: 0x9fe8d8, size: big ? 220 : 160, double: true });
-          if (big) void holyBeam(this.fxLayer, tf.x, tf.y, 0x9fe8d8, true);
-        } else {
-          void slashTrail(this.fxLayer, tc.x, tc.y, { dir: 1, color: 0xffe9a8, size: big ? 230 : 170, double: reckless });
-          if (big) void holyBeam(this.fxLayer, tf.x, tf.y, 0xffe9a8, true);
+    const dirToTarget = target ? Math.sign(target.feetPoint().x - actor.position.x) || 1 : 1;
+    for (const a of ev.applied) {
+      const fighter = this.fighterFor(a.targetId);
+      if (!fighter) continue;
+      const pt = fighter.chestPoint();
+      const feet = fighter.feetPoint();
+      switch (a.kind) {
+        case 'damage': {
+          const big = a.amount >= 8;
+          floatText(
+            this.fxLayer, `-${a.amount}`,
+            pt.x, pt.y - 78,
+            a.targetId === 'boss' ? 0xffe9a8 : 0xff8a7a,
+            big ? 58 : 46,
+          );
+          this.ctx.audio.playSfx(a.targetId === 'boss' ? 'boss_hurt' : 'hero_hurt', 0.85);
+          if (a.targetId === 'boss') {
+            if (!a.died) void fighter.playHurtSheet();
+          } else {
+            fighter.hurtFlash(-dirToTarget);
+          }
+          if (a.blocked) {
+            floatText(this.fxLayer, `Blocked ${a.blocked}`, pt.x, pt.y - 18, 0x9fd8ff, 30);
+          }
+          break;
         }
-        if (reckless) void burst(this.fxLayer, tc.x, tc.y, { color: 0xff7a5c, count: 20, speed: 320, size: 36, dirX: 1 });
-        if (big) shake(this, 11, 0.3);
-        break;
+        case 'heal': {
+          if (a.amount > 0) {
+            floatText(this.fxLayer, `+${a.amount}`, pt.x, pt.y - 86, 0x9fe88f, 46);
+            void healMotes(this.fxLayer, feet.x, feet.y);
+          }
+          fighter.pulse(HEAL_GOLD, 0.6);
+          break;
+        }
+        case 'treat': {
+          if (a.removed && a.status) {
+            floatText(this.fxLayer, `${statusName(a.status)} cured`, pt.x, pt.y - 86, CURE_GOLD, 36);
+            void burst(this.fxLayer, pt.x, pt.y, { color: CURE_GOLD, count: 14, speed: 150, size: 22, dirX: 0 });
+            fighter.pulse(CURE_GOLD, 0.6);
+          } else {
+            floatText(this.fxLayer, 'Nothing to cure', pt.x, pt.y - 86, 0xb9b0a0, 26);
+          }
+          break;
+        }
+        case 'status': {
+          if (a.status) {
+            floatText(this.fxLayer, statusName(a.status), pt.x, pt.y - 86, STATUS_PURPLE, 36);
+          }
+          void burst(this.fxLayer, pt.x, pt.y, { color: STATUS_PURPLE, count: 10, speed: 120, size: 20, dirX: 0 });
+          fighter.pulse(STATUS_PURPLE, 0.5);
+          break;
+        }
       }
-      case 'crush': {
-        void groundShockwave(this.fxLayer, tf.x, tf.y, 0xd8b083);
-        shake(this, 15, 0.38);
-        break;
-      }
-      case 'smite': {
-        const tip = actor.weaponTipWorld();
-        const color = BOSS_SMITE_COLOR[this.enc.boss.def.id] ?? 0xffc46b;
-        await spellImpact(this.fxLayer, tip.x, tip.y, tc.x, tc.y, color);
-        break;
-      }
-      case 'hymn': {
-        void healMotes(this.fxLayer, tf.x, tf.y);
-        break;
-      }
-      case 'card': {
-        void burst(this.fxLayer, tc.x, tc.y, { color: 0xff6b6b, count: 12, speed: 170, size: 24, dirX: 0 });
-        break;
-      }
-      default:
-        break;
-    }
-
-    // Floating numbers + reactions + sounds, timed with the visual impact.
-    if (ev.damage > 0) {
-      const bigHit = ev.kind === 'judgment' || ev.kind === 'crush' || ev.kind === 'reckless';
-      floatText(
-        this.fxLayer, `-${ev.damage}`,
-        tc.x, tc.y - 78,
-        ev.actor === 'hero' ? 0xffe9a8 : 0xff8a7a,
-        bigHit ? 58 : 46,
-      );
-      this.ctx.audio.playSfx(ev.targetId === 'boss' ? 'boss_hurt' : 'hero_hurt', 0.85);
-      if (ev.targetId === 'boss') {
-        if (!ev.targetDied) void target.playHurtSheet();
-      } else {
-        target.hurtFlash(-dirToTarget);
-      }
-    }
-    if (ev.blocked > 0) {
-      floatText(this.fxLayer, `Blocked ${ev.blocked}`, tc.x, tc.y - 18, 0x9fd8ff, 30);
-      if (ev.damage === 0) this.ctx.audio.playSfx('block', 0.85);
-    }
-    if (ev.heal > 0) {
-      floatText(this.fxLayer, `+${ev.heal}`, tc.x, tc.y - 86, 0x9fe88f, 46);
-    }
-    if (ev.selfDamage > 0) {
-      const ap = actor.chestPoint();
-      floatText(this.fxLayer, `-${ev.selfDamage}`, ap.x, ap.y - 70, 0xff8a7a, 40);
-      actor.hurtFlash(dirToTarget);
     }
     this.refreshPlates();
     this.refreshTopBoss();
+  }
+
+  /** The strike itself: class-specific slashes and spells for heroes, smite for the boss. */
+  private attackFx(ev: ResolutionEvent, actor: Fighter, target: Fighter): void {
+    const tc = target.chestPoint();
+    const tf = target.feetPoint();
+    const big = ev.damage >= 8;
+    if (ev.actor === 'boss') {
+      const tip = actor.weaponTipWorld();
+      void spellImpact(this.fxLayer, tip.x, tip.y, tc.x, tc.y, BOSS_SMITE_COLOR[this.enc.boss.def.id] ?? 0xffc46b);
+      if (big) {
+        void groundShockwave(this.fxLayer, tf.x, tf.y, 0xd8b083);
+        shake(this, 12, 0.3);
+      }
+      return;
+    }
+    if (ev.classId === 'battle_mage') {
+      const tip = actor.weaponTipWorld();
+      void spellImpact(this.fxLayer, tip.x, tip.y, tc.x, tc.y, big ? 0x9fe8ff : 0x6fd3ff);
+      if (big) void holyBeam(this.fxLayer, tf.x, tf.y, 0x6fd3ff, true);
+    } else if (ev.classId === 'cleric') {
+      void holyBeam(this.fxLayer, tf.x, tf.y, 0xffd98a, big);
+      void slashTrail(this.fxLayer, tc.x, tc.y, { dir: 1, color: 0xffd98a, size: big ? 210 : 145 });
+    } else if (ev.classId === 'duelist') {
+      void slashTrail(this.fxLayer, tc.x, tc.y, { dir: 1, color: 0x9fe8d8, size: big ? 220 : 160, double: true });
+      if (big) void holyBeam(this.fxLayer, tf.x, tf.y, 0x9fe8d8, true);
+    } else {
+      void slashTrail(this.fxLayer, tc.x, tc.y, { dir: 1, color: 0xffe9a8, size: big ? 230 : 170 });
+      if (big) void holyBeam(this.fxLayer, tf.x, tf.y, 0xffe9a8, true);
+    }
+    if (big) shake(this, 11, 0.3);
   }
 
   private refreshTopBoss(): void {

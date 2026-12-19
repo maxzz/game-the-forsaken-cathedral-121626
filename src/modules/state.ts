@@ -1,5 +1,6 @@
 // Encounter state shapes and lookups shared by rules modules.
-import type { ActionKind, BossDef, ClassId, SceneDef } from './config';
+import type { BossDef, ClassId, SceneDef } from './config';
+import type { StatusState } from './statuses';
 
 export interface HeroState {
   id: string;
@@ -7,12 +8,13 @@ export interface HeroState {
   classId: ClassId;
   hp: number;
   maxHp: number;
-  block: number; // guard block, until round ends
+  block: number; // block, until round ends
   alive: boolean;
   dice: number[];
   queue: QueueEntry[]; // locked plan for this hero
   planned: (QueuedDie | null)[]; // working plan per die index (pre-lock)
   locked: boolean; // queue locked this round
+  statuses: StatusState[];
   weaponDamage: number; // campaign chest bonuses
   weaponBlock: number;
   weaponHeal: number;
@@ -20,7 +22,7 @@ export interface HeroState {
 
 export interface QueuedDie {
   dieIndex: number;
-  kind: ActionKind;
+  cardIndex: number; // index into the hero's hand (cardDefs for its hero type)
 }
 
 export interface QueueEntry extends QueuedDie {
@@ -30,8 +32,9 @@ export interface QueueEntry extends QueuedDie {
 export interface BossPreparedAction {
   dieIndex: number;
   die: number;
-  kind: 'crush' | 'smite' | 'guard';
-  targetHeroId: string | null; // null for guard (self)
+  kind: 'item' | 'guard';
+  itemIndex: number | null; // index into bossItemDefs[bossId]; null for guard
+  targetHeroId: string | null; // hero hit by the item's offensive effects; null otherwise
   label: string;
 }
 
@@ -42,6 +45,7 @@ export interface BossState {
   block: number; // prepared guard, active from round start
   dice: number[];
   prepared: BossPreparedAction[];
+  statuses: StatusState[];
 }
 
 export interface CombatCardState {
@@ -56,11 +60,12 @@ export type Outcome = 'victory' | 'defeat' | null;
 export interface ResolutionItem {
   actor: 'hero' | 'boss';
   heroId?: string;
-  kind: ActionKind | 'crush' | 'smite' | 'brace' | 'card';
+  kind: 'item' | 'combat' | 'guard';
   dieIndex: number;
   die: number;
-  bossActionIndex?: number;
-  cardId?: string;
+  cardIndex?: number; // hero item
+  bossActionIndex?: number; // boss prepared action
+  cardId?: string; // combat card (enemy-dealt, revealed at confirm)
 }
 
 export interface EncounterState {

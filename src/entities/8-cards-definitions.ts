@@ -21,24 +21,26 @@
                 5: 3    // 5..1
             }],
 */
-type EffectLevels = {
+export type EffectLevels = {
     [key: number]: number;
 };
 
-type SimpleEffects = {
+export type SimpleEffects = {
     damage?: EffectLevels[];          // Reduce the enemy's health by the given amount.
     heal?: EffectLevels[];            // Increase the player's health by the given amount.
-    treat?: EffectLevels[];           // Remove a status effect of Enemy's attack from the player.
+    treat?: EffectLevels[];           // Remove a status effect (strength <= die-based amount) from the user.
+    bleeding?: EffectLevels[];        // Inflict Bleeding on the target: damage each round for a while.
+    weaken?: EffectLevels[];          // Inflict Weaken on the target: reduces the damage it deals.
 };
 
-type ItemEffects = SimpleEffects & {
+export type ItemEffects = SimpleEffects & {
     special?: SimpleEffects;          // Special effect of hero character depends on the hero character.
 };
 
 //---------------------------------------------------------------------------
 // Hero types
 
-type HeroType = "knight" | "witch" | "cleric" | "duelist";
+export type HeroType = "knight" | "witch" | "cleric" | "duelist";
 
 const heroNames: Record<HeroType, string> = {
     knight: "Knight",
@@ -54,13 +56,16 @@ const hero1: HeroName = heroNames.knight;
 //---------------------------------------------------------------------------
 // Cards
 
-type Card = {
+export type Card = {
     type: HeroType;
     name: string;
     description: string;
     image: string;
     effects?: ItemEffects;
 };
+
+// Enemy items use the same shape as hero cards, without an owning hero type.
+export type ItemCard = Omit<Card, "type">;
 
 //---------------------------------------------------------------------------
 // Knight cards
@@ -413,9 +418,45 @@ const cardDuelist5: Card = {
 
 //---------------------------------------------------------------------------
 
-const cardDefs: Record<HeroType, Card[]> = {
+export const cardDefs: Record<HeroType, Card[]> = {
     knight: [cardKnight1, cardKnight2, cardKnight3, cardKnight4, cardKnight5],
     witch: [cardWitch1, cardWitch2, cardWitch3, cardWitch4, cardWitch5],
     cleric: [cardCleric1, cardCleric2, cardCleric3, cardCleric4, cardCleric5],
     duelist: [cardDuelist1, cardDuelist2, cardDuelist3, cardDuelist4, cardDuelist5],
+};
+
+//---------------------------------------------------------------------------
+// Enemy items, keyed by boss id. Each boss die is queued onto one of these.
+
+export const bossItemDefs: Record<string, ItemCard[]> = {
+    boss_cave: [
+        { name: "Crush", description: "Crush a hero beneath falling stone.", image: "image.png",
+            effects: { damage: [{ 12: 10 }, { 5: 6 }] } },
+        { name: "Stone Smite", description: "Strike a hero with a shard of the warden.", image: "image.png",
+            effects: { damage: [{ 12: 6 }, { 5: 4 }] } },
+        { name: "Quarry Cut", description: "Lacerate a hero; the wound keeps bleeding.", image: "image.png",
+            effects: { damage: [{ 12: 4 }, { 5: 2 }], bleeding: [{ 12: 3 }, { 5: 2 }] } },
+        { name: "Stone Mend", description: "The warden knits its stone back together.", image: "image.png",
+            effects: { heal: [{ 12: 5 }, { 5: 3 }] } },
+    ],
+    boss_deep: [
+        { name: "Crystal Crush", description: "Crush a hero with a shard storm.", image: "image.png",
+            effects: { damage: [{ 12: 12 }, { 5: 7 }] } },
+        { name: "Shard Smite", description: "Stab a hero with a resonant shard; it dulls their blows.", image: "image.png",
+            effects: { damage: [{ 12: 7 }, { 5: 4 }], weaken: [{ 12: 3 }, { 5: 2 }] } },
+        { name: "Shard Bleed", description: "A shard opens a bleeding wound.", image: "image.png",
+            effects: { damage: [{ 12: 3 }, { 5: 2 }], bleeding: [{ 12: 4 }, { 5: 2 }] } },
+        { name: "Crystal Mend", description: "Crystal light knits the Tyrant's shards.", image: "image.png",
+            effects: { heal: [{ 12: 6 }, { 5: 3 }] } },
+    ],
+    boss_lake: [
+        { name: "Anchor Crush", description: "Bring a sunken anchor down on a hero.", image: "image.png",
+            effects: { damage: [{ 12: 14 }, { 5: 8 }] } },
+        { name: "Tide Smite", description: "A rolling wave strikes a hero.", image: "image.png",
+            effects: { damage: [{ 12: 8 }, { 5: 5 }] } },
+        { name: "Undertow", description: "Drag a hero down: damage and weakness.", image: "image.png",
+            effects: { damage: [{ 12: 4 }, { 5: 2 }], weaken: [{ 12: 4 }, { 5: 2 }] } },
+        { name: "Tidal Cleanse", description: "Lake water restores the Guardian.", image: "image.png",
+            effects: { heal: [{ 12: 7 }, { 5: 4 }] } },
+    ],
 };
