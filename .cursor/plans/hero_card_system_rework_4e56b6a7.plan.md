@@ -4,22 +4,22 @@ overview: Replace the generic ActionKind cards with the per-hero card definition
 todos:
   - id: export-card-defs
     content: Export Card, HeroType, cardDefs from 8-cards-definitions.ts and fix data issues (Augury, gaps in level ranges)
-    status: pending
+    status: completed
   - id: card-view
     content: "Rewrite ActionCard to take a Card: short name label, hover tooltip with description, keep queued-die badge"
-    status: pending
+    status: completed
   - id: hand-wiring
     content: Replace ActionKind usage in config and combat screen with cardDefs for chosen heroes, showing all five cards
-    status: pending
+    status: completed
   - id: effect-resolution
     content: Resolve damage/heal/treat per queued die at the attack impact frame using EffectLevels lookup
-    status: pending
+    status: completed
   - id: status-effects
     content: Add bleeding and weaken statuses; treat removes one status with die-based strength; tick bleeding and apply weaken
-    status: pending
+    status: completed
   - id: visual-feedback
     content: Add attack hit, heal pulse, and treat sparkle tweens, respecting REDUCED motion
-    status: pending
+    status: completed
 isProject: false
 ---
 
