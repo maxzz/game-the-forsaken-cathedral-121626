@@ -1,10 +1,10 @@
 // DOM overlay for debug mode: a fixed Debug button and a small popup with the
-// current room and each combatant's HP. Mounted on document.body above the
+// current room, each combatant's HP, and the attack slowdown. Mounted on document.body above the
 // Pixi canvas so the number fields receive input. Built with textContent and
 // createElement only.
 import type { AppState } from '../modules/app';
 import { SCENES } from '../modules/config';
-import { isDefeatEntry, isValidChest, isValidRoom } from './apply';
+import { MAX_SLOWDOWN, MIN_SLOWDOWN, isDefeatEntry, isValidChest, isValidRoom } from './apply';
 
 const FINALE_VALUE = 'finale';
 const FINALE_LABEL = 'Finale: The Cathedral';
@@ -29,6 +29,9 @@ export interface OverlayActions {
   setBossHp(hp: number): void;
   /** Enemy field committed with 0 or less: the current fight is won now. */
   defeatBoss(): void;
+  getSlowdown(): number;
+  /** Attack slowdown factor: 1 is normal speed, 2 is half speed. */
+  setSlowdown(factor: number): void;
 }
 
 const BUTTON_CSS = [
@@ -138,6 +141,14 @@ export class DebugOverlay {
     reloadRow.append(reload);
     panel.append(reloadRow);
 
+    const slowdownInput = this.numberInput(this.actions.getSlowdown(), MIN_SLOWDOWN, MAX_SLOWDOWN, 0.25, false, (value) => {
+      this.actions.setSlowdown(value);
+      this.render();
+    });
+    const slowdownRow = this.row('Attack slowdown', slowdownInput, '×');
+    slowdownRow.title = 'Slows hero and enemy attacks (moves, sprite frames, effects). 1 is normal speed.';
+    panel.append(slowdownRow);
+
     if (!enc) {
       const hint = campaign ? 'No encounter loaded.' : 'Pick a scene to start a campaign with this party.';
       panel.append(this.el('div', hint, 'opacity:.8;margin-top:6px'));
@@ -146,7 +157,7 @@ export class DebugOverlay {
 
     panel.append(this.el('div', 'Heroes', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
     for (const hero of enc.heroes) {
-      const input = this.numberInput(hero.hp, 0, hero.maxHp, false, (value) => {
+      const input = this.numberInput(hero.hp, 0, hero.maxHp, 1, true, (value) => {
         if (Number.isFinite(value)) this.actions.setHeroHp(hero.id, value);
         this.render();
       });
@@ -155,7 +166,7 @@ export class DebugOverlay {
 
     panel.append(this.el('div', 'Enemy', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
     const boss = enc.boss;
-    const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, false, (value) => {
+    const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, 1, true, (value) => {
       if (isDefeatEntry(value)) this.actions.defeatBoss();
       else if (Number.isFinite(value)) this.actions.setBossHp(value);
       this.render();
@@ -205,16 +216,17 @@ export class DebugOverlay {
     value: number,
     min: number,
     max: number,
-    disabled: boolean,
+    step: number,
+    needsCampaign: boolean,
     onCommit: (value: number) => void,
   ): HTMLInputElement {
     const input = this.doc.createElement('input');
     input.type = 'number';
     input.min = String(min);
     input.max = String(max);
-    input.step = '1';
+    input.step = String(step);
     input.value = String(value);
-    input.disabled = disabled || !this.readState().campaign;
+    input.disabled = needsCampaign && !this.readState().campaign;
     input.style.cssText = 'width:64px;padding:2px 4px;background:#0e0a07;color:#f4ead2;border:1px solid #6b4f1d;border-radius:3px';
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') input.blur();

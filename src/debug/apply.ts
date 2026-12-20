@@ -12,6 +12,16 @@ export function clampHp(value: number, max: number): number | null {
   return Math.max(0, Math.min(max, Math.round(value)));
 }
 
+export const MIN_SLOWDOWN = 1;
+export const MAX_SLOWDOWN = 20;
+
+/** Clamp a typed attack slowdown into 1..20, to two decimals. Non-numbers and NaN become 1. */
+export function clampSlowdown(value: number): number {
+  if (!Number.isFinite(value)) return MIN_SLOWDOWN;
+  const clamped = Math.max(MIN_SLOWDOWN, Math.min(MAX_SLOWDOWN, value));
+  return Math.round(clamped * 100) / 100;
+}
+
 export function setHeroHp(state: AppState, heroId: string, hp: number): boolean {
   const hero = state.encounter?.heroes.find((h) => h.id === heroId);
   const next = hero ? clampHp(hp, hero.maxHp) : null;

@@ -4,10 +4,15 @@
 import type { Store } from '../game/store';
 import { beginCampaign, type AppState } from '../modules/app';
 import { ChordBuffer, isChordPress } from './chord';
-import { clearScene, browserStorage, readFlag, readSceneRaw, writeFlag, writeSceneRaw, type KeyValue } from './storage';
+import {
+  clearScene, browserStorage, readFlag, readSceneRaw, readSlowdown, writeFlag, writeSceneRaw, writeSlowdown, type KeyValue,
+} from './storage';
 import { captureSnapshot, parseSnapshot } from './snapshot';
-import { defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp } from './apply';
+import {
+  clampSlowdown, defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp,
+} from './apply';
 import type { CampaignState } from '../modules/campaign';
+import { setAttackSlowdown } from '../game/motion';
 import { DebugOverlay } from './overlay';
 
 export interface DebugHost {
@@ -34,6 +39,10 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
 
   let enabled = readFlag(kv);
   let lastRaw: string | null = null;
+
+  // The saved attack slowdown applies only while debug mode is on.
+  let slowdown = clampSlowdown(readSlowdown(kv));
+  setAttackSlowdown(enabled ? slowdown : 1);
 
   const state = (): AppState => store.state;
 
@@ -126,6 +135,12 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
       store.notify();
       save();
     },
+    getSlowdown: () => slowdown,
+    setSlowdown(factor) {
+      slowdown = clampSlowdown(factor);
+      writeSlowdown(kv, slowdown);
+      setAttackSlowdown(slowdown);
+    },
   });
   overlay.setVisible(enabled);
 
@@ -135,6 +150,7 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
     lastRaw = null;
     if (on) save();
     else clearScene(kv);
+    setAttackSlowdown(on ? slowdown : 1);
     overlay.setVisible(on);
   };
 

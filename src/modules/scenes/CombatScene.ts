@@ -36,7 +36,7 @@ import { healMotes } from '../../fx/HealMotes';
 import { burst } from '../../fx/particles';
 import { floatText } from '../../ui/FloatingText';
 import { CombatCard } from './combat/CombatCard';
-import { REDUCED, delay, killDeep, shake } from '../../game/motion';
+import { REDUCED, delay, killDeep, setAttackTimeActive, shake } from '../../game/motion';
 import type { SfxName } from '../../game/audio';
 
 const BACKDROP_KEY: Record<string, string> = {
@@ -344,6 +344,7 @@ export class CombatScene extends Scene {
     this.resolving = true;
     this.ctx.store.setAnimating(true);
     this.refresh();
+    setAttackTimeActive(true);
     try {
       for (;;) {
         const ev = resolveNext(enc, this.rng);
@@ -358,6 +359,7 @@ export class CombatScene extends Scene {
         await delay(0.12);
       }
     } finally {
+      setAttackTimeActive(false);
       this.resolving = false;
       this.ctx.store.setAnimating(false);
     }
@@ -569,6 +571,8 @@ export class CombatScene extends Scene {
   }
 
   override exit(): void {
+    // A resolve cut off here never reaches its finally (its tweens are killed).
+    setAttackTimeActive(false);
     window.removeEventListener('keydown', this.onKeyDown);
     this.ctx.ticker.remove(this.renderDice);
     this.director?.dispose();
