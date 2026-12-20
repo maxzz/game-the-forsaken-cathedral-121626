@@ -1,7 +1,7 @@
 // GSAP motion helpers. Containers that are replaced are disposed through
 // killDeep so a tween never runs on a destroyed Pixi object.
 import gsap from 'gsap';
-import type { Container } from 'pixi.js';
+import { Ticker, type Container } from 'pixi.js';
 
 export function prefersReducedMotion(): boolean {
   try {
@@ -38,6 +38,33 @@ export function tweenPromise<T extends object>(target: T, vars: gsap.TweenVars):
 
 export function delay(seconds: number): Promise<void> {
   return new Promise((resolve) => { gsap.delayedCall(dur(seconds), resolve); });
+}
+
+// Attack slowdown: while an attack sequence runs, GSAP's global timeline and
+// Pixi's shared ticker (which advances AnimatedSprite frames) both run at
+// 1 / slowdown. The app ticker that renders the stage is a separate Ticker.
+let attackSlowdown = 1;
+let attackTimeActive = false;
+
+function applyAttackTime(): void {
+  const scale = attackTimeActive ? 1 / attackSlowdown : 1;
+  gsap.globalTimeline.timeScale(scale);
+  Ticker.shared.speed = scale;
+}
+
+/** 1 is normal speed; 2 makes attacks take twice as long. Values below 1 or invalid become 1. */
+export function setAttackSlowdown(factor: number): void {
+  attackSlowdown = Number.isFinite(factor) && factor >= 1 ? factor : 1;
+  applyAttackTime();
+}
+
+export function getAttackSlowdown(): number {
+  return attackSlowdown;
+}
+
+export function setAttackTimeActive(active: boolean): void {
+  attackTimeActive = active;
+  applyAttackTime();
 }
 
 /** Screen shake (disabled under reduced motion). */

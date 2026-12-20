@@ -13,6 +13,10 @@ export interface FighterConfig {
   halfWidth: number;
   reach: number; // gap left between attacker and target at the strike
   weaponTip: { x: number; y: number }; // design px relative to feet point
+  /** Body edge toward the foe, design px from the feet, excluding the weapon. */
+  bodyFront: number;
+  /** Farthest attack extent toward the foe, design px from the feet. */
+  strikeReach: number;
 }
 
 export class Fighter extends Container {
@@ -43,6 +47,14 @@ export class Fighter extends Container {
 
   get reach(): number {
     return this.config.reach;
+  }
+
+  get bodyFront(): number {
+    return this.config.bodyFront;
+  }
+
+  get strikeReach(): number {
+    return this.config.strikeReach;
   }
 
   /** Design-space point of the weapon tip (for spell/trail origins). */

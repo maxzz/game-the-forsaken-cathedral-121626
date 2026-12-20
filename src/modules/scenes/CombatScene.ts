@@ -36,7 +36,8 @@ import { healMotes } from '../../fx/HealMotes';
 import { burst } from '../../fx/particles';
 import { floatText } from '../../ui/FloatingText';
 import { CombatCard } from './combat/CombatCard';
-import { REDUCED, delay, killDeep, shake } from '../../game/motion';
+import { strikeStandX } from './combat/strike';
+import { REDUCED, delay, killDeep, setAttackTimeActive, shake } from '../../game/motion';
 import type { SfxName } from '../../game/audio';
 
 const BACKDROP_KEY: Record<string, string> = {
@@ -344,6 +345,7 @@ export class CombatScene extends Scene {
     this.resolving = true;
     this.ctx.store.setAnimating(true);
     this.refresh();
+    setAttackTimeActive(true);
     try {
       for (;;) {
         const ev = resolveNext(enc, this.rng);
@@ -358,6 +360,7 @@ export class CombatScene extends Scene {
         await delay(0.12);
       }
     } finally {
+      setAttackTimeActive(false);
       this.resolving = false;
       this.ctx.store.setAnimating(false);
     }
@@ -419,14 +422,21 @@ export class CombatScene extends Scene {
       this.ctx.audio.playSfx('guard', 0.7);
     }
 
-    // Move in: as close as possible to the target.
+    // Move in so the strike meets the target while both bodies stay readable.
     let moved = false;
-    if (isAttack && target && !REDUCED) {
-      const dir = Math.sign(target.position.x - actor.position.x) || (ev.actor === 'hero' ? 1 : -1);
-      const gap = target.halfWidth + actor.halfWidth * 0.35 + actor.reach;
-      const strikeX = Math.max(100, Math.min(1820, target.position.x - dir * gap));
-      await actor.moveTo(strikeX, actor.position.y, 0.34);
-      moved = true;
+    if (isAttack && target) {
+      this.raiseAttacker(actor);
+      if (!REDUCED) {
+        const strikeX = strikeStandX(
+          actor.position.x,
+          target.position.x,
+          actor,
+          target,
+          ev.actor === 'hero' ? 1 : -1,
+        );
+        await actor.moveTo(strikeX, actor.position.y, 0.34);
+        moved = true;
+      }
     }
 
     let impactDone = false;
@@ -469,6 +479,22 @@ export class CombatScene extends Scene {
     } else if (isAttack) {
       actor.playIdle();
     }
+    if (isAttack) this.restackFighters();
+  }
+
+  /** Draw the attacker above the target, and keep strike FX above both. */
+  private raiseAttacker(actor: Fighter): void {
+    this.addChild(actor);
+    this.addChild(this.fxLayer);
+  }
+
+  /** Heroes, then the boss, then plates, then FX: the resting combat order. */
+  private restackFighters(): void {
+    for (const f of this.fighters.values()) this.addChild(f);
+    this.addChild(this.bossFighter);
+    for (const p of this.plates.values()) this.addChild(p);
+    this.addChild(this.bossPlate);
+    this.addChild(this.fxLayer);
   }
 
   /** Impact FX for the attack itself, then floating text and feedback for each applied effect. */
@@ -569,6 +595,8 @@ export class CombatScene extends Scene {
   }
 
   override exit(): void {
+    // A resolve cut off here never reaches its finally (its tweens are killed).
+    setAttackTimeActive(false);
     window.removeEventListener('keydown', this.onKeyDown);
     this.ctx.ticker.remove(this.renderDice);
     this.director?.dispose();

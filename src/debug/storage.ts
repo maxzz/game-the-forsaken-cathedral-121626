@@ -4,6 +4,7 @@
 
 export const FLAG_KEY = 'forsaken-cathedral-debug';
 export const SCENE_KEY = 'forsaken-cathedral-debug-scene';
+export const SLOWDOWN_KEY = 'forsaken-cathedral-debug-slowdown';
 
 export interface KeyValue {
   getItem(key: string): string | null;
@@ -48,6 +49,25 @@ export function readSceneRaw(kv: KeyValue | null): string | null {
 export function writeSceneRaw(kv: KeyValue | null, raw: string): void {
   try {
     kv?.setItem(SCENE_KEY, raw);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** The saved attack slowdown as typed, or NaN when none is saved. */
+export function readSlowdown(kv: KeyValue | null): number {
+  try {
+    const raw = kv?.getItem(SLOWDOWN_KEY);
+    return raw ? Number(raw) : Number.NaN;
+  } catch {
+    return Number.NaN;
+  }
+}
+
+export function writeSlowdown(kv: KeyValue | null, factor: number): void {
+  try {
+    if (factor === 1) kv?.removeItem(SLOWDOWN_KEY);
+    else kv?.setItem(SLOWDOWN_KEY, String(factor));
   } catch {
     /* ignore */
   }

@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { beginCampaign, createAppState, type AppState } from '../../src/modules/app';
 import { addPlayer } from '../../src/modules/session';
 import {
-  clampHp, defeatBoss, isDefeatEntry, isValidChest, isValidRoom, jumpToChest, jumpToFinale, jumpToRoom,
+  clampHp, clampSlowdown, defeatBoss, isDefeatEntry, isValidChest, isValidRoom, jumpToChest, jumpToFinale, jumpToRoom,
   jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp,
 } from '../../src/debug/apply';
 import { applyUpgrade, chestOptions, type CampaignState } from '../../src/modules/campaign';
 import { captureSnapshot, parseSnapshot } from '../../src/debug/snapshot';
+import { SLOWDOWN_KEY, readSlowdown, writeSlowdown } from '../../src/debug/storage';
 
 function startedCampaign(): AppState {
   const state = createAppState();
@@ -42,6 +43,30 @@ describe('HP edits', () => {
     expect(setBossHp(state, -1)).toBe(true);
     expect(state.encounter!.boss.hp).toBe(0);
     expect(setHeroHp(state, 'nobody', 3)).toBe(false);
+  });
+});
+
+describe('attack slowdown', () => {
+  it('clamps typed values into 1..20 and treats invalid input as 1', () => {
+    expect(clampSlowdown(1)).toBe(1);
+    expect(clampSlowdown(0.3)).toBe(1);
+    expect(clampSlowdown(2.5)).toBe(2.5);
+    expect(clampSlowdown(99)).toBe(20);
+    expect(clampSlowdown(Number.NaN)).toBe(1);
+  });
+
+  it('saves non-default factors and drops the key at 1', () => {
+    const map = new Map<string, string>();
+    const kv = {
+      getItem: (k: string) => map.get(k) ?? null,
+      setItem: (k: string, v: string) => void map.set(k, v),
+      removeItem: (k: string) => void map.delete(k),
+    };
+    expect(readSlowdown(kv)).toBeNaN();
+    writeSlowdown(kv, 4);
+    expect(readSlowdown(kv)).toBe(4);
+    writeSlowdown(kv, 1);
+    expect(map.has(SLOWDOWN_KEY)).toBe(false);
   });
 });
 
