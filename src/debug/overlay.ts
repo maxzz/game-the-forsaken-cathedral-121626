@@ -5,6 +5,7 @@
 import type { AppState } from '../modules/app';
 import { SCENES } from '../modules/config';
 import { MAX_SLOWDOWN, MIN_SLOWDOWN, isDefeatEntry, isValidChest, isValidRoom } from './apply';
+import { FONT_BODY } from '../game/theme';
 
 const FINALE_VALUE = 'finale';
 const FINALE_LABEL = 'Finale: The Cathedral';
@@ -36,7 +37,7 @@ export interface OverlayActions {
 
 const BUTTON_CSS = [
   'position:fixed', 'top:8px', 'right:8px', 'z-index:10000',
-  'padding:4px 10px', 'font:600 12px system-ui,sans-serif',
+  'padding:4px 10px', `font:700 12px ${FONT_BODY}`,
   'color:#1a1208', 'background:#e0b860', 'border:1px solid #6b4f1d',
   'border-radius:4px', 'cursor:pointer',
 ].join(';');
@@ -44,7 +45,7 @@ const BUTTON_CSS = [
 const PANEL_CSS = [
   'position:fixed', 'top:42px', 'right:8px', 'z-index:10000', 'width:280px',
   'padding:10px 12px', 'box-sizing:border-box',
-  'font:13px system-ui,sans-serif', 'color:#eadfc8',
+  `font:400 13px ${FONT_BODY}`, 'color:#eadfc8',
   'background:#1a1410', 'border:1px solid #6b4f1d', 'border-radius:6px',
   'box-shadow:0 6px 20px rgba(0,0,0,.5)',
 ].join(';');
@@ -131,7 +132,7 @@ export class DebugOverlay {
     reload.type = 'button';
     reload.textContent = 'Reload scene';
     reload.disabled = !campaign;
-    reload.style.cssText = 'margin:4px 0 0 auto;padding:2px 10px;font:600 12px system-ui,sans-serif;color:#1a1208;background:#e0b860;border:1px solid #6b4f1d;border-radius:3px;cursor:pointer';
+    reload.style.cssText = `margin:4px 0 0 auto;padding:2px 10px;font:700 12px ${FONT_BODY};color:#1a1208;background:#e0b860;border:1px solid #6b4f1d;border-radius:3px;cursor:pointer`;
     reload.addEventListener('click', () => {
       this.actions.reloadScene();
       this.render();
@@ -155,7 +156,7 @@ export class DebugOverlay {
       return;
     }
 
-    panel.append(this.el('div', 'Heroes', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
+    panel.append(this.el('div', 'Heroes', 'font-weight:700;margin-top:10px;margin-bottom:4px'));
     for (const hero of enc.heroes) {
       const input = this.numberInput(hero.hp, 0, hero.maxHp, 1, true, (value) => {
         if (Number.isFinite(value)) this.actions.setHeroHp(hero.id, value);
@@ -164,7 +165,7 @@ export class DebugOverlay {
       panel.append(this.row(hero.name, input, `/ ${hero.maxHp}`));
     }
 
-    panel.append(this.el('div', 'Enemy', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
+    panel.append(this.el('div', 'Enemy', 'font-weight:700;margin-top:10px;margin-bottom:4px'));
     const boss = enc.boss;
     const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, 1, true, (value) => {
       if (isDefeatEntry(value)) this.actions.defeatBoss();

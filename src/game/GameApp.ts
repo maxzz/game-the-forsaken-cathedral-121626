@@ -8,7 +8,7 @@ import { Viewport } from './viewport';
 import { loadGameAssets, type GameAssets } from './assets';
 import { AudioDirector } from './audio';
 import { Toast } from '../ui/Toast';
-import { COLORS, DESIGN_H, DESIGN_W, FONT_TITLE } from './theme';
+import { COLORS, DESIGN_H, DESIGN_W, FONT_FACES, FONT_TITLE } from './theme';
 import { advanceScene, currentScene, isFinalScene } from '../modules/campaign';
 import { createAppState, startScene, type Screen } from '../modules/app';
 import { Scene, type SceneCtx } from '../modules/scenes/Scene';
@@ -42,6 +42,7 @@ export class GameApp {
   constructor(private host: HTMLElement) {}
 
   async init(): Promise<void> {
+    await Promise.all(FONT_FACES.map((face) => document.fonts.load(face)));
     await this.app.init({
       backgroundColor: 0x0a0806,
       antialias: true,
