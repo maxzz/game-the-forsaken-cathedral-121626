@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { Panel } from '../../../ui/Panel';
 import { Button } from '../../../ui/Button';
 import type { GameAssets } from '../../../game/assets';
-import { COLORS, FONT_TITLE } from '../../../game/theme';
+import { COLORS, FONT_BODY, FONT_TITLE } from '../../../game/theme';
 
 export class ResultsOverlay extends Container {
   private title: Text;
@@ -26,7 +26,7 @@ export class ResultsOverlay extends Container {
     panel.addChild(this.title);
     this.message = new Text({
       text: '',
-      style: { fontFamily: 'Georgia, serif', fontSize: 30, fill: COLORS.parchment, align: 'center', wordWrap: true, wordWrapWidth: 860, lineHeight: 40 },
+      style: { fontFamily: FONT_BODY, fontSize: 30, fill: COLORS.parchment, align: 'center', wordWrap: true, wordWrapWidth: 860, lineHeight: 40 },
     });
     this.message.anchor.set(0.5, 0);
     this.message.position.set(0, -40);

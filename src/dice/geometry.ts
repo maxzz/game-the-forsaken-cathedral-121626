@@ -2,6 +2,7 @@
 // Face normals are the dual icosahedron's vertices; opposite faces sum to 13.
 import * as THREE from 'three';
 import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
+import { FONT_BODY } from '../game/theme';
 
 export const DIE_RADIUS = 0.34; // circumradius in world units (tray is ~9.8 wide)
 export const DIE_INRADIUS = DIE_RADIUS * 0.7956; // centre-to-face distance
@@ -89,7 +90,7 @@ export function makeNumberTexture(value: number, ink: string): THREE.CanvasTextu
   c.width = c.height = 128;
   const g = c.getContext('2d')!;
   g.clearRect(0, 0, 128, 128);
-  g.font = '700 72px Georgia, "Times New Roman", serif';
+  g.font = `700 72px ${FONT_BODY}`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillStyle = ink;

@@ -1,3 +1,4 @@
+import './fonts.css';
 import { GameApp } from './game/GameApp';
 
 const host = document.getElementById('app');

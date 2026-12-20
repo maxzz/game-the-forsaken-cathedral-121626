@@ -15,5 +15,6 @@ export const COLORS = {
   holy: 0xffd98a,
 };
 
-export const FONT_TITLE = 'Georgia, "Times New Roman", serif';
-export const FONT_BODY = 'Georgia, "Times New Roman", serif';
+export const FONT_TITLE = 'Almendra, serif';
+export const FONT_BODY = 'Almendra, serif';
+export const FONT_FACES = ['400 16px Almendra', '700 16px Almendra'] as const;
