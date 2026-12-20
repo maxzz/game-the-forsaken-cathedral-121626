@@ -3,7 +3,7 @@ import { Fighter, type FighterConfig } from './Fighter';
 
 export const CLERIC_CONFIG: FighterConfig = {
   id: 'cleric', displayHeight: 360, halfWidth: 68, reach: 34,
-  weaponTip: { x: 112, y: -178 },
+  weaponTip: { x: 112, y: -178 }, bodyFront: 88, strikeReach: 265,
 };
 
 export function createCleric(assets: GameAssets): Fighter {

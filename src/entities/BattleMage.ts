@@ -3,7 +3,7 @@ import { Fighter, type FighterConfig } from './Fighter';
 
 export const BATTLE_MAGE_CONFIG: FighterConfig = {
   id: 'battle_mage', displayHeight: 348, halfWidth: 60, reach: 44,
-  weaponTip: { x: 96, y: -268 },
+  weaponTip: { x: 96, y: -268 }, bodyFront: 72, strikeReach: 221,
 };
 
 export function createBattleMage(assets: GameAssets): Fighter {
