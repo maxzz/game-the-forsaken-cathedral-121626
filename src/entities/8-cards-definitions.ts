@@ -21,6 +21,30 @@
                 5: 3    // 5..1
             }],
 */
+
+/**
+    Example of EffectLevels:
+    {  
+        12: // 12..7
+             {
+                damage: 7,
+                heal: 5,
+                treat: 3,
+             },
+        7: // 7..5
+             {
+                damage: 5,
+                heal: 3,
+                treat: 1,
+             },
+        5: // 5..1
+            {
+                damage: 3,
+                heal: 1,
+                treat: 0,
+            },
+    }
+*/
 export type EffectLevels = {
     [key: number]: number;
 };
@@ -32,6 +56,77 @@ export type SimpleEffects = {
     bleeding?: EffectLevels[];        // Inflict Bleeding on the target: damage each round for a while.
     weaken?: EffectLevels[];          // Inflict Weaken on the target: reduces the damage it deals.
 };
+
+//---------------------------------------------------------------------------
+
+export type Abilities = "damage" | "heal" | "treat" | "bleeding" | "weaken";
+
+type Ability = {
+    ability: Abilities;
+    name: string;
+    description: string;
+    image?: string;
+};
+
+export const abilityDefs: Record<Abilities, Ability> = {
+    damage:   /**/ { ability: "damage", name: "Damage", description: "Deal damage to an enemy." },
+    heal:     /**/ { ability: "heal", name: "Heal", description: "Heal yourself when injured." },
+    treat:    /**/ { ability: "treat", name: "Treat", description: "Remove a status effect from yourself." },
+    bleeding: /**/ { ability: "bleeding", name: "Bleeding", description: "Inflict Bleeding on the target: damage each round for a while." },
+    weaken:   /**/ { ability: "weaken", name: "Weaken", description: "Inflict Weaken on the target: reduces the damage it deals." },
+};
+
+type AbilityKey = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+type AbilityValue = number;
+type AbilityValues = Partial<Record<Abilities, AbilityValue>>;
+
+type HeroCard = {
+    heroType: HeroType; // Hero type.
+    cardName: string; // Card name.
+    cardDescription: string; // Card description.
+    cardImage: string; // Card image.
+    cardAbilities: Partial<Record<AbilityKey, AbilityValues>>; // Card ranges of ability values.
+};
+
+const knight_Cards: HeroCard[] = [
+    {
+        heroType: "knight",
+        cardName: "Strike",
+        cardDescription: "Deal damage to an enemy.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 7 } },
+    },
+    {
+        heroType: "knight",
+        cardName: "Heal",
+        cardDescription: "Heal yourself when injured.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { heal: 7 } },
+    },
+    {
+        heroType: "knight",
+        cardName: "Heal Strike",
+        cardDescription: "Deal minor damage to an enemy and heal yourself.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 3, heal: 3 } },
+    },
+    {
+        heroType: "knight",
+        cardName: "Treat",
+        cardDescription: "Remove a status effect from yourself.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { treat: 3 } },
+    },
+    {
+        heroType: "knight",
+        cardName: "Special Strike",
+        cardDescription: "Deal damage to an enemy.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 7 } },
+    },
+];
+
+//---------------------------------------------------------------------------
 
 export type ItemEffects = SimpleEffects & {
     special?: SimpleEffects;          // Special effect of hero character depends on the hero character.
@@ -430,33 +525,57 @@ export const cardDefs: Record<HeroType, Card[]> = {
 
 export const bossItemDefs: Record<string, ItemCard[]> = {
     boss_cave: [
-        { name: "Crush", description: "Crush a hero beneath falling stone.", image: "image.png",
-            effects: { damage: [{ 12: 10 }, { 5: 6 }] } },
-        { name: "Stone Smite", description: "Strike a hero with a shard of the warden.", image: "image.png",
-            effects: { damage: [{ 12: 6 }, { 5: 4 }] } },
-        { name: "Quarry Cut", description: "Lacerate a hero; the wound keeps bleeding.", image: "image.png",
-            effects: { damage: [{ 12: 4 }, { 5: 2 }], bleeding: [{ 12: 3 }, { 5: 2 }] } },
-        { name: "Stone Mend", description: "The warden knits its stone back together.", image: "image.png",
-            effects: { heal: [{ 12: 5 }, { 5: 3 }] } },
+        {
+            name: "Crush", description: "Crush a hero beneath falling stone.", image: "image.png",
+            effects: { damage: [{ 12: 10 }, { 5: 6 }] }
+        },
+        {
+            name: "Stone Smite", description: "Strike a hero with a shard of the warden.", image: "image.png",
+            effects: { damage: [{ 12: 6 }, { 5: 4 }] }
+        },
+        {
+            name: "Quarry Cut", description: "Lacerate a hero; the wound keeps bleeding.", image: "image.png",
+            effects: { damage: [{ 12: 4 }, { 5: 2 }], bleeding: [{ 12: 3 }, { 5: 2 }] }
+        },
+        {
+            name: "Stone Mend", description: "The warden knits its stone back together.", image: "image.png",
+            effects: { heal: [{ 12: 5 }, { 5: 3 }] }
+        },
     ],
     boss_deep: [
-        { name: "Crystal Crush", description: "Crush a hero with a shard storm.", image: "image.png",
-            effects: { damage: [{ 12: 12 }, { 5: 7 }] } },
-        { name: "Shard Smite", description: "Stab a hero with a resonant shard; it dulls their blows.", image: "image.png",
-            effects: { damage: [{ 12: 7 }, { 5: 4 }], weaken: [{ 12: 3 }, { 5: 2 }] } },
-        { name: "Shard Bleed", description: "A shard opens a bleeding wound.", image: "image.png",
-            effects: { damage: [{ 12: 3 }, { 5: 2 }], bleeding: [{ 12: 4 }, { 5: 2 }] } },
-        { name: "Crystal Mend", description: "Crystal light knits the Tyrant's shards.", image: "image.png",
-            effects: { heal: [{ 12: 6 }, { 5: 3 }] } },
+        {
+            name: "Crystal Crush", description: "Crush a hero with a shard storm.", image: "image.png",
+            effects: { damage: [{ 12: 12 }, { 5: 7 }] }
+        },
+        {
+            name: "Shard Smite", description: "Stab a hero with a resonant shard; it dulls their blows.", image: "image.png",
+            effects: { damage: [{ 12: 7 }, { 5: 4 }], weaken: [{ 12: 3 }, { 5: 2 }] }
+        },
+        {
+            name: "Shard Bleed", description: "A shard opens a bleeding wound.", image: "image.png",
+            effects: { damage: [{ 12: 3 }, { 5: 2 }], bleeding: [{ 12: 4 }, { 5: 2 }] }
+        },
+        {
+            name: "Crystal Mend", description: "Crystal light knits the Tyrant's shards.", image: "image.png",
+            effects: { heal: [{ 12: 6 }, { 5: 3 }] }
+        },
     ],
     boss_lake: [
-        { name: "Anchor Crush", description: "Bring a sunken anchor down on a hero.", image: "image.png",
-            effects: { damage: [{ 12: 14 }, { 5: 8 }] } },
-        { name: "Tide Smite", description: "A rolling wave strikes a hero.", image: "image.png",
-            effects: { damage: [{ 12: 8 }, { 5: 5 }] } },
-        { name: "Undertow", description: "Drag a hero down: damage and weakness.", image: "image.png",
-            effects: { damage: [{ 12: 4 }, { 5: 2 }], weaken: [{ 12: 4 }, { 5: 2 }] } },
-        { name: "Tidal Cleanse", description: "Lake water restores the Guardian.", image: "image.png",
-            effects: { heal: [{ 12: 7 }, { 5: 4 }] } },
+        {
+            name: "Anchor Crush", description: "Bring a sunken anchor down on a hero.", image: "image.png",
+            effects: { damage: [{ 12: 14 }, { 5: 8 }] }
+        },
+        {
+            name: "Tide Smite", description: "A rolling wave strikes a hero.", image: "image.png",
+            effects: { damage: [{ 12: 8 }, { 5: 5 }] }
+        },
+        {
+            name: "Undertow", description: "Drag a hero down: damage and weakness.", image: "image.png",
+            effects: { damage: [{ 12: 4 }, { 5: 2 }], weaken: [{ 12: 4 }, { 5: 2 }] }
+        },
+        {
+            name: "Tidal Cleanse", description: "Lake water restores the Guardian.", image: "image.png",
+            effects: { heal: [{ 12: 7 }, { 5: 4 }] }
+        },
     ],
 };
