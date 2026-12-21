@@ -19,10 +19,10 @@ export interface PlanCallbacks {
   onHint(msg: string): void;
 }
 
-const CHIP_Y = 1012;
+const CHIP_Y = 1024;
 const chipX = (i: number) => 88 + i * 84;
-const CARD_Y = 966;
-const cardX = (i: number) => 552 + i * 180;
+const CARD_Y = 958;
+const cardX = (i: number) => 528 + i * 184;
 
 export class PlanPanel extends Container {
   private cards = new Map<number, ActionCard>();
@@ -129,7 +129,7 @@ export class PlanPanel extends Container {
     t.anchor.set(0.5);
     wrap.addChild(t);
     if (queued) {
-      const cardName = hero.planned[i] ? handFor(hero.classId)[hero.planned[i]!.cardIndex]?.name ?? '' : '';
+      const cardName = hero.planned[i] ? handFor(hero.classId)[hero.planned[i]!.cardIndex]?.cardName ?? '' : '';
       const small = new Text({
         text: cardName.split(' ')[0],
         style: { fontFamily: FONT_BODY, fontSize: 16, fill: COLORS.goldBright },
@@ -172,7 +172,7 @@ export class PlanPanel extends Container {
     order.forEach((dieIdx, pos) => {
       const cardDef = handFor(hero.classId)[hero.planned[dieIdx]!.cardIndex];
       const row = new Text({
-        text: `${pos + 1}. ${cardDef.name} (${hero.dice[dieIdx]})`,
+        text: `${pos + 1}. ${cardDef.cardName} (${hero.dice[dieIdx]})`,
         style: { fontFamily: FONT_BODY, fontSize: 24, fill: COLORS.parchment },
       });
       row.position.set(1408, 922 + pos * 36);

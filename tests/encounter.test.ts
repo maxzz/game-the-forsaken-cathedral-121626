@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { BOSS_DEFS, COMBAT_CARDS, SCENES } from '../src/modules/config';
+import { BOSS_DEFS, SCENES } from '../src/modules/config';
 import { seededRng } from '../src/modules/dice';
 import {
   confirmOrder, createEncounterWithBoss, finishIntro, lockQueue,
   planDie, resolveNext, rollRound,
 } from '../src/modules/encounter';
-import { levelFor, rangesOf } from '../src/modules/effects';
-import type { EffectLevels } from '../src/entities/8-cards-definitions';
+import { abilitiesFor, rangesOf } from '../src/modules/effects';
+import { combatCardById, combatCardDefs, type CardAbilities } from '../src/entities/8-cards-definitions';
 import { createSession, addPlayer, removePlayer, hostId } from '../src/modules/session';
 import type { EncounterState } from '../src/modules/state';
 
@@ -43,30 +43,36 @@ describe('session roster', () => {
   });
 });
 
-describe('effect levels', () => {
+describe('card abilities', () => {
   it('maps die values to the range their key bounds', () => {
-    // Witch Strike: {12: 7}, {5: 3}. Six lies in the 12..5 range, so it gets 7.
-    const witchStrike: EffectLevels[] = [{ 12: 7 }, { 5: 3 }];
-    expect(levelFor(witchStrike, 12)).toBe(7);
-    expect(levelFor(witchStrike, 6)).toBe(7);
-    expect(levelFor(witchStrike, 5)).toBe(3);
-    expect(levelFor(witchStrike, 1)).toBe(3);
-    expect(levelFor(undefined, 5)).toBeNull();
+    // Witch Strike: {12: damage 7}, {5: damage 3}. Six lies in the 12..5 range, so it gets 7.
+    const witchStrike: CardAbilities = { 12: { damage: 7 }, 5: { damage: 3 } };
+    expect(abilitiesFor(witchStrike, 12).damage).toBe(7);
+    expect(abilitiesFor(witchStrike, 6).damage).toBe(7);
+    expect(abilitiesFor(witchStrike, 5).damage).toBe(3);
+    expect(abilitiesFor(witchStrike, 1).damage).toBe(3);
+    expect(abilitiesFor(undefined, 5)).toEqual({});
   });
 
   it('splits a three-level table into contiguous ranges', () => {
-    const knightStrike: EffectLevels[] = [{ 12: 7 }, { 7: 5 }, { 5: 3 }];
-    expect(rangesOf(knightStrike).map((r) => [r.lo, r.hi, r.amount])).toEqual([
+    const knightStrike: CardAbilities = { 12: { damage: 7 }, 7: { damage: 5 }, 5: { damage: 3 } };
+    expect(rangesOf(knightStrike).map((r) => [r.lo, r.hi, r.values.damage])).toEqual([
       [1, 5, 3],
       [6, 7, 5],
       [8, 12, 7],
     ]);
   });
+
+  it('lets a lone key of 12 cover the whole die', () => {
+    const special: CardAbilities = { 12: { damage: 7 } };
+    expect(abilitiesFor(special, 1).damage).toBe(7);
+    expect(abilitiesFor(special, 12).damage).toBe(7);
+  });
 });
 
 describe('round flow', () => {
   it('deals facedown cards and reveals the assigned card at end of turn', () => {
-    expect(COMBAT_CARDS).toHaveLength(4);
+    expect(combatCardDefs).toHaveLength(4);
     const enc = makeEncounter([{ id: 'h1', name: 'A', classId: 'knight' }]);
     expect(enc.combatCards).toHaveLength(1);
     expect(enc.combatCards[0].revealed).toBe(false);
@@ -84,7 +90,7 @@ describe('round flow', () => {
     expect(strike.mode).toBe('attack');
     expect(strike.itemName).toBe('Strike');
     const beforeCard = enc.heroes[0].hp;
-    const expected = COMBAT_CARDS.find((c) => c.id === enc.combatCards[0].id)!.damage;
+    const expected = abilitiesFor(combatCardById(enc.combatCards[0].id)!.cardAbilities, enc.combatCards[0].die).damage ?? 0;
     const card = resolveNext(enc, seededRng(1))!;
     expect(card.mode).toBe('combat');
     expect(card.damage).toBe(expected);
@@ -99,14 +105,11 @@ describe('round flow', () => {
     expect(enc.phase).toBe('plan');
     expect(enc.plannerId).toBe('h1');
     expect(enc.heroes[0].dice).toHaveLength(2);
-    expect(enc.boss.prepared.length).toBeGreaterThanOrEqual(1);
-    expect(enc.boss.prepared.length).toBeLessThanOrEqual(3);
-    for (const a of enc.boss.prepared) {
-      expect(['item', 'guard']).toContain(a.kind);
-    }
-    if (enc.boss.prepared.length >= 2) {
-      expect(enc.boss.prepared[enc.boss.prepared.length - 1].kind).toBe('guard');
-    }
+    expect(enc.boss.dice).toHaveLength(1);
+    expect(enc.boss.prepared).toHaveLength(1);
+    expect(enc.boss.prepared[0].kind).toBe('item');
+    expect(enc.combatCards[0].die).toBeGreaterThanOrEqual(1);
+    expect(enc.combatCards[0].die).toBeLessThanOrEqual(12);
 
     enc.heroes[0].dice = [11, 3];
     enc.heroes[0].planned = [null, null];
@@ -168,6 +171,26 @@ describe('round flow', () => {
     rollRound(enc, seededRng(42));
     expect(enc.heroes[0].hp).toBe(before - 2);
     expect(enc.heroes[0].statuses[0].rounds).toBe(1);
+  });
+
+  it('lets Augury preview the combat card without applying its damage', () => {
+    const enc = makeEncounter([{ id: 'h1', name: 'A', classId: 'battle_mage' }]);
+    finishIntro(enc);
+    rollRound(enc, seededRng(21));
+    enc.heroes[0].dice = [8, 3];
+    enc.heroes[0].planned = [null, null];
+    expect(planDie(enc, 'h1', 0, 4)).toBeNull();
+    expect(lockQueue(enc, 'h1')).toBeNull();
+    toResolve(enc);
+    const before = enc.heroes[0].hp;
+    const preview = resolveNext(enc, seededRng(1))!;
+    expect(preview.itemName).toBe('Augury');
+    expect(preview.applied[0]?.kind).toBe('augury');
+    expect(enc.combatCards[0].revealed).toBe(true);
+    expect(enc.heroes[0].hp).toBe(before);
+    const card = resolveNext(enc, seededRng(1))!;
+    expect(card.mode).toBe('combat');
+    expect(enc.heroes[0].hp).toBe(before - card.damage);
   });
 
   it('retargets a boss strike whose mark died, and fallen queued actions do nothing', () => {

@@ -1,89 +1,27 @@
-// One hero card: generated frame, a glyph chosen from its effects, a short
-// name, its effect ranges (the range the queued or previewed die lands in is
-// highlighted), a question-mark tooltip with the description, and a die badge
-// once a die is queued onto it.
+// One hero card: subtle border, title, illustration, range groups (the group
+// the queued or previewed die lands in is highlighted), and a question-mark
+// tooltip with the description. A die badge appears once a die is queued.
 import { Container, Graphics, Sprite, Text } from 'pixi.js';
 import type { GameAssets } from '../game/assets';
-import type { Card, EffectLevels, ItemEffects } from './8-cards-definitions';
+import {
+  abilityDefs, type Abilities, type CardAbilities, type HeroCard,
+} from './8-cards-definitions';
 import { rangeIndexFor, rangesOf } from '../modules/effects';
 import { COLORS, FONT_BODY } from '../game/theme';
 import { killDeep } from '../game/motion';
 
-export const CARD_W = 164;
-export const CARD_H = 216;
+export const CARD_W = 176;
+export const CARD_H = 236;
 
-type Glyph = 'sword' | 'cross' | 'star' | 'flame' | 'shield';
-
-/** Pick a glyph from the card's primary effect. */
-function glyphFor(fx: ItemEffects | undefined): Glyph {
-  if (!fx) return 'shield';
-  if (fx.damage) return 'sword';
-  if (fx.heal) return 'cross';
-  if (fx.treat) return 'star';
-  if (fx.bleeding || fx.weaken) return 'flame';
-  return 'shield';
-}
-
-function drawIcon(g: Graphics, glyph: Glyph, color: number): void {
-  g.clear();
-  g.stroke({ color, width: 5, alpha: 1 });
-  g.fill({ color, alpha: 1 });
-  switch (glyph) {
-    case 'sword':
-      g.moveTo(-16, 20); g.lineTo(14, -22);
-      g.moveTo(6, 14); g.lineTo(18, 2);
-      g.moveTo(-20, 12); g.lineTo(-8, 24);
-      break;
-    case 'shield':
-      g.moveTo(-20, -20); g.lineTo(20, -20); g.lineTo(20, 4);
-      g.quadraticCurveTo(20, 20, 0, 28);
-      g.quadraticCurveTo(-20, 20, -20, 4);
-      g.closePath();
-      break;
-    case 'cross':
-      g.rect(-6, -24, 12, 48);
-      g.rect(-22, -8, 44, 12);
-      break;
-    case 'flame':
-      g.moveTo(0, -26);
-      g.lineTo(14, -2); g.lineTo(24, 4); g.lineTo(8, 10); g.lineTo(14, 26);
-      g.lineTo(-10, 18); g.lineTo(-20, 2); g.lineTo(-8, -6);
-      g.closePath();
-      break;
-    case 'star':
-      for (let i = 0; i < 8; i++) {
-        const a = (Math.PI / 4) * i - Math.PI / 2;
-        const r1 = i % 2 === 0 ? 26 : 11;
-        const x = Math.cos(a) * r1, y = Math.sin(a) * r1;
-        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
-      }
-      g.closePath();
-      break;
-  }
-}
-
-const EFFECT_KEYS = [
-  ['damage', 'DMG'], ['heal', 'HEAL'], ['treat', 'CURE'], ['bleeding', 'BLEED'], ['weaken', 'WEAK'],
-] as const;
-
-/** Effect rows to show: [label, levels] for each effect present on the card. */
-function effectRows(fx: ItemEffects | undefined): { label: string; levels: EffectLevels[] }[] {
-  if (!fx) return [];
-  const rows: { label: string; levels: EffectLevels[] }[] = [];
-  for (const [key, label] of EFFECT_KEYS) {
-    const levels = fx[key];
-    if (levels && levels.length) rows.push({ label, levels });
-  }
-  return rows;
-}
+const ABILITY_ORDER: Abilities[] = ['damage', 'heal', 'treat', 'bleeding', 'weaken', 'augury'];
 
 export class ActionCard extends Container {
   onPress: (() => void) | null = null;
-  private frame: Sprite;
-  private icon: Graphics;
+  private frame: Sprite | Graphics;
+  private art: Sprite | Graphics;
   private nameText: Text;
   private rangeRows = new Container();
-  private rangeCells: { text: Text; levels: EffectLevels[]; index: number }[] = [];
+  private rangeGroups: { root: Container; index: number }[] = [];
   private badge: Graphics;
   private badgeText: Text;
   private helpIcon: Container;
@@ -93,39 +31,49 @@ export class ActionCard extends Container {
   private isDisabled = false;
   private previewValue: number | null = null;
 
-  constructor(assets: GameAssets, readonly card: Card, readonly index: number, accent: number) {
+  constructor(assets: GameAssets, readonly card: HeroCard, readonly index: number, accent: number) {
     super();
     this.eventMode = 'static';
     this.cursor = 'pointer';
-    const tex = assets.tex('card_frame');
-    this.frame = new Sprite(tex);
-    this.frame.anchor.set(0.5);
-    this.frame.width = CARD_W * 1.18;
-    this.frame.height = CARD_H * 1.1;
+    void accent;
+
+    const g = new Graphics();
+    g.roundRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, 10);
+    g.fill({ color: 0x1a120c, alpha: 0.92 });
+    g.stroke({ color: 0xd8c49a, width: 1.5, alpha: 0.72 });
+    this.frame = g;
     this.addChild(this.frame);
 
-    this.icon = new Graphics();
-    this.icon.position.set(0, -34);
-    this.icon.scale.set(1.35);
-    // Bright gold glyphs read on the dark card centre at any scale.
-    drawIcon(this.icon, glyphFor(card.effects), COLORS.goldBright);
-    void accent;
-    this.addChild(this.icon);
+    const artTex = assets.tex(card.cardImage);
+    if (artTex) {
+      const sprite = new Sprite(artTex);
+      sprite.anchor.set(0.5);
+      sprite.width = CARD_W - 28;
+      sprite.height = 78;
+      sprite.position.set(0, -42);
+      this.art = sprite;
+    } else {
+      const g = new Graphics();
+      g.roundRect(-(CARD_W - 28) / 2, -81, CARD_W - 28, 78, 6);
+      g.fill({ color: 0x2a1c12, alpha: 0.95 });
+      this.art = g;
+    }
+    this.addChild(this.art);
 
     this.nameText = new Text({
-      text: card.name,
+      text: card.cardName,
       style: {
-        fontFamily: FONT_BODY, fontSize: 20, fill: COLORS.parchment, fontWeight: 'bold',
-        align: 'center', wordWrap: true, wordWrapWidth: CARD_W - 34,
+        fontFamily: FONT_BODY, fontSize: 18, fill: COLORS.parchment, fontWeight: 'bold',
+        align: 'center', wordWrap: true, wordWrapWidth: CARD_W - 28,
       },
     });
     this.nameText.anchor.set(0.5, 0);
-    this.nameText.position.set(0, 34);
+    this.nameText.position.set(0, -CARD_H / 2 + 10);
     this.addChild(this.nameText);
 
-    this.rangeRows.position.set(-CARD_W / 2 + 12, 72);
+    this.rangeRows.position.set(-CARD_W / 2 + 12, 8);
     this.addChild(this.rangeRows);
-    this.buildRangeRows();
+    this.buildRangeGroups(card.cardAbilities);
 
     this.badge = new Graphics();
     this.badge.position.set(CARD_W / 2 - 14, -CARD_H / 2 + 16);
@@ -138,7 +86,7 @@ export class ActionCard extends Container {
     this.badgeText.position.copyFrom(this.badge.position);
     this.addChild(this.badgeText);
 
-    this.tooltip = this.buildTooltip(card.description);
+    this.tooltip = this.buildTooltip(card.cardDescription);
     this.tooltip.visible = false;
 
     this.helpIcon = this.buildHelpIcon();
@@ -156,29 +104,34 @@ export class ActionCard extends Container {
     this.refreshRangeHighlight();
   }
 
-  /** Rows of effect ranges; each range is its own text so it can be highlighted. */
-  private buildRangeRows(): void {
+  /** One group per die range: a heading, then each ability that fires in that range. */
+  private buildRangeGroups(cardAbilities: CardAbilities): void {
     this.rangeRows.removeChildren().forEach((c) => c.destroy());
-    this.rangeCells = [];
-    effectRows(this.card.effects).forEach((row, r) => {
-      const y = r * 16;
-      const label = new Text({
-        text: row.label,
-        style: { fontFamily: FONT_BODY, fontSize: 11, fill: COLORS.parchmentDim, fontWeight: 'bold' },
+    this.rangeGroups = [];
+    let y = 0;
+    rangesOf(cardAbilities).forEach((range, index) => {
+      const root = new Container();
+      root.position.set(0, y);
+      const heading = new Text({
+        text: `${range.lo}-${range.hi}`,
+        style: { fontFamily: FONT_BODY, fontSize: 11, fill: COLORS.goldBright, fontWeight: 'bold' },
       });
-      label.position.set(0, y);
-      this.rangeRows.addChild(label);
-      let x = 36;
-      rangesOf(row.levels).forEach((range, index) => {
-        const text = new Text({
-          text: `${range.lo}-${range.hi}:${range.amount}`,
+      root.addChild(heading);
+      y += 12;
+      for (const key of ABILITY_ORDER) {
+        const amount = range.values[key];
+        if (amount === undefined) continue;
+        const line = new Text({
+          text: `${abilityDefs[key].name} ${amount}`,
           style: { fontFamily: FONT_BODY, fontSize: 11, fill: COLORS.parchment },
         });
-        text.position.set(x, y);
-        this.rangeRows.addChild(text);
-        this.rangeCells.push({ text, levels: row.levels, index });
-        x += text.width + 6;
-      });
+        line.position.set(0, y - root.position.y);
+        root.addChild(line);
+        y += 12;
+      }
+      y += 2;
+      this.rangeRows.addChild(root);
+      this.rangeGroups.push({ root, index });
     });
   }
 
@@ -219,7 +172,6 @@ export class ActionCard extends Container {
     bg.fill({ color: 0x140e08, alpha: 0.96 });
     bg.stroke({ color: COLORS.gold, width: 2 });
     wrap.addChild(bg, text);
-    // Above the card, centred.
     wrap.position.set(-width / 2, -CARD_H / 2 - text.height - 26);
     return wrap;
   }
@@ -237,17 +189,15 @@ export class ActionCard extends Container {
     }
   }
 
-  /** Highlight the range the die value lands in; dim the others. */
+  /** Highlight the range group the die value lands in; dim the others. */
   private refreshRangeHighlight(): void {
-    for (const cell of this.rangeCells) {
+    for (const group of this.rangeGroups) {
       if (this.previewValue === null) {
-        cell.text.style.fill = COLORS.parchment;
-        cell.text.alpha = 1;
+        group.root.alpha = 1;
         continue;
       }
-      const active = rangeIndexFor(cell.levels, this.previewValue) === cell.index;
-      cell.text.style.fill = active ? COLORS.goldBright : COLORS.parchment;
-      cell.text.alpha = active ? 1 : 0.4;
+      const active = rangeIndexFor(this.card.cardAbilities, this.previewValue) === group.index;
+      group.root.alpha = active ? 1 : 0.4;
     }
   }
 

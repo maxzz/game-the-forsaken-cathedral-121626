@@ -48,6 +48,17 @@ export function damageHero(enc: EncounterState, hero: HeroState, amount: number)
   return { blocked, dealt, died: !hero.alive };
 }
 
+/** Combat-card damage ignores block. */
+export function damageHeroUnblocked(hero: HeroState, amount: number): HitResult {
+  const dealt = Math.max(0, amount);
+  hero.hp -= dealt;
+  if (hero.hp <= 0) {
+    hero.hp = 0;
+    hero.alive = false;
+  }
+  return { blocked: 0, dealt, died: !hero.alive };
+}
+
 /** Damage any unit (hero or boss), through its block. */
 export function hitUnit(enc: EncounterState, unit: Combatant, amount: number): HitResult {
   return isBoss(enc, unit) ? damageBoss(enc, amount) : damageHero(enc, unit as HeroState, amount);

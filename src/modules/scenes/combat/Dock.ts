@@ -25,7 +25,7 @@ export class Dock extends Container {
     super();
     // Dark backing strip so dock text reads over the bright cave floor.
     const backing = new Graphics();
-    backing.roundRect(14, 868, 1892, 200, 18);
+    backing.roundRect(14, 848, 1892, 220, 18);
     backing.fill({ color: 0x0d0906, alpha: 0.62 });
     backing.rect(14, 868, 1892, 3);
     backing.fill({ color: COLORS.gold, alpha: 0.6 });
