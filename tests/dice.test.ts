@@ -11,11 +11,12 @@ describe('dice', () => {
     }
   });
 
-  it('boss pool is 1-3 dice', () => {
+  it('boss pool is one face-up attack die', () => {
     for (let seed = 0; seed < 200; seed++) {
       const dice = rollBossDice(seededRng(seed));
-      expect(dice.length).toBeGreaterThanOrEqual(1);
-      expect(dice.length).toBeLessThanOrEqual(3);
+      expect(dice).toHaveLength(1);
+      expect(dice[0]).toBeGreaterThanOrEqual(1);
+      expect(dice[0]).toBeLessThanOrEqual(12);
     }
   });
 

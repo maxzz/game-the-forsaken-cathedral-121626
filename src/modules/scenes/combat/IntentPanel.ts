@@ -49,9 +49,8 @@ export class IntentPanel extends Container {
     });
     const lines = enc.boss.prepared.map((a) => {
       const done = resolvedBossDice.has(a.dieIndex) ? ' ✓' : '';
-      if (a.kind === 'guard') return `${a.label} (${a.die}) — self +${a.die} block${done}`;
       const target = a.targetHeroId ? getHero(enc, a.targetHeroId)?.name ?? '?' : 'self';
-      return `${a.label} (${a.die}) at ${target}${a.dieIndex === 0 ? ' — PRIMARY' : ''}${done}`;
+      return `${a.label} (${a.die}) at ${target}${done}`;
     });
     const idleText =
       enc.scene.id === 'lakeside'

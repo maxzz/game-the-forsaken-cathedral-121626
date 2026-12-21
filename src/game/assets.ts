@@ -1,6 +1,9 @@
 // Asset manifest: backdrops, character atlases, stills, props, UI.
 // Shipped files live under public/assets/ (processed WebP + MP3).
 import { Assets, Spritesheet, Texture } from 'pixi.js';
+import {
+  bossItemDefs, CARD_BACK_IMAGE, CARD_FRAME_IMAGE, combatCardDefs, heroCardDefs,
+} from '../entities/8-cards-definitions';
 
 export const CHARACTERS = ['knight', 'battle_mage', 'duelist', 'cleric', 'boss_cave', 'boss_deep', 'boss_lake'] as const;
 export const HERO_ANIMS = ['idle', 'attack', 'walk'] as const;
@@ -58,6 +61,19 @@ export async function loadGameAssets(onProgress?: (p: number) => void): Promise<
     { alias: 'button_plate', src: '/assets/ui/button_plate.webp' },
     { alias: 'card_frame', src: '/assets/ui/card_frame.webp' },
   ];
+  const optionalCards: AssetDef[] = [
+    { alias: 'card_border', src: CARD_FRAME_IMAGE },
+    { alias: 'card_back', src: CARD_BACK_IMAGE },
+  ];
+  for (const hand of Object.values(heroCardDefs)) {
+    for (const card of hand) optionalCards.push({ alias: card.cardImage, src: card.cardImage });
+  }
+  for (const items of Object.values(bossItemDefs)) {
+    for (const card of items) optionalCards.push({ alias: card.cardImage, src: card.cardImage });
+  }
+  for (const card of combatCardDefs) {
+    optionalCards.push({ alias: card.cardImage, src: card.cardImage });
+  }
   for (const id of CHARACTERS) {
     singles.push({ alias: `still_${id}`, src: `/assets/characters/${id}/still.webp` });
   }
@@ -82,5 +98,13 @@ export async function loadGameAssets(onProgress?: (p: number) => void): Promise<
     const res = (bundle as Record<string, unknown>)[def.alias];
     if (res instanceof Spritesheet) out.sheets.set(def.alias, res);
   }
+  await Promise.all(optionalCards.map(async (def) => {
+    try {
+      const res = await Assets.load(def.src);
+      if (res instanceof Texture) out.singles.set(def.alias, res);
+    } catch {
+      // Card art is optional until the generated files are in place.
+    }
+  }));
   return out;
 }

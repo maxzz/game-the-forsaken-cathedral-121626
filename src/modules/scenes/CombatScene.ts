@@ -16,7 +16,9 @@ import { DialogueOverlay } from './combat/DialogueOverlay';
 import { ResultsOverlay } from './combat/ResultsOverlay';
 import { DiceDirector } from './combat/DiceDirector';
 import { Dock } from './combat/Dock';
-import { COMBAT_CARDS, DEFEAT_LINES } from '../config';
+import { DEFEAT_LINES } from '../config';
+import { combatCardById } from '../../entities/8-cards-definitions';
+import { abilitiesFor } from '../effects';
 import { isFinalScene } from '../campaign';
 import {
   confirmOrder, finishIntro, lockQueue, planDie, resolveNext,
@@ -31,7 +33,6 @@ import { slashTrail } from '../../fx/SlashTrail';
 import { spellImpact } from '../../fx/SpellImpact';
 import { holyBeam } from '../../fx/HolyBeam';
 import { groundShockwave } from '../../fx/GroundShockwave';
-import { wardFlash } from '../../fx/WardFlash';
 import { healMotes } from '../../fx/HealMotes';
 import { burst } from '../../fx/particles';
 import { floatText } from '../../ui/FloatingText';
@@ -104,8 +105,8 @@ export class CombatScene extends Scene {
       plate.position.set(x, groundY - f.displayHeight - 34);
       this.plates.set(hero.id, plate);
       this.addChild(plate);
-      const card = new CombatCard();
-      card.position.set(x, groundY - f.displayHeight - 154);
+      const card = new CombatCard(assets);
+      card.position.set(x, groundY - f.displayHeight - 188);
       this.combatCards.set(hero.id, card);
       this.addChild(card);
     });
@@ -232,8 +233,10 @@ export class CombatScene extends Scene {
 
   private refreshCombatCards(): void {
     for (const cardState of this.enc.combatCards) {
-      const cardDef = COMBAT_CARDS.find((card) => card.id === cardState.id);
-      if (cardDef) this.combatCards.get(cardState.heroId)?.setCard(cardDef, cardState.revealed);
+      const cardDef = combatCardById(cardState.id);
+      if (!cardDef) continue;
+      const damage = cardState.revealed ? (abilitiesFor(cardDef.cardAbilities, cardState.die).damage ?? 0) : null;
+      this.combatCards.get(cardState.heroId)?.setCard(cardDef, cardState.revealed, damage);
     }
   }
 
@@ -408,7 +411,9 @@ export class CombatScene extends Scene {
     const isSupport = ev.mode === 'support';
     const isCombat = ev.mode === 'combat';
 
-    if (isCombat && ev.heroId) this.combatCards.get(ev.heroId)?.reveal();
+    if ((isCombat || ev.applied.some((a) => a.kind === 'augury')) && ev.heroId) {
+      this.combatCards.get(ev.heroId)?.reveal();
+    }
 
     // Swing sound at the start of the motion.
     if (ev.mode === 'attack') {
@@ -418,8 +423,6 @@ export class CombatScene extends Scene {
       this.ctx.audio.playSfx('heal', 0.85);
     } else if (isCombat) {
       this.ctx.audio.playSfx('hero_hurt', 0.7);
-    } else if (ev.mode === 'guard') {
-      this.ctx.audio.playSfx('guard', 0.7);
     }
 
     // Move in so the strike meets the target while both bodies stay readable.
@@ -456,13 +459,7 @@ export class CombatScene extends Scene {
       await delay(0.28);
       await doImpact();
     } else {
-      // guard / idle
       await delay(0.22);
-      if (ev.mode === 'guard') {
-        const p = actor.chestPoint();
-        void wardFlash(this.fxLayer, p.x, p.y, actor.halfWidth + 70, ev.actor === 'boss' ? 0xb9a8d8 : 0x9fd8ff);
-        floatText(this.fxLayer, `Block +${ev.die}`, p.x, p.y - 90, 0x9fd8ff, 36);
-      }
       this.refreshPlates();
     }
 

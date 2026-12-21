@@ -18,8 +18,7 @@ export function rollDie(rng: Rng): number {
   return 1 + Math.floor(rng() * 12);
 }
 
-/** The boss rolls 1-3 dice at the start of the round, in the open. */
+/** The boss rolls one face-up attack die at the start of the round. */
 export function rollBossDice(rng: Rng): number[] {
-  const count = 1 + Math.floor(rng() * 3);
-  return Array.from({ length: count }, () => rollDie(rng));
+  return [rollDie(rng)];
 }

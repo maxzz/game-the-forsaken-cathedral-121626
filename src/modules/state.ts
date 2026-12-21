@@ -22,7 +22,7 @@ export interface HeroState {
 
 export interface QueuedDie {
   dieIndex: number;
-  cardIndex: number; // index into the hero's hand (cardDefs for its hero type)
+  cardIndex: number; // index into the hero's hand (heroCardDefs for its hero type)
 }
 
 export interface QueueEntry extends QueuedDie {
@@ -32,8 +32,8 @@ export interface QueueEntry extends QueuedDie {
 export interface BossPreparedAction {
   dieIndex: number;
   die: number;
-  kind: 'item' | 'guard';
-  itemIndex: number | null; // index into bossItemDefs[bossId]; null for guard
+  kind: 'item';
+  itemIndex: number | null; // index into bossItemDefs[bossId]
   targetHeroId: string | null; // hero hit by the item's offensive effects; null otherwise
   label: string;
 }
@@ -42,8 +42,8 @@ export interface BossState {
   def: BossDef;
   hp: number;
   maxHp: number;
-  block: number; // prepared guard, active from round start
-  dice: number[];
+  block: number;
+  dice: number[]; // face-up attack die only; secret combat dice live on combatCards
   prepared: BossPreparedAction[];
   statuses: StatusState[];
 }
@@ -52,6 +52,7 @@ export interface CombatCardState {
   id: string;
   heroId: string;
   revealed: boolean;
+  die: number; // secret boss die assigned to this hero; never shown on a normal reveal
 }
 
 export type EncounterPhase = 'intro' | 'roll' | 'plan' | 'confirm' | 'resolve' | 'done';
@@ -60,7 +61,7 @@ export type Outcome = 'victory' | 'defeat' | null;
 export interface ResolutionItem {
   actor: 'hero' | 'boss';
   heroId?: string;
-  kind: 'item' | 'combat' | 'guard';
+  kind: 'item' | 'combat';
   dieIndex: number;
   die: number;
   cardIndex?: number; // hero item
