@@ -90,7 +90,10 @@ type HeroCard = {
     cardAbilities: Partial<Record<AbilityKey, AbilityValues>>; // Card ranges of ability values.
 };
 
-const knight_Cards: HeroCard[] = [
+type FiveCards<T> = [T, T, T, T, T]; // Exactly five cards.
+type HeroCardDefs = Record<HeroType, FiveCards<HeroCard>>;
+
+const knight_Cards: FiveCards<HeroCard> = [
     {
         heroType: "knight",
         cardName: "Strike",
@@ -127,6 +130,127 @@ const knight_Cards: HeroCard[] = [
         cardAbilities: { 7: { damage: 7 } },
     },
 ];
+
+const witch_Cards: FiveCards<HeroCard> = [
+    {
+        heroType: "witch",
+        cardName: "Strike",
+        cardDescription: "Deal damage to an enemy.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 7 } },
+    },
+    {
+        heroType: "witch",
+        cardName: "Heal",
+        cardDescription: "Heal yourself when injured.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { heal: 7 } },
+    },
+    {
+        heroType: "witch",
+        cardName: "Heal Strike",
+        cardDescription: "Deal minor damage to an enemy and heal yourself.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 3, heal: 3 } },
+    },
+    {
+        heroType: "witch",
+        cardName: "Treat",
+        cardDescription: "Remove a status effect from yourself.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { treat: 3 } },
+    },
+    {
+        heroType: "witch",
+        cardName: "Special Strike",
+        cardDescription: "Deal damage to an enemy.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 7 } },
+    },
+];
+
+const cleric_Cards: FiveCards<HeroCard> = [
+    {
+        heroType: "cleric",
+        cardName: "Strike",
+        cardDescription: "Deal damage to an enemy.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 7 } },
+    },
+    {
+        heroType: "cleric",
+        cardName: "Heal",
+        cardDescription: "Heal yourself when injured.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { heal: 7 } },
+    },
+    {
+        heroType: "cleric",
+        cardName: "Heal Strike",
+        cardDescription: "Deal minor damage to an enemy and heal yourself.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 3, heal: 3 } },
+    },
+    {
+        heroType: "cleric",
+        cardName: "Treat",
+        cardDescription: "Remove a status effect from yourself.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { treat: 3 } },
+    },
+    {
+        heroType: "cleric",
+        cardName: "Special Strike",
+        cardDescription: "Deal damage to an enemy.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 7 } },
+    },
+];
+
+const duelist_Cards: FiveCards<HeroCard> = [
+    {
+        heroType: "duelist",
+        cardName: "Strike",
+        cardDescription: "Deal damage to an enemy.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 7 } },
+    },
+    {
+        heroType: "duelist",
+        cardName: "Heal",
+        cardDescription: "Heal yourself when injured.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { heal: 7 } },
+    },
+    {
+        heroType: "duelist",
+        cardName: "Heal Strike",
+        cardDescription: "Deal minor damage to an enemy and heal yourself.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 3, heal: 3 } },
+    },
+    {
+        heroType: "duelist",
+        cardName: "Treat",
+        cardDescription: "Remove a status effect from yourself.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { treat: 3 } },
+    },
+    {
+        heroType: "duelist",
+        cardName: "Special Strike",
+        cardDescription: "Deal damage to an enemy.",
+        cardImage: "image.png",
+        cardAbilities: { 7: { damage: 7 } },
+    },
+];
+
+export const heroCardDefs: HeroCardDefs = {
+    knight: knight_Cards,
+    witch: witch_Cards,
+    cleric: cleric_Cards,
+    duelist: duelist_Cards,
+};
 
 //---------------------------------------------------------------------------
 
@@ -515,7 +639,7 @@ const cardDuelist5: Card = {
 
 //---------------------------------------------------------------------------
 
-export const cardDefs: Record<HeroType, Card[]> = {
+export const cardDefs: Record<HeroType, FiveCards<Card>> = {
     knight: [cardKnight1, cardKnight2, cardKnight3, cardKnight4, cardKnight5],
     witch: [cardWitch1, cardWitch2, cardWitch3, cardWitch4, cardWitch5],
     cleric: [cardCleric1, cardCleric2, cardCleric3, cardCleric4, cardCleric5],
@@ -524,6 +648,19 @@ export const cardDefs: Record<HeroType, Card[]> = {
 
 //---------------------------------------------------------------------------
 // Enemy items, keyed by boss id. Each boss die is queued onto one of these.
+
+
+export type BossType = "boss_cave" | "boss_deep" | "boss_lake";
+
+const bossNames: Record<BossType, string> = {
+    boss_cave: "Cave",
+    boss_deep: "Deep",
+    boss_lake: "Lake",
+};
+
+type BossName = typeof bossNames[keyof typeof bossNames];
+
+//---------------------------------------------------------------------------
 
 export const bossItemDefs: Record<string, ItemCard[]> = {
     boss_cave: [
