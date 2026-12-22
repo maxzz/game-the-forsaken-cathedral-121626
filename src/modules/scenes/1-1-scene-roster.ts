@@ -1,6 +1,6 @@
 // Roster: 1-4 acolytes, names + class picks (no duplicates), host first.
 import { Container, Graphics, Sprite, Text } from 'pixi.js';
-import { Scene } from './1-0-Scene';
+import { Scene } from './1-0-scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { Button } from '../../ui/Button';
 import { Panel } from '../../ui/Panel';

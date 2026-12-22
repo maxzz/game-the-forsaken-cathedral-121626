@@ -2,7 +2,7 @@
 // their formation slots, then the destination scene takes over.
 import { Container, Graphics } from 'pixi.js';
 import gsap from 'gsap';
-import { Scene } from './1-0-Scene';
+import { Scene } from './1-0-scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { Pools } from '../../entities/Pools';
 import { createHero } from '../../entities/1-0-factory';
@@ -21,7 +21,7 @@ export interface TransitionOpts {
 }
 
 export class TransitionScene extends Scene {
-    constructor(ctx: import('./1-0-Scene').SceneCtx, private opts: TransitionOpts) {
+    constructor(ctx: import('./1-0-scene').SceneCtx, private opts: TransitionOpts) {
         super(ctx);
     }
 
