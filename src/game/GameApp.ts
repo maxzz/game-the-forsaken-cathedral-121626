@@ -20,7 +20,7 @@ import { TransitionScene } from '../modules/scenes/2-2-scene-transition';
 import { CathedralFinaleScene } from '../modules/scenes/3-0-scene-cathedral-finale';
 import { EndingScene } from '../modules/scenes/3-1-scene-ending';
 import { killDeep } from './motion';
-import { installDebug } from '../debug/install';
+import { installDebug } from '../debug/1-install';
 
 const BACKDROP_KEY: Record<string, string> = { cave1: 'backdrop_cave1', cave2: 'backdrop_cave2', lakeside: 'backdrop_lakeside' };
 const POOL_COLOR: Record<string, number> = { cave1: 0x2fd8c8, cave2: 0x37e08a, lakeside: 0x7fb8d8 };

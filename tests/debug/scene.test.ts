@@ -6,8 +6,8 @@ import {
     jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp,
 } from '../../src/debug/apply';
 import { applyUpgrade, chestOptions, type CampaignState } from '../../src/modules/campaign';
-import { captureSnapshot, parseSnapshot } from '../../src/debug/snapshot';
-import { SLOWDOWN_KEY, readSlowdown, writeSlowdown } from '../../src/debug/storage';
+import { captureSnapshot, parseSnapshot } from '../../src/debug/8-2-snapshot';
+import { SLOWDOWN_KEY, readSlowdown, writeSlowdown } from '../../src/debug/8-1-storage';
 
 function startedCampaign(): AppState {
     const state = createAppState();
