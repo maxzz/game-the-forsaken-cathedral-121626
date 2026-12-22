@@ -234,14 +234,24 @@ export class DebugOverlay {
         reload.title = 'Reload scene';
         reload.setAttribute('aria-label', 'Reload scene');
         reload.style.cssText = [
-            'width:22px', 'height:22px', 'padding:0',
+            'width:24px', 'height:24px', 'padding:0', 'box-sizing:border-box',
             'display:inline-flex', 'align-items:center', 'justify-content:center',
-            'color:#1a1208', 'background:#e0b860', 'border:1px solid #6b4f1d',
-            'border-radius:3px',
+            'color:#f4ead2', 'background:#0e0a07', 'border:1px solid #6b4f1d',
+            'border-radius:3px', 'transform-origin:center',
             disabled ? 'cursor:default' : 'cursor:pointer',
             disabled ? 'opacity:.45' : 'opacity:1',
         ].join(';');
         reload.append(this.reloadIcon());
+        const press = (): void => {
+            if (!reload.disabled) reload.style.transform = 'scale(0.97)';
+        };
+        const release = (): void => {
+            reload.style.transform = 'scale(1)';
+        };
+        reload.addEventListener('pointerdown', press);
+        reload.addEventListener('pointerup', release);
+        reload.addEventListener('pointerleave', release);
+        reload.addEventListener('pointercancel', release);
         reload.addEventListener('click', () => {
             this.actions.reloadScene();
             this.render();
@@ -252,14 +262,24 @@ export class DebugOverlay {
     private reloadIcon(): SVGSVGElement {
         const ns = 'http://www.w3.org/2000/svg';
         const svg = this.doc.createElementNS(ns, 'svg');
-        svg.setAttribute('viewBox', '0 0 16 16');
-        svg.setAttribute('width', '12');
-        svg.setAttribute('height', '12');
+        svg.setAttribute('viewBox', '0 0 512 512');
+        svg.setAttribute('width', '14');
+        svg.setAttribute('height', '14');
         svg.setAttribute('aria-hidden', 'true');
-        const path = this.doc.createElementNS(ns, 'path');
-        path.setAttribute('fill', 'currentColor');
-        path.setAttribute('d', 'M13.65 2.35A7 7 0 1 0 15 8h-2a5 5 0 1 1-1.46-3.54L9.5 6.5H15V1z');
-        svg.append(path);
+
+        const arc = this.doc.createElementNS(ns, 'path');
+        arc.setAttribute('fill', 'none');
+        arc.setAttribute('stroke', 'currentColor');
+        arc.setAttribute('stroke-linecap', 'round');
+        arc.setAttribute('stroke-miterlimit', '10');
+        arc.setAttribute('stroke-width', '32');
+        arc.setAttribute('d', 'm400 148l-21.12-24.57A191.43 191.43 0 0 0 240 64C134 64 48 150 48 256s86 192 192 192a192.09 192.09 0 0 0 181.07-128');
+
+        const head = this.doc.createElementNS(ns, 'path');
+        head.setAttribute('fill', 'currentColor');
+        head.setAttribute('d', 'M464 97.42V208a16 16 0 0 1-16 16H337.42c-14.26 0-21.4-17.23-11.32-27.31L436.69 86.1C446.77 76 464 83.16 464 97.42');
+
+        svg.append(arc, head);
         return svg;
     }
 
