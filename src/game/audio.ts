@@ -12,7 +12,7 @@ const MUTE_KEY = 'forsaken-cathedral-muted';
  *  bare name ('ambient_cave1', as in GameApp) or a full public path
  *  ('/assets/audio/ambient_cave1.mp3', as stored in config scene defs);
  *  both must land on the same file instead of a doubled path. */
-export function ambientSrc(name: string): string {
+/*for-test-only*/export function ambientSrc(name: string): string {
     if (name.startsWith('/')) {
         return name;
     }

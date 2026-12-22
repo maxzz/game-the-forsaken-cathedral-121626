@@ -6,7 +6,7 @@ import { FACE_NORMALS } from "./geometry";
 
 let groupCache: THREE.Quaternion[] | null = null;
 
-export function symmetryGroup(): THREE.Quaternion[] {
+/*for-test-only*/export function symmetryGroup(): THREE.Quaternion[] {
     if (groupCache) {
         return groupCache;
     }

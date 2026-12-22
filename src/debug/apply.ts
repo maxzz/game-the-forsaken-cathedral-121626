@@ -9,7 +9,7 @@ import { type DebugSnapshot } from "./8-2-snapshot";
 //---------------------------------------------------------------------------
 
 /** Clamp a typed value into 0..max. Non-numbers and NaN become null. */
-export function clampHp(value: number, max: number): number | null {
+/*for-test-only*/export function clampHp(value: number, max: number): number | null {
     if (!Number.isFinite(value)) {
         return null;
     }
