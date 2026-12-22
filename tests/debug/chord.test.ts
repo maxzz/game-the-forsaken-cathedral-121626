@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { ChordBuffer, isChordPress, type KeyLike } from '../../src/debug/chord';
-import { FLAG_KEY, SCENE_KEY, clearScene, readFlag, readSceneRaw, writeFlag, writeSceneRaw, type KeyValue } from '../../src/debug/8-1-storage';
+import { describe, expect, it } from "vitest";
+import { ChordBuffer, isChordPress, type KeyLike } from "../../src/debug/chord";
+import { FLAG_KEY, SCENE_KEY, clearScene, readFlag, readSceneRaw, writeFlag, writeSceneRaw, type KeyValue } from "../../src/debug/8-1-storage";
 
 const press = (over: Partial<KeyLike> = {}): KeyLike => ({
     key: 'h', ctrlKey: true, altKey: true, shiftKey: false, metaKey: false, repeat: false, ...over,

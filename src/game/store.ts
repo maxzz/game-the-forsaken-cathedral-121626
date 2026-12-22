@@ -1,7 +1,7 @@
 // Single owner of app state. While an animation plays, the store is "held":
 // commands queue and flush when the holder releases, so a click can never
 // get ahead of what is on screen.
-import { createAppState, type AppState } from '../modules/app';
+import { createAppState, type AppState } from "../modules/app";
 
 type Listener = () => void;
 

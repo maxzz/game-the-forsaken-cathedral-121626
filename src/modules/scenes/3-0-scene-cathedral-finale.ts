@@ -1,17 +1,17 @@
 // Final scene (non-combat): heroes stand in the treasure hall before the
 // gold throne while the closing dialogue plays.
-import { Container, Text } from 'pixi.js';
-import gsap from 'gsap';
-import { Scene } from './1-0-scene';
-import { Backdrop } from '../../entities/Backdrop';
-import { TreasureHall } from '../../entities/TreasureHall';
-import { createHero } from '../../entities/1-0-factory';
-import { DialogueOverlay } from './combat/DialogueOverlay';
-import { Button } from '../../ui/Button';
-import { burst } from '../../fx/particles';
-import { FINALE_DIALOGUE } from '../0-config';
-import { COLORS, FONT_TITLE } from '../../game/theme';
-import { REDUCED, killDeep } from '../../game/motion';
+import { Container, Text } from "pixi.js";
+import gsap from "gsap";
+import { Scene } from "./1-0-scene";
+import { Backdrop } from "../../entities/Backdrop";
+import { TreasureHall } from "../../entities/TreasureHall";
+import { createHero } from "../../entities/1-0-factory";
+import { DialogueOverlay } from "./combat/DialogueOverlay";
+import { Button } from "../../ui/Button";
+import { burst } from "../../fx/particles";
+import { FINALE_DIALOGUE } from "../0-config";
+import { COLORS, FONT_TITLE } from "../../game/theme";
+import { REDUCED, killDeep } from "../../game/motion";
 
 export class CathedralFinaleScene extends Scene {
     private fxLayer = new Container();

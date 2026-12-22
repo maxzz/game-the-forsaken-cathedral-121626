@@ -2,9 +2,9 @@
 // current room, each combatant's HP, and the attack slowdown. Mounted on document.body above the
 // Pixi canvas so the number fields receive input. Built with textContent and
 // createElement only.
-import type { AppState } from '../modules/app';
-import { SCENES } from '../modules/0-config';
-import { MAX_SLOWDOWN, MIN_SLOWDOWN, isDefeatEntry, isValidChest, isValidRoom } from './apply';
+import { type AppState } from "../modules/app";
+import { SCENES } from "../modules/0-config";
+import { MAX_SLOWDOWN, MIN_SLOWDOWN, isDefeatEntry, isValidChest, isValidRoom } from "./apply";
 
 //---------------------------------------------------------------------------
 

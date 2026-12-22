@@ -1,9 +1,9 @@
 // Spell bolt streak + nova burst. The bolt flies from caster to target and
 // detonates exactly on arrival (point-blank casts make a very short flight).
-import { Container, Graphics, Sprite } from 'pixi.js';
-import gsap from 'gsap';
-import { REDUCED } from '../game/motion';
-import { burst, flashSprite, glowTexture } from './particles';
+import { Container, Graphics, Sprite } from "pixi.js";
+import gsap from "gsap";
+import { REDUCED } from "../game/motion";
+import { burst, flashSprite, glowTexture } from "./particles";
 
 export function spellImpact(layer: Container, fromX: number, fromY: number, toX: number, toY: number, color = 0x6fd3ff): Promise<void> {
     if (REDUCED) {

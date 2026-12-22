@@ -1,8 +1,8 @@
 // Plate button with label; gold variant for the primary action of a panel.
-import { Container, Graphics, Sprite, Text } from 'pixi.js';
-import type { GameAssets } from '../game/assets';
-import { COLORS, FONT_BODY } from '../game/theme';
-import { killDeep } from '../game/motion';
+import { Container, Graphics, Sprite, Text } from "pixi.js";
+import { type GameAssets } from "../game/assets";
+import { COLORS, FONT_BODY } from "../game/theme";
+import { killDeep } from "../game/motion";
 
 export class Button extends Container {
     private labelText: Text;

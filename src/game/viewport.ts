@@ -1,8 +1,8 @@
 // Fixed 1920x1080 design space, letterboxed and centred to fit the whole
 // window at any aspect. Text is created at design resolution so scaling the
 // stage keeps glyphs crisp; DOM overlays (text fields) map through here.
-import type { Container } from 'pixi.js';
-import { DESIGN_W, DESIGN_H } from './theme';
+import { type Container } from "pixi.js";
+import { DESIGN_W, DESIGN_H } from "./theme";
 
 export class Viewport {
     scale = 1;

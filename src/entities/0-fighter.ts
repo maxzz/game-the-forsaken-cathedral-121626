@@ -2,10 +2,10 @@
 // the atlas metadata, so switching idle/attack/walk/hurt — and landing back
 // after a lunge — never shifts the character by a pixel. Every animation is
 // also height-normalised to the character's display height.
-import { AnimatedSprite, Container } from 'pixi.js';
-import gsap from 'gsap';
-import type { GameAssets } from '../game/assets';
-import { REDUCED, dur, killDeep } from '../game/motion';
+import { AnimatedSprite, Container } from "pixi.js";
+import gsap from "gsap";
+import { type GameAssets } from "../game/assets";
+import { REDUCED, dur, killDeep } from "../game/motion";
 
 export interface FighterConfig {
     id: string;

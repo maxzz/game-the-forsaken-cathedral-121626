@@ -1,9 +1,9 @@
 // Treasure chest prop with an opening flourish (bounce + gold glow burst).
-import { Container, Sprite } from 'pixi.js';
-import gsap from 'gsap';
-import type { GameAssets } from '../game/assets';
-import { burst, flashSprite } from '../fx/particles';
-import { killDeep } from '../game/motion';
+import { Container, Sprite } from "pixi.js";
+import gsap from "gsap";
+import { type GameAssets } from "../game/assets";
+import { burst, flashSprite } from "../fx/particles";
+import { killDeep } from "../game/motion";
 
 export class Chest extends Container {
     private sprite: Sprite;

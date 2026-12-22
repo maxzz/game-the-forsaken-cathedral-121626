@@ -2,10 +2,10 @@
 // Playback interpolates the pre-simulated recording; impact clacks are
 // scheduled from the simulation's contact events.
 
-import * as THREE from 'three';
-import gsap from 'gsap';
-import { makeDieMesh } from './geometry';
-import { TRAY_D, TRAY_W, type DieThrowSpec, type ThrowRecording } from './throw-simulation';
+import * as THREE from "three";
+import gsap from "gsap";
+import { makeDieMesh } from "./geometry";
+import { TRAY_D, TRAY_W, type DieThrowSpec, type ThrowRecording } from "./throw-simulation";
 
 export interface ImpactEvent { t: number; strength: number; die: number; }
 

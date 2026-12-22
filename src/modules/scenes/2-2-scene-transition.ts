@@ -1,13 +1,13 @@
 // Walk transition: heroes stride across the next scene's backdrop into
 // their formation slots, then the destination scene takes over.
-import { Container, Graphics } from 'pixi.js';
-import gsap from 'gsap';
-import { Scene } from './1-0-scene';
-import { Backdrop } from '../../entities/Backdrop';
-import { Pools } from '../../entities/Pools';
-import { createHero } from '../../entities/1-0-factory';
-import { REDUCED, killDeep } from '../../game/motion';
-import type { ClassId } from '../0-config';
+import { Container, Graphics } from "pixi.js";
+import gsap from "gsap";
+import { Scene } from "./1-0-scene";
+import { Backdrop } from "../../entities/Backdrop";
+import { Pools } from "../../entities/Pools";
+import { createHero } from "../../entities/1-0-factory";
+import { REDUCED, killDeep } from "../../game/motion";
+import { type ClassId } from "../0-config";
 
 export interface TransitionOpts {
     backdropKey: string;

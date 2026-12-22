@@ -1,11 +1,11 @@
 // Cannon-es pre-simulation of a full throw. The whole throw runs ahead of
 // time, is recorded, and every frame is relabelled by a dodecahedral symmetry
 // so the die lands showing the value the rules chose.
-import * as CANNON from 'cannon-es';
-import * as THREE from 'three';
-import { seededRng, type Rng } from '../modules/dice-random';
-import { DIE_INRADIUS, FACE_NORMALS, faceIndexForValue, hullTriangles } from './geometry';
-import { symmetryMapping, topFaceIndex } from './symmetry';
+import * as CANNON from "cannon-es";
+import * as THREE from "three";
+import { seededRng, type Rng } from "../modules/dice-random";
+import { DIE_INRADIUS, FACE_NORMALS, faceIndexForValue, hullTriangles } from "./geometry";
+import { symmetryMapping, topFaceIndex } from "./symmetry";
 
 export const TRAY_W = 9.8; // world units (design px / 100)
 export const TRAY_D = 3.12;

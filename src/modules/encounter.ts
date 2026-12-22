@@ -2,15 +2,15 @@
 // at a time; resolveNext returns a ResolutionEvent for the presentation
 // layer to animate before the next command is accepted.
 
-import { CLASS_DEFS, type ClassId, type SceneDef } from './0-config';
-import { rollDie, type Rng } from './dice-random';
-import { assignSecretCombatDice, prepareBoss } from './opponent';
-import { damageHeroUnblocked, noteFall } from './combat';
-import { abilitiesFor, applyEffects, describeApplied, isAugury, isOffensive, type AppliedEffect } from './8-effects';
-import { tickStatuses } from './8-statuses';
-import type { CombatCardState, EncounterState, HeroState, ResolutionItem } from './9-state';
-import { getHero, livingHeroes, pushLog } from './9-state';
-import { bossItemDefs, combatCardById, combatCardDefs, heroCardDefs, type HeroCard, type HeroType } from '../entities/8-cards-definitions';
+import { CLASS_DEFS, type ClassId, type SceneDef } from "./0-config";
+import { rollDie, type Rng } from "./dice-random";
+import { assignSecretCombatDice, prepareBoss } from "./opponent";
+import { damageHeroUnblocked, noteFall } from "./combat";
+import { abilitiesFor, applyEffects, describeApplied, isAugury, isOffensive, type AppliedEffect } from "./8-effects";
+import { tickStatuses } from "./8-statuses";
+import { type CombatCardState, type EncounterState, type HeroState, type ResolutionItem } from "./9-state";
+import { getHero, livingHeroes, pushLog } from "./9-state";
+import { bossItemDefs, combatCardById, combatCardDefs, heroCardDefs, type HeroCard, type HeroType } from "../entities/8-cards-definitions";
 
 export interface HeroSetup {
     id: string;

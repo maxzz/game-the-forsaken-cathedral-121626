@@ -1,6 +1,6 @@
 // One blow at a time: damage through block, healing, falls.
-import type { BossState, EncounterState, HeroState } from './9-state';
-import { getHero, pushLog } from './9-state';
+import { type BossState, type EncounterState, type HeroState } from "./9-state";
+import { getHero, pushLog } from "./9-state";
 
 export interface HitResult {
     blocked: number;

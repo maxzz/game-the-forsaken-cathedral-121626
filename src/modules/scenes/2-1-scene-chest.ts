@@ -1,17 +1,17 @@
 // Chest interlude between scenes: the chest opens and each hero in turn
 // chooses one of three weapon boons. HP is restored for the next scene.
-import { Container, Text } from 'pixi.js';
-import gsap from 'gsap';
-import { Scene } from './1-0-scene';
-import { Backdrop } from '../../entities/Backdrop';
-import { Chest } from '../../entities/Chest';
-import { createHero } from '../../entities/1-0-factory';
-import { HealthPlate } from '../../entities/HealthPlate';
-import { Button } from '../../ui/Button';
-import { CLASS_DEFS } from '../0-config';
-import { applyUpgrade, chestOptions } from '../campaign';
-import { COLORS, FONT_BODY } from '../../game/theme';
-import { killDeep } from '../../game/motion';
+import { Container, Text } from "pixi.js";
+import gsap from "gsap";
+import { Scene } from "./1-0-scene";
+import { Backdrop } from "../../entities/Backdrop";
+import { Chest } from "../../entities/Chest";
+import { createHero } from "../../entities/1-0-factory";
+import { HealthPlate } from "../../entities/HealthPlate";
+import { Button } from "../../ui/Button";
+import { CLASS_DEFS } from "../0-config";
+import { applyUpgrade, chestOptions } from "../campaign";
+import { COLORS, FONT_BODY } from "../../game/theme";
+import { killDeep } from "../../game/motion";
 
 const BACKDROP_KEY: Record<string, string> = { cave1: 'backdrop_cave1', cave2: 'backdrop_cave2', lakeside: 'backdrop_lakeside' };
 

@@ -1,10 +1,10 @@
 // Encounter results banner shown after the last blow, before moving on.
-import { Container, Text } from 'pixi.js';
-import gsap from 'gsap';
-import { Panel } from '../../../ui/Panel';
-import { Button } from '../../../ui/Button';
-import type { GameAssets } from '../../../game/assets';
-import { COLORS, FONT_BODY, FONT_TITLE } from '../../../game/theme';
+import { Container, Text } from "pixi.js";
+import gsap from "gsap";
+import { Panel } from "../../../ui/Panel";
+import { Button } from "../../../ui/Button";
+import { type GameAssets } from "../../../game/assets";
+import { COLORS, FONT_BODY, FONT_TITLE } from "../../../game/theme";
 
 export class ResultsOverlay extends Container {
     private title: Text;

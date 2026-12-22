@@ -1,13 +1,13 @@
-import { describe, expect, it } from 'vitest';
-import { beginCampaign, createAppState, type AppState } from '../../src/modules/app';
-import { addPlayer } from '../../src/modules/session';
+import { describe, expect, it } from "vitest";
+import { beginCampaign, createAppState, type AppState } from "../../src/modules/app";
+import { addPlayer } from "../../src/modules/session";
 import {
     clampHp, clampSlowdown, defeatBoss, isDefeatEntry, isValidChest, isValidRoom, jumpToChest, jumpToFinale, jumpToRoom,
     jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp,
-} from '../../src/debug/apply';
-import { applyUpgrade, chestOptions, type CampaignState } from '../../src/modules/campaign';
-import { captureSnapshot, parseSnapshot } from '../../src/debug/8-2-snapshot';
-import { SLOWDOWN_KEY, readSlowdown, writeSlowdown } from '../../src/debug/8-1-storage';
+} from "../../src/debug/apply";
+import { applyUpgrade, chestOptions, type CampaignState } from "../../src/modules/campaign";
+import { captureSnapshot, parseSnapshot } from "../../src/debug/8-2-snapshot";
+import { SLOWDOWN_KEY, readSlowdown, writeSlowdown } from "../../src/debug/8-1-storage";
 
 function startedCampaign(): AppState {
     const state = createAppState();

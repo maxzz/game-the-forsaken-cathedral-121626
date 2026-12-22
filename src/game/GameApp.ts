@@ -2,25 +2,25 @@
 // design stage letterboxed to fit, scene routing from store state, and the
 // campaign flow hooks (victory → chest → transition → next scene → finale).
 
-import { Application, Container, Graphics, Text } from 'pixi.js';
-import gsap from 'gsap';
-import { Store } from './store';
-import { Viewport } from './viewport';
-import { loadGameAssets, type GameAssets } from './assets';
-import { AudioDirector } from './audio';
-import { Toast } from '../ui/Toast';
-import { COLORS, DESIGN_H, DESIGN_W, FONT_FACES, FONT_TITLE } from './theme';
-import { advanceScene, currentScene, isFinalScene } from '../modules/campaign';
-import { createAppState, startScene, type Screen } from '../modules/app';
-import { Scene, type SceneCtx } from '../modules/scenes/1-0-scene';
-import { RosterScene } from '../modules/scenes/1-1-scene-roster';
-import { CombatScene } from '../modules/scenes/2-0-scene-combat';
-import { ChestScene } from '../modules/scenes/2-1-scene-chest';
-import { TransitionScene } from '../modules/scenes/2-2-scene-transition';
-import { CathedralFinaleScene } from '../modules/scenes/3-0-scene-cathedral-finale';
-import { EndingScene } from '../modules/scenes/3-1-scene-ending';
-import { killDeep } from './motion';
-import { installDebug } from '../debug/1-install';
+import { Application, Container, Graphics, Text } from "pixi.js";
+import gsap from "gsap";
+import { Store } from "./store";
+import { Viewport } from "./viewport";
+import { loadGameAssets, type GameAssets } from "./assets";
+import { AudioDirector } from "./audio";
+import { Toast } from "../ui/Toast";
+import { COLORS, DESIGN_H, DESIGN_W, FONT_FACES, FONT_TITLE } from "./theme";
+import { advanceScene, currentScene, isFinalScene } from "../modules/campaign";
+import { createAppState, startScene, type Screen } from "../modules/app";
+import { Scene, type SceneCtx } from "../modules/scenes/1-0-scene";
+import { RosterScene } from "../modules/scenes/1-1-scene-roster";
+import { CombatScene } from "../modules/scenes/2-0-scene-combat";
+import { ChestScene } from "../modules/scenes/2-1-scene-chest";
+import { TransitionScene } from "../modules/scenes/2-2-scene-transition";
+import { CathedralFinaleScene } from "../modules/scenes/3-0-scene-cathedral-finale";
+import { EndingScene } from "../modules/scenes/3-1-scene-ending";
+import { killDeep } from "./motion";
+import { installDebug } from "../debug/1-install";
 
 const BACKDROP_KEY: Record<string, string> = { cave1: 'backdrop_cave1', cave2: 'backdrop_cave2', lakeside: 'backdrop_lakeside' };
 const POOL_COLOR: Record<string, number> = { cave1: 0x2fd8c8, cave2: 0x37e08a, lakeside: 0x7fb8d8 };

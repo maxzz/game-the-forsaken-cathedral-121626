@@ -1,7 +1,7 @@
 // Cathedral finale dressing: gold piles flanking the aisle (the throne and
 // chest-lined walls are baked into the backdrop itself).
-import { Container, Sprite } from 'pixi.js';
-import type { GameAssets } from '../game/assets';
+import { Container, Sprite } from "pixi.js";
+import { type GameAssets } from "../game/assets";
 
 export class TreasureHall extends Container {
     constructor(assets: GameAssets) {

@@ -1,8 +1,8 @@
 // Expanding ground rings + rock dust when a boss slam lands.
-import { Container, Graphics } from 'pixi.js';
-import gsap from 'gsap';
-import { REDUCED } from '../game/motion';
-import { burst } from './particles';
+import { Container, Graphics } from "pixi.js";
+import gsap from "gsap";
+import { REDUCED } from "../game/motion";
+import { burst } from "./particles";
 
 export function groundShockwave(layer: Container, x: number, groundY: number, color = 0xd8b083): Promise<void> {
     if (REDUCED) {

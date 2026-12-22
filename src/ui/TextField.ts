@@ -1,7 +1,7 @@
 // DOM-backed text input positioned over the canvas through the Viewport
 // transform, so names stay crisp and editable at any window size.
-import type { Viewport } from '../game/viewport';
-import { FONT_BODY } from '../game/theme';
+import { type Viewport } from "../game/viewport";
+import { FONT_BODY } from "../game/theme";
 
 export class TextField {
     readonly el: HTMLInputElement;

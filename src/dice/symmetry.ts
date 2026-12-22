@@ -1,8 +1,8 @@
 // The 60-element rotation group of the dodecahedron. A recorded throw frame
 // set can be relabelled by any group element without moving any vertex, so
 // the motion stays identical while the face showing on top changes.
-import * as THREE from 'three';
-import { FACE_NORMALS } from './geometry';
+import * as THREE from "three";
+import { FACE_NORMALS } from "./geometry";
 
 let groupCache: THREE.Quaternion[] | null = null;
 

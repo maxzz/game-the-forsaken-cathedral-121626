@@ -1,15 +1,15 @@
 // Planning dock: pick a die (tray or chip), click a card to queue it.
 // Queues lock permanently; the planner may reorder their own queue first.
-import { Container, Graphics, Text } from 'pixi.js';
-import { ActionCard, CARD_H, CARD_W } from '../../../entities/ActionCard';
-import { Button } from '../../../ui/Button';
-import type { GameAssets } from '../../../game/assets';
-import { CLASS_DEFS } from '../../0-config';
-import type { EncounterState, HeroState } from '../../9-state';
-import { getHero } from '../../9-state';
-import { handFor } from '../../encounter';
-import { COLORS, FONT_BODY } from '../../../game/theme';
-import { killDeep } from '../../../game/motion';
+import { Container, Graphics, Text } from "pixi.js";
+import { ActionCard, CARD_H, CARD_W } from "../../../entities/ActionCard";
+import { Button } from "../../../ui/Button";
+import { type GameAssets } from "../../../game/assets";
+import { CLASS_DEFS } from "../../0-config";
+import { type EncounterState, type HeroState } from "../../9-state";
+import { getHero } from "../../9-state";
+import { handFor } from "../../encounter";
+import { COLORS, FONT_BODY } from "../../../game/theme";
+import { killDeep } from "../../../game/motion";
 
 export interface PlanCallbacks {
     onPlanDie(dieIndex: number, cardIndex: number): void;

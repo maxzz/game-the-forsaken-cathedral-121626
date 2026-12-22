@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import * as THREE from 'three';
-import { FACE_NORMALS, FACE_VALUES, faceIndexForValue } from '../src/dice/geometry';
-import { symmetryGroup, symmetryMapping, topFaceIndex } from '../src/dice/symmetry';
-import { simulateThrow } from '../src/dice/throw-simulation';
+import { describe, expect, it } from "vitest";
+import * as THREE from "three";
+import { FACE_NORMALS, FACE_VALUES, faceIndexForValue } from "../src/dice/geometry";
+import { symmetryGroup, symmetryMapping, topFaceIndex } from "../src/dice/symmetry";
+import { simulateThrow } from "../src/dice/throw-simulation";
 
 describe('d12 geometry', () => {
     it('has 12 faces with opposite faces summing to 13', () => {

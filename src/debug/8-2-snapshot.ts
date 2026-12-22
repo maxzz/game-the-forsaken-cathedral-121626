@@ -1,9 +1,9 @@
 // Scene snapshot: the parameters that define the current scene. Dice, plans,
 // and in-flight animations are not saved. The encounter itself is rebuilt on
 // restore from the campaign, and only the saved health values are applied.
-import type { AppState, Screen } from '../modules/app';
-import type { CampaignState } from '../modules/campaign';
-import type { PlayerSlot } from '../modules/session';
+import { type AppState, type Screen } from "../modules/app";
+import { type CampaignState } from "../modules/campaign";
+import { type PlayerSlot } from "../modules/session";
 
 //---------------------------------------------------------------------------
 

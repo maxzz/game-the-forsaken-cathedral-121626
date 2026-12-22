@@ -1,12 +1,12 @@
 // Visible boss preparation: one face-up attack die, one random offensive item,
 // and a named target. Secret combat-card dice are rolled separately and never
 // thrown onto the tray.
-import { type BossDef } from './0-config';
-import { rollBossDice, rollDie, type Rng } from './dice-random';
-import type { BossPreparedAction, EncounterState } from './9-state';
-import { livingHeroes, pushLog } from './9-state';
-import { isOffensive } from './8-effects';
-import { bossItemDefs } from '../entities/8-cards-definitions';
+import { type BossDef } from "./0-config";
+import { rollBossDice, rollDie, type Rng } from "./dice-random";
+import { type BossPreparedAction, type EncounterState } from "./9-state";
+import { livingHeroes, pushLog } from "./9-state";
+import { isOffensive } from "./8-effects";
+import { bossItemDefs } from "../entities/8-cards-definitions";
 
 function pickTarget(enc: EncounterState, rng: Rng): string | null {
     const living = livingHeroes(enc).map((h) => h.id);

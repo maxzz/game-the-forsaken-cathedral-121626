@@ -1,5 +1,5 @@
-import './fonts.css';
-import { GameApp } from './game/GameApp';
+import "./fonts.css";
+import { GameApp } from "./game/GameApp";
 
 const host = document.getElementById('app');
 if (!host) {

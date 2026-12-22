@@ -1,7 +1,7 @@
 // GSAP motion helpers. Containers that are replaced are disposed through
 // killDeep so a tween never runs on a destroyed Pixi object.
-import gsap from 'gsap';
-import { Ticker, type Container } from 'pixi.js';
+import gsap from "gsap";
+import { Ticker, type Container } from "pixi.js";
 
 //---------------------------------------------------------------------------
 

@@ -1,7 +1,7 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { ambientSrc, type SfxName } from '../src/game/audio';
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { ambientSrc, type SfxName } from "../src/game/audio";
 
 describe('ambientSrc', () => {
     it('resolves bare names to shipped mp3 paths', () => {

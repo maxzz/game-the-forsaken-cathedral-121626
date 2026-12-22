@@ -1,8 +1,8 @@
 // Small transient message at the top-center of the stage.
-import { Container, Graphics, Text } from 'pixi.js';
-import gsap from 'gsap';
-import { COLORS, FONT_BODY } from '../game/theme';
-import { killDeep } from '../game/motion';
+import { Container, Graphics, Text } from "pixi.js";
+import gsap from "gsap";
+import { COLORS, FONT_BODY } from "../game/theme";
+import { killDeep } from "../game/motion";
 
 export class Toast extends Container {
     private text: Text;

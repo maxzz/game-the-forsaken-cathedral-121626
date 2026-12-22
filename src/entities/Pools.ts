@@ -1,9 +1,9 @@
 // Animated water pools on the cave floors: baked pools in the backdrop get
 // living ripple rings and drifting glints on top.
-import { Container, Graphics, Sprite } from 'pixi.js';
-import gsap from 'gsap';
-import { glowTexture } from '../fx/particles';
-import { REDUCED, killDeep } from '../game/motion';
+import { Container, Graphics, Sprite } from "pixi.js";
+import gsap from "gsap";
+import { glowTexture } from "../fx/particles";
+import { REDUCED, killDeep } from "../game/motion";
 
 export interface PoolAnchor { x: number; y: number; w: number; }
 

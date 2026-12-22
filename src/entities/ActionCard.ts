@@ -1,14 +1,14 @@
 // One hero card: subtle border, title, illustration, range groups (the group
 // the queued or previewed die lands in is highlighted), and a question-mark
 // tooltip with the description. A die badge appears once a die is queued.
-import { Container, Graphics, Sprite, Text } from 'pixi.js';
-import type { GameAssets } from '../game/assets';
+import { Container, Graphics, Sprite, Text } from "pixi.js";
+import { type GameAssets } from "../game/assets";
 import {
     abilityDefs, type Abilities, type CardAbilities, type HeroCard,
-} from './8-cards-definitions';
-import { rangeIndexFor, rangesOf } from '../modules/8-effects';
-import { COLORS, FONT_BODY } from '../game/theme';
-import { killDeep } from '../game/motion';
+} from "./8-cards-definitions";
+import { rangeIndexFor, rangesOf } from "../modules/8-effects";
+import { COLORS, FONT_BODY } from "../game/theme";
+import { killDeep } from "../game/motion";
 
 export const CARD_W = 176;
 export const CARD_H = 236;

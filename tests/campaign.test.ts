@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from "vitest";
 import {
     advanceScene, applyUpgrade, chestOptions, createCampaign,
     currentScene, heroSetups, isFinalScene,
-} from '../src/modules/campaign';
-import type { PlayerSlot } from '../src/modules/session';
+} from "../src/modules/campaign";
+import { type PlayerSlot } from "../src/modules/session";
 
 const players: PlayerSlot[] = [
     { id: 'p1', name: 'A', classId: 'knight' },

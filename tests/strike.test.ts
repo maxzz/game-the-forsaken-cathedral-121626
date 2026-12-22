@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { KNIGHT_CONFIG } from '../src/entities/2-1-knight';
-import { BOSS_CAVE_CONFIG } from '../src/entities/1-1-boss-cave';
-import { STRIKE_BODY_GAP, strikeStandX } from '../src/modules/scenes/combat/strike';
+import { describe, expect, it } from "vitest";
+import { KNIGHT_CONFIG } from "../src/entities/2-1-knight";
+import { BOSS_CAVE_CONFIG } from "../src/entities/1-1-boss-cave";
+import { STRIKE_BODY_GAP, strikeStandX } from "../src/modules/scenes/combat/strike";
 
 describe('strikeStandX', () => {
     it('stops a knight where the strike meets the cave boss body', () => {

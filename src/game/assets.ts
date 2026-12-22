@@ -1,7 +1,7 @@
 // Asset manifest: backdrops, character atlases, stills, props, UI.
 // Shipped files live under public/assets/ (processed WebP + MP3).
-import { Assets, Spritesheet, Texture } from 'pixi.js';
-import { bossItemDefs, CARD_BACK_IMAGE, CARD_FRAME_IMAGE, combatCardDefs, heroCardDefs } from '../entities/8-cards-definitions';
+import { Assets, Spritesheet, Texture } from "pixi.js";
+import { bossItemDefs, CARD_BACK_IMAGE, CARD_FRAME_IMAGE, combatCardDefs, heroCardDefs } from "../entities/8-cards-definitions";
 
 export const CHARACTERS = ['knight', 'battle_mage', 'duelist', 'cleric', 'boss_cave', 'boss_deep', 'boss_lake'] as const;
 export const HERO_ANIMS = ['idle', 'attack', 'walk'] as const;

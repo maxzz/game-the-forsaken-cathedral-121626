@@ -2,15 +2,15 @@
 // route. This module owns the chord listener, the saved flag and scene, the
 // boot restore, and periodic snapshot saves.
 
-import type { Store } from '../game/store';
-import { beginCampaign, type AppState } from '../modules/app';
-import { ChordBuffer, isChordPress } from './chord';
-import { clearScene, browserStorage, readFlag, readSceneRaw, readSlowdown, writeFlag, writeSceneRaw, writeSlowdown, type KeyValue } from './8-1-storage';
-import { captureSnapshot, parseSnapshot } from './8-2-snapshot';
-import { clampSlowdown, defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp } from './apply';
-import type { CampaignState } from '../modules/campaign';
-import { setAttackSlowdown } from '../game/motion';
-import { DebugOverlay } from './0-overlay';
+import { type Store } from "../game/store";
+import { beginCampaign, type AppState } from "../modules/app";
+import { ChordBuffer, isChordPress } from "./chord";
+import { clearScene, browserStorage, readFlag, readSceneRaw, readSlowdown, writeFlag, writeSceneRaw, writeSlowdown, type KeyValue } from "./8-1-storage";
+import { captureSnapshot, parseSnapshot } from "./8-2-snapshot";
+import { clampSlowdown, defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp } from "./apply";
+import { type CampaignState } from "../modules/campaign";
+import { setAttackSlowdown } from "../game/motion";
+import { DebugOverlay } from "./0-overlay";
 
 //---------------------------------------------------------------------------
 

@@ -1,5 +1,5 @@
 // Roster: names, the four-player cap, host promotion, class uniqueness.
-import type { ClassId } from './0-config';
+import { type ClassId } from "./0-config";
 
 export interface PlayerSlot {
     id: string;

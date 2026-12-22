@@ -1,7 +1,7 @@
 // Bridges the three.js dice world into the Pixi stage as a textured sprite.
-import { Container, Sprite, Texture, CanvasSource } from 'pixi.js';
-import { type Vector3 } from 'three';
-import { DiceWorld } from './dice-world';
+import { Container, Sprite, Texture, CanvasSource } from "pixi.js";
+import { type Vector3 } from "three";
+import { DiceWorld } from "./dice-world";
 
 export interface TrayRect { x: number; y: number; w: number; h: number; }
 

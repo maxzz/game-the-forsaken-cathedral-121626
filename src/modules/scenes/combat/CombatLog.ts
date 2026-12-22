@@ -1,8 +1,8 @@
 // The chronicle: combat log panel toggled with L or the ≡ button.
-import { Container, Text } from 'pixi.js';
-import { Panel } from '../../../ui/Panel';
-import type { GameAssets } from '../../../game/assets';
-import { COLORS, FONT_BODY } from '../../../game/theme';
+import { Container, Text } from "pixi.js";
+import { Panel } from "../../../ui/Panel";
+import { type GameAssets } from "../../../game/assets";
+import { COLORS, FONT_BODY } from "../../../game/theme";
 
 export class CombatLog extends Container {
     private body: Text;

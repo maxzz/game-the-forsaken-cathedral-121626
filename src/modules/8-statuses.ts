@@ -1,8 +1,8 @@
 // Status effects on any combatant (hero or boss). To add a status: give it an
 // id here, add a STATUS_DEFS entry, and use its key in a card's cardAbilities.
-import type { EncounterState } from './9-state';
-import type { Combatant } from './combat';
-import { hitUnit, isStanding, unitName } from './combat';
+import { type EncounterState } from "./9-state";
+import { type Combatant } from "./combat";
+import { hitUnit, isStanding, unitName } from "./combat";
 
 //---------------------------------------------------------------------------
 

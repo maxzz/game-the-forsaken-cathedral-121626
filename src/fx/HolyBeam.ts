@@ -1,8 +1,8 @@
 // Vertical pillar of holy light striking a target, with ground ring burst.
-import { Container, Graphics, Sprite } from 'pixi.js';
-import gsap from 'gsap';
-import { REDUCED } from '../game/motion';
-import { burst, glowTexture } from './particles';
+import { Container, Graphics, Sprite } from "pixi.js";
+import gsap from "gsap";
+import { REDUCED } from "../game/motion";
+import { burst, glowTexture } from "./particles";
 
 export function holyBeam(layer: Container, x: number, groundY: number, color = 0xffd98a, big = false): Promise<void> {
     if (REDUCED) {

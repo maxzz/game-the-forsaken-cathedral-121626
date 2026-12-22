@@ -1,41 +1,41 @@
 // One combat encounter: backdrop + pools, fighters, 3D dice tray, boss
 // intent, planning dock, and the resolve choreography where every attacker
 // lunges to their target and the impact FX fires on the strike frame.
-import { Container } from 'pixi.js';
-import gsap from 'gsap';
-import { Scene } from './1-0-scene';
-import { Backdrop } from '../../entities/Backdrop';
-import { Pools } from '../../entities/Pools';
-import { Fighter } from '../../entities/0-fighter';
-import { createHero, createBoss } from '../../entities/1-0-factory';
-import { HealthPlate } from '../../entities/HealthPlate';
-import { TopBar } from './combat/TopBar';
-import { IntentPanel } from './combat/IntentPanel';
-import { CombatLog } from './combat/CombatLog';
-import { DialogueOverlay } from './combat/DialogueOverlay';
-import { ResultsOverlay } from './combat/ResultsOverlay';
-import { DiceDirector } from './combat/DiceDirector';
-import { Dock } from './combat/Dock';
-import { DEFEAT_LINES } from '../0-config';
-import { combatCardById } from '../../entities/8-cards-definitions';
-import { abilitiesFor } from '../8-effects';
-import { isFinalScene } from '../campaign';
-import { confirmOrder, finishIntro, lockQueue, planDie, resolveNext, reorderQueue, rollRound, setTurnOrder, unplanDie, type ResolutionEvent } from '../encounter';
-import type { EncounterState } from '../9-state';
-import { getHero } from '../9-state';
-import { seededRng, type Rng } from '../dice-random';
-import { statusName } from '../8-statuses';
-import { slashTrail } from '../../fx/SlashTrail';
-import { spellImpact } from '../../fx/SpellImpact';
-import { holyBeam } from '../../fx/HolyBeam';
-import { groundShockwave } from '../../fx/GroundShockwave';
-import { healMotes } from '../../fx/HealMotes';
-import { burst } from '../../fx/particles';
-import { floatText } from '../../ui/FloatingText';
-import { CombatCard } from './combat/CombatCard';
-import { strikeStandX } from './combat/strike';
-import { REDUCED, delay, killDeep, setAttackTimeActive, shake } from '../../game/motion';
-import type { SfxName } from '../../game/audio';
+import { Container } from "pixi.js";
+import gsap from "gsap";
+import { Scene } from "./1-0-scene";
+import { Backdrop } from "../../entities/Backdrop";
+import { Pools } from "../../entities/Pools";
+import { Fighter } from "../../entities/0-fighter";
+import { createHero, createBoss } from "../../entities/1-0-factory";
+import { HealthPlate } from "../../entities/HealthPlate";
+import { TopBar } from "./combat/TopBar";
+import { IntentPanel } from "./combat/IntentPanel";
+import { CombatLog } from "./combat/CombatLog";
+import { DialogueOverlay } from "./combat/DialogueOverlay";
+import { ResultsOverlay } from "./combat/ResultsOverlay";
+import { DiceDirector } from "./combat/DiceDirector";
+import { Dock } from "./combat/Dock";
+import { DEFEAT_LINES } from "../0-config";
+import { combatCardById } from "../../entities/8-cards-definitions";
+import { abilitiesFor } from "../8-effects";
+import { isFinalScene } from "../campaign";
+import { confirmOrder, finishIntro, lockQueue, planDie, resolveNext, reorderQueue, rollRound, setTurnOrder, unplanDie, type ResolutionEvent } from "../encounter";
+import { type EncounterState } from "../9-state";
+import { getHero } from "../9-state";
+import { seededRng, type Rng } from "../dice-random";
+import { statusName } from "../8-statuses";
+import { slashTrail } from "../../fx/SlashTrail";
+import { spellImpact } from "../../fx/SpellImpact";
+import { holyBeam } from "../../fx/HolyBeam";
+import { groundShockwave } from "../../fx/GroundShockwave";
+import { healMotes } from "../../fx/HealMotes";
+import { burst } from "../../fx/particles";
+import { floatText } from "../../ui/FloatingText";
+import { CombatCard } from "./combat/CombatCard";
+import { strikeStandX } from "./combat/strike";
+import { REDUCED, delay, killDeep, setAttackTimeActive, shake } from "../../game/motion";
+import { type SfxName } from "../../game/audio";
 
 const BACKDROP_KEY: Record<string, string> = {
     cave1: 'backdrop_cave1', cave2: 'backdrop_cave2', lakeside: 'backdrop_lakeside',

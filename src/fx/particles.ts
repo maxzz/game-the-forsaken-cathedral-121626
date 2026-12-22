@@ -1,7 +1,7 @@
 // Shared glow-sprite particle bursts.
-import { Container, Sprite, Texture } from 'pixi.js';
-import gsap from 'gsap';
-import { REDUCED } from '../game/motion';
+import { Container, Sprite, Texture } from "pixi.js";
+import gsap from "gsap";
+import { REDUCED } from "../game/motion";
 
 let glowTex: Texture | null = null;
 

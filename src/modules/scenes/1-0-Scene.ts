@@ -1,11 +1,11 @@
 // Scene base + the context every scene receives from GameApp.
-import { Container, type Ticker } from 'pixi.js';
-import type { Store } from '../../game/store';
-import type { GameAssets } from '../../game/assets';
-import type { AudioDirector } from '../../game/audio';
-import type { Viewport } from '../../game/viewport';
-import type { Toast } from '../../ui/Toast';
-import { killDeep } from '../../game/motion';
+import { Container, type Ticker } from "pixi.js";
+import { type Store } from "../../game/store";
+import { type GameAssets } from "../../game/assets";
+import { type AudioDirector } from "../../game/audio";
+import { type Viewport } from "../../game/viewport";
+import { type Toast } from "../../ui/Toast";
+import { killDeep } from "../../game/motion";
 
 export interface SceneCtx {
     store: Store;

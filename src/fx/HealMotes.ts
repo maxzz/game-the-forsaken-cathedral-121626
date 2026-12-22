@@ -1,8 +1,8 @@
 // Rising motes of mending light around a healed ally.
-import { Container, Sprite } from 'pixi.js';
-import gsap from 'gsap';
-import { REDUCED } from '../game/motion';
-import { flashSprite, glowTexture } from './particles';
+import { Container, Sprite } from "pixi.js";
+import gsap from "gsap";
+import { REDUCED } from "../game/motion";
+import { flashSprite, glowTexture } from "./particles";
 
 export function healMotes(layer: Container, x: number, groundY: number, color = 0x9fe88f): Promise<void> {
     if (REDUCED) {

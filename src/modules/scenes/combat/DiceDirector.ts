@@ -1,14 +1,14 @@
 // Owns the 3D dice during a combat round: builds throw specs from the
 // rolled values, pre-simulates, plays the throw, exposes tray click zones,
 // and flies spent dice to their dock slots.
-import { Container, Graphics } from 'pixi.js';
-import * as THREE from 'three';
-import { simulateThrow, type DieThrowSpec } from '../../../dice/throw-simulation';
-import { DiceLayer } from '../../../dice/dice-layer';
-import type { AudioDirector } from '../../../game/audio';
-import { REDUCED } from '../../../game/motion';
-import { CLASS_DEFS } from '../../0-config';
-import type { EncounterState } from '../../9-state';
+import { Container, Graphics } from "pixi.js";
+import * as THREE from "three";
+import { simulateThrow, type DieThrowSpec } from "../../../dice/throw-simulation";
+import { DiceLayer } from "../../../dice/dice-layer";
+import { type AudioDirector } from "../../../game/audio";
+import { REDUCED } from "../../../game/motion";
+import { CLASS_DEFS } from "../../0-config";
+import { type EncounterState } from "../../9-state";
 
 interface DieMap { heroId: string | null; dieIndex: number; }
 

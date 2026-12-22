@@ -1,6 +1,6 @@
 // Name + HP bar + block pips floating over a fighter.
-import { Container, Graphics, Text } from 'pixi.js';
-import { COLORS, FONT_BODY } from '../game/theme';
+import { Container, Graphics, Text } from "pixi.js";
+import { COLORS, FONT_BODY } from "../game/theme";
 
 export class HealthPlate extends Container {
     private nameText: Text;

@@ -1,8 +1,8 @@
 // Roll phase dock: one gold button.
-import { Container, Text } from 'pixi.js';
-import { Button } from '../../../ui/Button';
-import type { GameAssets } from '../../../game/assets';
-import { COLORS, FONT_BODY } from '../../../game/theme';
+import { Container, Text } from "pixi.js";
+import { Button } from "../../../ui/Button";
+import { type GameAssets } from "../../../game/assets";
+import { COLORS, FONT_BODY } from "../../../game/theme";
 
 export class RollPanel extends Container {
     readonly rollBtn: Button;

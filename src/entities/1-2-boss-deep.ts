@@ -1,5 +1,5 @@
-import type { GameAssets } from '../game/assets';
-import { Fighter, type FighterConfig } from './0-fighter';
+import { type GameAssets } from "../game/assets";
+import { Fighter, type FighterConfig } from "./0-fighter";
 
 export const BOSS_DEEP_CONFIG: FighterConfig = {
     id: 'boss_deep',

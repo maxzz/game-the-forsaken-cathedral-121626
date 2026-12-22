@@ -1,8 +1,8 @@
 // Hexagonal ward flash when a guard raises a shield of light.
-import { Container, Graphics } from 'pixi.js';
-import gsap from 'gsap';
-import { REDUCED } from '../game/motion';
-import { burst, flashSprite } from './particles';
+import { Container, Graphics } from "pixi.js";
+import gsap from "gsap";
+import { REDUCED } from "../game/motion";
+import { burst, flashSprite } from "./particles";
 
 export function wardFlash(layer: Container, x: number, y: number, radius = 120, color = 0x9fd8ff): Promise<void> {
     if (REDUCED) {

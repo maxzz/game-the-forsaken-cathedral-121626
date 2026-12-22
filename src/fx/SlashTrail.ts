@@ -1,8 +1,8 @@
 // Weapon swing trail: a bright crescent ribbon swept across the impact
 // point, additive-blended so the swing reads as speed.
-import { Container, Graphics } from 'pixi.js';
-import gsap from 'gsap';
-import { REDUCED } from '../game/motion';
+import { Container, Graphics } from "pixi.js";
+import gsap from "gsap";
+import { REDUCED } from "../game/motion";
 
 function crescent(radius: number, width: number, sweep: number): Graphics {
     const g = new Graphics();

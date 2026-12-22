@@ -1,8 +1,8 @@
 // Dodecahedron geometry: 12 pentagonal faces with numbered inset planes.
 // Face normals are the dual icosahedron's vertices; opposite faces sum to 13.
-import * as THREE from 'three';
-import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
-import { FONT_BODY } from '../game/theme';
+import * as THREE from "three";
+import { ConvexGeometry } from "three/addons/geometries/ConvexGeometry.js";
+import { FONT_BODY } from "../game/theme";
 
 export const DIE_RADIUS = 0.34; // circumradius in world units (tray is ~9.8 wide)
 export const DIE_INRADIUS = DIE_RADIUS * 0.7956; // centre-to-face distance

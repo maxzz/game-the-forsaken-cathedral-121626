@@ -1,8 +1,8 @@
 // Rising damage/heal numbers.
-import { Text } from 'pixi.js';
-import gsap from 'gsap';
-import { FONT_BODY } from '../game/theme';
-import { REDUCED } from '../game/motion';
+import { Text } from "pixi.js";
+import gsap from "gsap";
+import { FONT_BODY } from "../game/theme";
+import { REDUCED } from "../game/motion";
 
 export function floatText(
     parent: { addChild: (c: Text) => void; },

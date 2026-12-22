@@ -1,6 +1,6 @@
 // Encounter state shapes and lookups shared by rules modules.
-import type { BossDef, ClassId, SceneDef } from './0-config';
-import type { StatusState } from './8-statuses';
+import { type BossDef, type ClassId, type SceneDef } from "./0-config";
+import { type StatusState } from "./8-statuses";
 
 export interface HeroState {
     id: string;

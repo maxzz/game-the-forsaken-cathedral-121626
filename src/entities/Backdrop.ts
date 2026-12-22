@@ -1,11 +1,11 @@
 // Full-bleed scene backdrop (cover-fit to the design space) plus an
 // optional transparent foreground frame for cave scenes. Subtle drift on the
 // foreground sells depth; disabled under reduced motion.
-import { Container, Graphics, Sprite } from 'pixi.js';
-import gsap from 'gsap';
-import type { GameAssets } from '../game/assets';
-import { DESIGN_W, DESIGN_H } from '../game/theme';
-import { REDUCED } from '../game/motion';
+import { Container, Graphics, Sprite } from "pixi.js";
+import gsap from "gsap";
+import { type GameAssets } from "../game/assets";
+import { DESIGN_W, DESIGN_H } from "../game/theme";
+import { REDUCED } from "../game/motion";
 
 export class Backdrop extends Container {
     constructor(assets: GameAssets, texKey: string, opts: { foreground?: boolean; dim?: number; } = {}) {

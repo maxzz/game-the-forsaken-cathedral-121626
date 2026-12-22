@@ -1,8 +1,8 @@
 // Framed dark panel: generated stone-and-gold frame over a dark fill.
-import { Container, Graphics, Sprite, Text } from 'pixi.js';
-import type { GameAssets } from '../game/assets';
-import { COLORS, FONT_BODY } from '../game/theme';
-import { killDeep } from '../game/motion';
+import { Container, Graphics, Sprite, Text } from "pixi.js";
+import { type GameAssets } from "../game/assets";
+import { COLORS, FONT_BODY } from "../game/theme";
+import { killDeep } from "../game/motion";
 
 export class Panel extends Container {
     readonly body = new Container();

@@ -1,12 +1,12 @@
 // Facedown combat card above a hero. The back uses the generated card back.
 // Once revealed, the face uses the same layout as hero cards and shows the
 // damage amount. The secret die is never printed.
-import { Container, Graphics, Sprite, Text } from 'pixi.js';
-import gsap from 'gsap';
-import type { GameAssets } from '../../../game/assets';
-import { abilityDefs, type CombatCardDef } from '../../../entities/8-cards-definitions';
-import { rangesOf } from '../../8-effects';
-import { COLORS, FONT_BODY } from '../../../game/theme';
+import { Container, Graphics, Sprite, Text } from "pixi.js";
+import gsap from "gsap";
+import { type GameAssets } from "../../../game/assets";
+import { abilityDefs, type CombatCardDef } from "../../../entities/8-cards-definitions";
+import { rangesOf } from "../../8-effects";
+import { COLORS, FONT_BODY } from "../../../game/theme";
 
 const W = 140;
 const H = 196;

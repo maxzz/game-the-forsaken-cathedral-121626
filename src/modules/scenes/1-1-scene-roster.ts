@@ -1,15 +1,15 @@
 // Roster: 1-4 acolytes, names + class picks (no duplicates), host first.
-import { Container, Graphics, Sprite, Text } from 'pixi.js';
-import { Scene } from './1-0-scene';
-import { Backdrop } from '../../entities/Backdrop';
-import { Button } from '../../ui/Button';
-import { Panel } from '../../ui/Panel';
-import { TextField } from '../../ui/TextField';
-import { CLASS_DEFS, CLASS_ORDER, type ClassId } from '../0-config';
-import { MAX_PLAYERS, addPlayer, removePlayer, setPlayerClass } from '../session';
-import { beginCampaign } from '../app';
-import { COLORS, FONT_BODY, FONT_TITLE } from '../../game/theme';
-import { killDeep } from '../../game/motion';
+import { Container, Graphics, Sprite, Text } from "pixi.js";
+import { Scene } from "./1-0-scene";
+import { Backdrop } from "../../entities/Backdrop";
+import { Button } from "../../ui/Button";
+import { Panel } from "../../ui/Panel";
+import { TextField } from "../../ui/TextField";
+import { CLASS_DEFS, CLASS_ORDER, type ClassId } from "../0-config";
+import { MAX_PLAYERS, addPlayer, removePlayer, setPlayerClass } from "../session";
+import { beginCampaign } from "../app";
+import { COLORS, FONT_BODY, FONT_TITLE } from "../../game/theme";
+import { killDeep } from "../../game/motion";
 
 interface Row {
     id: string;
