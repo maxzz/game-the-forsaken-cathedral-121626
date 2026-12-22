@@ -1,6 +1,6 @@
 // Campaign ending: victory stats or defeat with retry.
 import { Text } from 'pixi.js';
-import { Scene } from './Scene';
+import { Scene } from './1-0-Scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { TreasureHall } from '../../entities/TreasureHall';
 import { Button } from '../../ui/Button';

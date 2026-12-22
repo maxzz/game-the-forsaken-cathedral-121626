@@ -2,7 +2,7 @@
 // chooses one of three weapon boons. HP is restored for the next scene.
 import { Container, Text } from 'pixi.js';
 import gsap from 'gsap';
-import { Scene } from './Scene';
+import { Scene } from './1-0-Scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { Chest } from '../../entities/Chest';
 import { createHero } from '../../entities/1-0-factory';

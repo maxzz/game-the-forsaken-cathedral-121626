@@ -2,7 +2,7 @@
 // gold throne while the closing dialogue plays.
 import { Container, Text } from 'pixi.js';
 import gsap from 'gsap';
-import { Scene } from './Scene';
+import { Scene } from './1-0-Scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { TreasureHall } from '../../entities/TreasureHall';
 import { createHero } from '../../entities/1-0-factory';

@@ -3,7 +3,7 @@
 // lunges to their target and the impact FX fires on the strike frame.
 import { Container } from 'pixi.js';
 import gsap from 'gsap';
-import { Scene } from './Scene';
+import { Scene } from './1-0-Scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { Pools } from '../../entities/Pools';
 import { Fighter } from '../../entities/0-fighter';
