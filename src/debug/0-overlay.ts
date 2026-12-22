@@ -1,7 +1,7 @@
 // DOM overlay for debug mode: a fixed Debug button and a small popup with the
 // current room, each combatant's HP, and the attack slowdown. Mounted on document.body above the
-// Pixi canvas so the number fields receive input. Built with textContent and
-// createElement only.
+// Pixi canvas so the number fields receive input. Built with textContent,
+// createElement, and createElementNS for the reload icon.
 import { type AppState } from "../modules/app";
 import { SCENES } from "../modules/0-config";
 import { MAX_SLOWDOWN, MIN_SLOWDOWN, isDefeatEntry, isValidChest, isValidRoom } from "./apply";
@@ -146,24 +146,7 @@ export class DebugOverlay {
                 this.render();
             }
         );
-        panel.append(this.row('Scene', sceneSelect, ''));
-
-        //-------------------------------------------------------------------
-        // Reload scene button
-
-        const reload = this.doc.createElement('button');
-        reload.type = 'button';
-        reload.textContent = 'Reload scene';
-        reload.disabled = !campaign;
-        reload.style.cssText = 'margin:4px 0 12px 0;padding:2px 10px;font:600 12px system-ui,sans-serif;color:#1a1208;background:#e0b860;border:1px solid #6b4f1d;border-radius:3px;cursor:pointer';
-        reload.addEventListener('click', () => {
-            this.actions.reloadScene();
-            this.render();
-        });
-        const reloadRow = this.doc.createElement('div');
-        reloadRow.style.cssText = 'display:flex;justify-content:center';
-        reloadRow.append(reload);
-        panel.append(reloadRow);
+        panel.append(this.row('Scene', sceneSelect, this.reloadButton(!campaign)));
 
         //-------------------------------------------------------------------
         // Attack slowdown
@@ -225,13 +208,59 @@ export class DebugOverlay {
         return node;
     }
 
-    private row(label: string, input: HTMLElement, suffix: string): HTMLElement {
+    private row(label: string, input: HTMLElement, suffix: string | HTMLElement): HTMLElement {
         const row = this.doc.createElement('div');
         row.style.cssText = 'display:flex;align-items:center;gap:6px;margin:3px 0';
         const name = this.el('span', label, 'flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap');
-        const tail = this.el('span', suffix, 'opacity:.7;min-width:48px');
+        const tail = typeof suffix === 'string'
+            ? this.el('span', suffix, 'opacity:.7;min-width:48px')
+            : this.suffixSlot(suffix);
         row.append(name, input, tail);
         return row;
+    }
+
+    private suffixSlot(child: HTMLElement): HTMLElement {
+        const tail = this.doc.createElement('span');
+        tail.style.cssText = 'min-width:48px;display:flex;align-items:center';
+        tail.append(child);
+        return tail;
+    }
+
+    /** Square icon button that restarts the current screen. Disabled without a campaign. */
+    private reloadButton(disabled: boolean): HTMLButtonElement {
+        const reload = this.doc.createElement('button');
+        reload.type = 'button';
+        reload.disabled = disabled;
+        reload.title = 'Reload scene';
+        reload.setAttribute('aria-label', 'Reload scene');
+        reload.style.cssText = [
+            'width:22px', 'height:22px', 'padding:0',
+            'display:inline-flex', 'align-items:center', 'justify-content:center',
+            'color:#1a1208', 'background:#e0b860', 'border:1px solid #6b4f1d',
+            'border-radius:3px',
+            disabled ? 'cursor:default' : 'cursor:pointer',
+            disabled ? 'opacity:.45' : 'opacity:1',
+        ].join(';');
+        reload.append(this.reloadIcon());
+        reload.addEventListener('click', () => {
+            this.actions.reloadScene();
+            this.render();
+        });
+        return reload;
+    }
+
+    private reloadIcon(): SVGSVGElement {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = this.doc.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 16 16');
+        svg.setAttribute('width', '12');
+        svg.setAttribute('height', '12');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = this.doc.createElementNS(ns, 'path');
+        path.setAttribute('fill', 'currentColor');
+        path.setAttribute('d', 'M13.65 2.35A7 7 0 1 0 15 8h-2a5 5 0 1 1-1.46-3.54L9.5 6.5H15V1z');
+        svg.append(path);
+        return svg;
     }
 
     //-----------------------------------------------------------------------
