@@ -1,6 +1,6 @@
 // Character factories by id.
 import type { GameAssets } from '../game/assets';
-import { Fighter } from './Fighter';
+import { Fighter } from './0-fighter';
 import { createKnight } from './2-1-knight';
 import { createBattleMage } from './2-2-battle-mage';
 import { createDuelist } from './2-4-duelist';

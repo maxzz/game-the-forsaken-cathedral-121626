@@ -6,7 +6,7 @@ import gsap from 'gsap';
 import { Scene } from './Scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { Pools } from '../../entities/Pools';
-import { Fighter } from '../../entities/Fighter';
+import { Fighter } from '../../entities/0-fighter';
 import { createHero, createBoss } from '../../entities/1-0-factory';
 import { HealthPlate } from '../../entities/HealthPlate';
 import { TopBar } from './combat/TopBar';

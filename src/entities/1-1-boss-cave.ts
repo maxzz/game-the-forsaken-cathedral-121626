@@ -1,5 +1,5 @@
 import type { GameAssets } from '../game/assets';
-import { Fighter, type FighterConfig } from './Fighter';
+import { Fighter, type FighterConfig } from './0-fighter';
 
 export const BOSS_CAVE_CONFIG: FighterConfig = {
     id: 'boss_cave',

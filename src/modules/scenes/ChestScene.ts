@@ -20,7 +20,7 @@ export class ChestScene extends Scene {
   private fxLayer = new Container();
   private panel = new Container();
   private heroIndex = 0;
-  private fighters = new Map<string, import('../../entities/Fighter').Fighter>();
+  private fighters = new Map<string, import('../../entities/0-fighter').Fighter>();
   private doneBtn: Button | null = null;
 
   override enter(): void {
