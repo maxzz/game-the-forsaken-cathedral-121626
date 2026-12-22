@@ -120,42 +120,53 @@ export class DebugOverlay {
         const sceneTitle = onFinale ? FINALE_LABEL : onChest ? `Treasure chest after ${roomTitle}` : roomTitle;
         panel.append(this.el('div', sceneTitle, 'opacity:.8;margin-bottom:6px'));
 
+        //-------------------------------------------------------------------
+        // Scene select
+
         const current = !campaign ? ROSTER_VALUE : onFinale ? FINALE_VALUE : onChest ? chestValue(roomIndex + 1) : roomValue(roomIndex + 1);
-        const sceneSelect = this.sceneSelect(current, (value) => {
-            if (value === FINALE_VALUE) {
-                this.actions.setFinale();
-            }
-            else if (value === ROSTER_VALUE) {
-                this.actions.setRoster();
-            }
-            else {
-                const [kind, num] = value.split(':');
-                const n = Number(num);
-                if (kind === CHEST_PREFIX) {
-                    if (isValidChest(n)) {
-                        this.actions.setChest(n);
-                    }
-                } else if (isValidRoom(n)) {
-                    this.actions.setRoom(n);
+        const sceneSelect = this.sceneSelect(current,
+            (value) => {
+                if (value === FINALE_VALUE) {
+                    this.actions.setFinale();
                 }
+                else if (value === ROSTER_VALUE) {
+                    this.actions.setRoster();
+                }
+                else {
+                    const [kind, num] = value.split(':');
+                    const n = Number(num);
+                    if (kind === CHEST_PREFIX) {
+                        if (isValidChest(n)) {
+                            this.actions.setChest(n);
+                        }
+                    } else if (isValidRoom(n)) {
+                        this.actions.setRoom(n);
+                    }
+                }
+                this.render();
             }
-            this.render();
-        });
+        );
         panel.append(this.row('Scene', sceneSelect, ''));
+
+        //-------------------------------------------------------------------
+        // Reload scene button
 
         const reload = this.doc.createElement('button');
         reload.type = 'button';
         reload.textContent = 'Reload scene';
         reload.disabled = !campaign;
-        reload.style.cssText = 'margin:4px 0 0 auto;padding:2px 10px;font:600 12px system-ui,sans-serif;color:#1a1208;background:#e0b860;border:1px solid #6b4f1d;border-radius:3px;cursor:pointer';
+        reload.style.cssText = 'margin:4px 0 12px 0;padding:2px 10px;font:600 12px system-ui,sans-serif;color:#1a1208;background:#e0b860;border:1px solid #6b4f1d;border-radius:3px;cursor:pointer';
         reload.addEventListener('click', () => {
             this.actions.reloadScene();
             this.render();
         });
         const reloadRow = this.doc.createElement('div');
-        reloadRow.style.cssText = 'display:flex;justify-content:flex-end';
+        reloadRow.style.cssText = 'display:flex;justify-content:center';
         reloadRow.append(reload);
         panel.append(reloadRow);
+
+        //-------------------------------------------------------------------
+        // Attack slowdown
 
         const slowdownInput = this.numberInput(this.actions.getSlowdown(), MIN_SLOWDOWN, MAX_SLOWDOWN, 0.25, false, (value) => {
             this.actions.setSlowdown(value);
@@ -165,11 +176,17 @@ export class DebugOverlay {
         slowdownRow.title = 'Slows hero and enemy attacks (moves, sprite frames, effects). 1 is normal speed.';
         panel.append(slowdownRow);
 
+        //-------------------------------------------------------------------
+        // Heroes and enemy HP
+
         if (!enc) {
             const hint = campaign ? 'No encounter loaded.' : 'Pick a scene to start a campaign with this party.';
             panel.append(this.el('div', hint, 'opacity:.8;margin-top:6px'));
             return;
         }
+
+        //-------------------------------------------------------------------
+        // Heroes HP
 
         panel.append(this.el('div', 'Heroes', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
         for (const hero of enc.heroes) {
@@ -181,6 +198,9 @@ export class DebugOverlay {
             });
             panel.append(this.row(hero.name, input, `/ ${hero.maxHp}`));
         }
+
+        //-------------------------------------------------------------------
+        // Enemy HP
 
         panel.append(this.el('div', 'Enemy', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
         const boss = enc.boss;
@@ -195,6 +215,8 @@ export class DebugOverlay {
         });
         panel.append(this.row(boss.def.name, bossInput, `/ ${boss.maxHp}`));
     }
+
+    //-----------------------------------------------------------------------
 
     private el(tag: string, text: string, css: string): HTMLElement {
         const node = this.doc.createElement(tag);
@@ -211,6 +233,8 @@ export class DebugOverlay {
         row.append(name, input, tail);
         return row;
     }
+
+    //-----------------------------------------------------------------------
 
     /** Dropdown of the campaign rooms, the treasure chest after each room but the last, and the finale. */
     private sceneSelect(current: string, onCommit: (value: string) => void): HTMLSelectElement {
@@ -235,6 +259,8 @@ export class DebugOverlay {
         select.addEventListener('change', () => onCommit(select.value));
         return select;
     }
+
+    //-----------------------------------------------------------------------
 
     /** Commits on change (blur or Enter). NaN means the field was cleared or invalid. */
     private numberInput(
