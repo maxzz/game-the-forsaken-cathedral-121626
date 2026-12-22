@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { Scene } from './Scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { Chest } from '../../entities/Chest';
-import { createHero } from '../../entities/factory';
+import { createHero } from '../../entities/1-0-factory';
 import { HealthPlate } from '../../entities/HealthPlate';
 import { Button } from '../../ui/Button';
 import { CLASS_DEFS } from '../config';

@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { Scene } from './Scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { Pools } from '../../entities/Pools';
-import { createHero } from '../../entities/factory';
+import { createHero } from '../../entities/1-0-factory';
 import { REDUCED, killDeep } from '../../game/motion';
 import type { ClassId } from '../config';
 

@@ -7,7 +7,7 @@ import { Scene } from './Scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { Pools } from '../../entities/Pools';
 import { Fighter } from '../../entities/Fighter';
-import { createHero, createBoss } from '../../entities/factory';
+import { createHero, createBoss } from '../../entities/1-0-factory';
 import { HealthPlate } from '../../entities/HealthPlate';
 import { TopBar } from './combat/TopBar';
 import { IntentPanel } from './combat/IntentPanel';

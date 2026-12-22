@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { Scene } from './Scene';
 import { Backdrop } from '../../entities/Backdrop';
 import { TreasureHall } from '../../entities/TreasureHall';
-import { createHero } from '../../entities/factory';
+import { createHero } from '../../entities/1-0-factory';
 import { DialogueOverlay } from './combat/DialogueOverlay';
 import { Button } from '../../ui/Button';
 import { burst } from '../../fx/particles';
