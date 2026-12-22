@@ -34,6 +34,7 @@ import { burst } from "../../fx/particles";
 import { floatText } from "../../ui/FloatingText";
 import { CombatCard } from "./combat/CombatCard";
 import { strikeStandX } from "./combat/strike";
+import { isIntentPanelVisible } from "../../game/intent-panel";
 import { REDUCED, delay, killDeep, setAttackTimeActive, shake } from "../../game/motion";
 import { type SfxName } from "../../game/audio";
 
@@ -212,7 +213,10 @@ export class CombatScene extends Scene {
         this.refreshPlates();
         this.refreshCombatCards();
         this.topBar?.update(enc, this.ctx.audio.muted);
-        this.intent?.update(enc, this.resolvedBossDice);
+        if (this.intent) {
+            this.intent.visible = isIntentPanelVisible();
+            this.intent.update(enc, this.resolvedBossDice);
+        }
         this.combatLog?.update(enc.log);
         this.dock?.showPhase(enc, this.resolving);
         // The tray is only in play while dice are thrown and assigned.

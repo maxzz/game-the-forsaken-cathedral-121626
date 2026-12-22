@@ -5,10 +5,11 @@
 import { type Store } from "../game/store";
 import { beginCampaign, type AppState } from "../modules/app";
 import { ChordBuffer, isChordPress } from "./chord";
-import { clearScene, browserStorage, readFlag, readSceneRaw, readSlowdown, writeFlag, writeSceneRaw, writeSlowdown, type KeyValue } from "./8-1-storage";
+import { clearScene, browserStorage, readFlag, readIntentVisible, readSceneRaw, readSlowdown, writeFlag, writeIntentVisible, writeSceneRaw, writeSlowdown, type KeyValue } from "./8-1-storage";
 import { captureSnapshot, parseSnapshot } from "./8-2-snapshot";
 import { clampSlowdown, defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp } from "./apply";
 import { type CampaignState } from "../modules/campaign";
+import { setIntentPanelVisible } from "../game/intent-panel";
 import { setAttackSlowdown } from "../game/motion";
 import { DebugOverlay } from "./0-overlay";
 
@@ -41,9 +42,11 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
     let enabled = readFlag(kv);
     let lastRaw: string | null = null;
 
-    // The saved attack slowdown applies only while debug mode is on.
+    // The saved attack slowdown and intent-panel checkbox apply only while debug mode is on.
     let slowdown = clampSlowdown(readSlowdown(kv));
+    let intentVisible = readIntentVisible(kv);
     setAttackSlowdown(enabled ? slowdown : 1);
+    setIntentPanelVisible(enabled ? intentVisible : true);
 
     const state = (): AppState => store.state;
 
@@ -150,6 +153,13 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
             writeSlowdown(kv, slowdown);
             setAttackSlowdown(slowdown);
         },
+        getIntentVisible: () => intentVisible,
+        setIntentVisible(visible) {
+            intentVisible = visible;
+            writeIntentVisible(kv, visible);
+            setIntentPanelVisible(visible);
+            store.notify();
+        },
     });
     overlay.setVisible(enabled);
 
@@ -160,7 +170,9 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
         if (on) save();
         else clearScene(kv);
         setAttackSlowdown(on ? slowdown : 1);
+        setIntentPanelVisible(on ? intentVisible : true);
         overlay.setVisible(on);
+        store.notify();
     };
 
     // Secret chord: Ctrl+Alt+H three times within 60 seconds. Runs in the capture

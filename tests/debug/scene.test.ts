@@ -7,7 +7,7 @@ import {
 } from "../../src/debug/apply";
 import { applyUpgrade, chestOptions, type CampaignState } from "../../src/modules/campaign";
 import { captureSnapshot, parseSnapshot } from "../../src/debug/8-2-snapshot";
-import { SLOWDOWN_KEY, readSlowdown, writeSlowdown } from "../../src/debug/8-1-storage";
+import { INTENT_KEY, SLOWDOWN_KEY, readIntentVisible, readSlowdown, writeIntentVisible, writeSlowdown } from "../../src/debug/8-1-storage";
 
 function startedCampaign(): AppState {
     const state = createAppState();
@@ -67,6 +67,23 @@ describe('attack slowdown', () => {
         expect(readSlowdown(kv)).toBe(4);
         writeSlowdown(kv, 1);
         expect(map.has(SLOWDOWN_KEY)).toBe(false);
+    });
+});
+
+describe('intent panel visibility', () => {
+    it('defaults to hidden and saves only the shown state', () => {
+        const map = new Map<string, string>();
+        const kv = {
+            getItem: (k: string) => map.get(k) ?? null,
+            setItem: (k: string, v: string) => void map.set(k, v),
+            removeItem: (k: string) => void map.delete(k),
+        };
+        expect(readIntentVisible(kv)).toBe(false);
+        writeIntentVisible(kv, true);
+        expect(readIntentVisible(kv)).toBe(true);
+        writeIntentVisible(kv, false);
+        expect(map.has(INTENT_KEY)).toBe(false);
+        expect(readIntentVisible(kv)).toBe(false);
     });
 });
 

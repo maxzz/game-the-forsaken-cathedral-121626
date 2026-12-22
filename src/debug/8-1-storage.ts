@@ -7,6 +7,7 @@
 export const FLAG_KEY = 'forsaken-cathedral-debug';
 export const SCENE_KEY = 'forsaken-cathedral-debug-scene';
 export const SLOWDOWN_KEY = 'forsaken-cathedral-debug-slowdown';
+export const INTENT_KEY = 'forsaken-cathedral-debug-intent';
 
 export interface KeyValue {
     getItem(key: string): string | null;
@@ -78,6 +79,26 @@ export function writeSlowdown(kv: KeyValue | null, factor: number): void {
     try {
         if (factor === 1) kv?.removeItem(SLOWDOWN_KEY);
         else kv?.setItem(SLOWDOWN_KEY, String(factor));
+    } catch {
+        /* ignore */
+    }
+}
+
+//---------------------------------------------------------------------------
+
+/** True only when the saved intent-panel checkbox is on. Default is hidden. */
+export function readIntentVisible(kv: KeyValue | null): boolean {
+    try {
+        return kv?.getItem(INTENT_KEY) === '1';
+    } catch {
+        return false;
+    }
+}
+
+export function writeIntentVisible(kv: KeyValue | null, on: boolean): void {
+    try {
+        if (on) kv?.setItem(INTENT_KEY, '1');
+        else kv?.removeItem(INTENT_KEY);
     } catch {
         /* ignore */
     }

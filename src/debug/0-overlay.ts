@@ -36,6 +36,9 @@ export interface OverlayActions {
     getSlowdown(): number;
     /** Attack slowdown factor: 1 is normal speed, 2 is half speed. */
     setSlowdown(factor: number): void;
+    getIntentVisible(): boolean;
+    /** Show or hide the boss intent panel. */
+    setIntentVisible(visible: boolean): void;
 }
 
 //---------------------------------------------------------------------------
@@ -165,38 +168,58 @@ export class DebugOverlay {
         if (!enc) {
             const hint = campaign ? 'No encounter loaded.' : 'Pick a scene to start a campaign with this party.';
             panel.append(this.el('div', hint, 'opacity:.8;margin-top:6px'));
-            return;
-        }
+        } else {
+            //---------------------------------------------------------------
+            // Heroes HP
 
-        //-------------------------------------------------------------------
-        // Heroes HP
+            panel.append(this.el('div', 'Heroes', 'font-weight:600;margin-top:10px;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #6b4f1d'));
+            for (const hero of enc.heroes) {
+                const input = this.numberInput(hero.hp, 0, hero.maxHp, 1, true, (value) => {
+                    if (Number.isFinite(value)) {
+                        this.actions.setHeroHp(hero.id, value);
+                    }
+                    this.render();
+                });
+                panel.append(this.row(hero.name, input, `/ ${hero.maxHp}`));
+            }
 
-        panel.append(this.el('div', 'Heroes', 'font-weight:600;margin-top:10px;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #6b4f1d'));
-        for (const hero of enc.heroes) {
-            const input = this.numberInput(hero.hp, 0, hero.maxHp, 1, true, (value) => {
-                if (Number.isFinite(value)) {
-                    this.actions.setHeroHp(hero.id, value);
+            //---------------------------------------------------------------
+            // Enemy HP
+
+            panel.append(this.el('div', 'Enemy', 'font-weight:600;margin-top:10px;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #6b4f1d'));
+            const boss = enc.boss;
+            const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, 1, true, (value) => {
+                if (isDefeatEntry(value)) {
+                    this.actions.defeatBoss();
+                }
+                else if (Number.isFinite(value)) {
+                    this.actions.setBossHp(value);
                 }
                 this.render();
             });
-            panel.append(this.row(hero.name, input, `/ ${hero.maxHp}`));
+            panel.append(this.row(boss.def.name, bossInput, `/ ${boss.maxHp}`));
         }
 
         //-------------------------------------------------------------------
-        // Enemy HP
+        // Intent panel visibility
 
-        panel.append(this.el('div', 'Enemy', 'font-weight:600;margin-top:10px;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #6b4f1d'));
-        const boss = enc.boss;
-        const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, 1, true, (value) => {
-            if (isDefeatEntry(value)) {
-                this.actions.defeatBoss();
-            }
-            else if (Number.isFinite(value)) {
-                this.actions.setBossHp(value);
-            }
-            this.render();
+        panel.append(this.intentToggle());
+    }
+
+    /** Checkbox at the bottom of the panel: show or hide the boss intent window. */
+    private intentToggle(): HTMLElement {
+        const row = this.doc.createElement('label');
+        row.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:8px;border-top:1px solid #6b4f1d;cursor:pointer';
+        row.title = 'Show or hide the boss intent panel.';
+        const box = this.doc.createElement('input');
+        box.type = 'checkbox';
+        box.checked = this.actions.getIntentVisible();
+        box.style.cssText = 'width:14px;height:14px;accent-color:#e0b860;cursor:pointer';
+        box.addEventListener('change', () => {
+            this.actions.setIntentVisible(box.checked);
         });
-        panel.append(this.row(boss.def.name, bossInput, `/ ${boss.maxHp}`));
+        row.append(box, this.el('span', 'Intent panel', ''));
+        return row;
     }
 
     //-----------------------------------------------------------------------
