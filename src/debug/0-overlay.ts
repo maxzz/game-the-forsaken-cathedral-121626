@@ -171,7 +171,7 @@ export class DebugOverlay {
         //-------------------------------------------------------------------
         // Heroes HP
 
-        panel.append(this.el('div', 'Heroes', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
+        panel.append(this.el('div', 'Heroes', 'font-weight:600;margin-top:10px;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #6b4f1d'));
         for (const hero of enc.heroes) {
             const input = this.numberInput(hero.hp, 0, hero.maxHp, 1, true, (value) => {
                 if (Number.isFinite(value)) {
@@ -185,7 +185,7 @@ export class DebugOverlay {
         //-------------------------------------------------------------------
         // Enemy HP
 
-        panel.append(this.el('div', 'Enemy', 'font-weight:600;margin-top:10px;margin-bottom:4px'));
+        panel.append(this.el('div', 'Enemy', 'font-weight:600;margin-top:10px;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #6b4f1d'));
         const boss = enc.boss;
         const bossInput = this.numberInput(boss.hp, 0, boss.maxHp, 1, true, (value) => {
             if (isDefeatEntry(value)) {
@@ -262,24 +262,37 @@ export class DebugOverlay {
     private reloadIcon(): SVGSVGElement {
         const ns = 'http://www.w3.org/2000/svg';
         const svg = this.doc.createElementNS(ns, 'svg');
-        svg.setAttribute('viewBox', '0 0 512 512');
+        svg.setAttribute('viewBox', '0 0 24 24');
         svg.setAttribute('width', '14');
         svg.setAttribute('height', '14');
         svg.setAttribute('aria-hidden', 'true');
 
+        const group = this.doc.createElementNS(ns, 'g');
+        group.setAttribute('fill', 'none');
+
+        const corner = this.doc.createElementNS(ns, 'path');
+        corner.setAttribute('stroke', 'currentColor');
+        corner.setAttribute('stroke-linecap', 'round');
+        corner.setAttribute('stroke-linejoin', 'round');
+        corner.setAttribute('stroke-width', '1.5');
+        corner.setAttribute('d', 'M21.25 3.03v1.98c0 1.85 0 2.77-.57 3.34c-.57.58-1.5.58-3.34.58h-1.98');
+
         const arc = this.doc.createElementNS(ns, 'path');
-        arc.setAttribute('fill', 'none');
         arc.setAttribute('stroke', 'currentColor');
         arc.setAttribute('stroke-linecap', 'round');
-        arc.setAttribute('stroke-miterlimit', '10');
-        arc.setAttribute('stroke-width', '32');
-        arc.setAttribute('d', 'm400 148l-21.12-24.57A191.43 191.43 0 0 0 240 64C134 64 48 150 48 256s86 192 192 192a192.09 192.09 0 0 0 181.07-128');
+        arc.setAttribute('stroke-linejoin', 'round');
+        arc.setAttribute('stroke-width', '1.5');
+        arc.setAttribute('d', 'M19.02 17.8a9.17 9.17 0 1 1-7.1-14.97c5.06 0 7.4 4.03 8.45 5.46');
 
-        const head = this.doc.createElementNS(ns, 'path');
-        head.setAttribute('fill', 'currentColor');
-        head.setAttribute('d', 'M464 97.42V208a16 16 0 0 1-16 16H337.42c-14.26 0-21.4-17.23-11.32-27.31L436.69 86.1C446.77 76 464 83.16 464 97.42');
+        const disc = this.doc.createElementNS(ns, 'circle');
+        disc.setAttribute('cx', '12');
+        disc.setAttribute('cy', '12');
+        disc.setAttribute('r', '9.25');
+        disc.setAttribute('fill', 'currentColor');
+        disc.setAttribute('opacity', '.2');
 
-        svg.append(arc, head);
+        group.append(corner, arc, disc);
+        svg.append(group);
         return svg;
     }
 
