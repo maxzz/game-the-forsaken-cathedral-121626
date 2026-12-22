@@ -2,7 +2,7 @@
 import { Container, Graphics, Text } from 'pixi.js';
 import { IconButton } from '../../../ui/Button';
 import { COLORS, FONT_BODY } from '../../../game/theme';
-import type { EncounterState } from '../../state';
+import type { EncounterState } from '../../9-state';
 
 export class TopBar extends Container {
     private titleText: Text;

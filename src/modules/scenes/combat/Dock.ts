@@ -6,7 +6,7 @@ import { PlanPanel, type PlanCallbacks } from './PlanPanel';
 import { ConfirmPanel } from './ConfirmPanel';
 import { ResolvePanel } from './ResolvePanel';
 import type { GameAssets } from '../../../game/assets';
-import type { EncounterState } from '../../state';
+import type { EncounterState } from '../../9-state';
 
 export interface DockCallbacks extends PlanCallbacks {
     onRoll(): void;

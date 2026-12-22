@@ -5,7 +5,7 @@ import { Backdrop } from '../../entities/Backdrop';
 import { Button } from '../../ui/Button';
 import { Panel } from '../../ui/Panel';
 import { TextField } from '../../ui/TextField';
-import { CLASS_DEFS, CLASS_ORDER, type ClassId } from '../config';
+import { CLASS_DEFS, CLASS_ORDER, type ClassId } from '../0-config';
 import { MAX_PLAYERS, addPlayer, removePlayer, setPlayerClass } from '../session';
 import { beginCampaign } from '../app';
 import { COLORS, FONT_BODY, FONT_TITLE } from '../../game/theme';

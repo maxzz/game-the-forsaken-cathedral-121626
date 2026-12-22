@@ -8,7 +8,7 @@ import { Chest } from '../../entities/Chest';
 import { createHero } from '../../entities/1-0-factory';
 import { HealthPlate } from '../../entities/HealthPlate';
 import { Button } from '../../ui/Button';
-import { CLASS_DEFS } from '../config';
+import { CLASS_DEFS } from '../0-config';
 import { applyUpgrade, chestOptions } from '../campaign';
 import { COLORS, FONT_BODY } from '../../game/theme';
 import { killDeep } from '../../game/motion';

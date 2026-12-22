@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rollBossDice, rollDie, seededRng } from '../src/modules/dice';
+import { rollBossDice, rollDie, seededRng } from '../src/modules/dice-random';
 
 describe('dice', () => {
     it('d12 values stay in 1..12', () => {

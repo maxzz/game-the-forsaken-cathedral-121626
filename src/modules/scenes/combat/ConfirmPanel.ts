@@ -2,9 +2,9 @@
 import { Container, Text } from 'pixi.js';
 import { Button } from '../../../ui/Button';
 import type { GameAssets } from '../../../game/assets';
-import { CLASS_DEFS } from '../../config';
-import type { EncounterState } from '../../state';
-import { getHero, livingHeroes } from '../../state';
+import { CLASS_DEFS } from '../../0-config';
+import type { EncounterState } from '../../9-state';
+import { getHero, livingHeroes } from '../../9-state';
 import { COLORS, FONT_BODY } from '../../../game/theme';
 
 export class ConfirmPanel extends Container {

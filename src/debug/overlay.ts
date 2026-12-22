@@ -3,7 +3,7 @@
 // Pixi canvas so the number fields receive input. Built with textContent and
 // createElement only.
 import type { AppState } from '../modules/app';
-import { SCENES } from '../modules/config';
+import { SCENES } from '../modules/0-config';
 import { MAX_SLOWDOWN, MIN_SLOWDOWN, isDefeatEntry, isValidChest, isValidRoom } from './apply';
 
 const FINALE_VALUE = 'finale';

@@ -1,6 +1,6 @@
 // Campaign progression across the three cave scenes: chest upgrades between
 // scenes, full HP restoration, defeat = retry the current scene.
-import { BOSS_DEFS, SCENES, chestOptionsFor, type ClassId, type SceneDef, type UpgradeOption } from './config';
+import { BOSS_DEFS, SCENES, chestOptionsFor, type ClassId, type SceneDef, type UpgradeOption } from './0-config';
 import type { PlayerSlot } from './session';
 import type { HeroSetup } from './encounter';
 

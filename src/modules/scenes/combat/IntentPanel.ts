@@ -4,8 +4,8 @@ import { Container, Graphics, Text } from 'pixi.js';
 import { Panel } from '../../../ui/Panel';
 import type { GameAssets } from '../../../game/assets';
 import { COLORS, FONT_BODY } from '../../../game/theme';
-import type { EncounterState } from '../../state';
-import { getHero } from '../../state';
+import type { EncounterState } from '../../9-state';
+import { getHero } from '../../9-state';
 
 export class IntentPanel extends Container {
     private diceRow = new Container();

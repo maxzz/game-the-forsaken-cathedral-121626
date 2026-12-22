@@ -8,7 +8,7 @@ import { createCleric } from './2-3-cleric';
 import { createBossCave } from './1-1-boss-cave';
 import { createBossDeep } from './1-2-boss-deep';
 import { createBossLake } from './1-3-boss-lake';
-import type { ClassId } from '../modules/config';
+import type { ClassId } from '../modules/0-config';
 
 export function createHero(assets: GameAssets, classId: ClassId): Fighter {
     switch (classId) {

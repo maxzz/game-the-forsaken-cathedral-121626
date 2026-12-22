@@ -3,7 +3,7 @@ import { Container, Text } from 'pixi.js';
 import { Panel } from '../../../ui/Panel';
 import { Button } from '../../../ui/Button';
 import type { GameAssets } from '../../../game/assets';
-import type { DialogueLine } from '../../config';
+import type { DialogueLine } from '../../0-config';
 import { COLORS, FONT_BODY } from '../../../game/theme';
 
 export class DialogueOverlay extends Container {

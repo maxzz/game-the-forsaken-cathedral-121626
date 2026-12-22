@@ -5,7 +5,7 @@ import { Container, Graphics, Sprite, Text } from 'pixi.js';
 import gsap from 'gsap';
 import type { GameAssets } from '../../../game/assets';
 import { abilityDefs, type CombatCardDef } from '../../../entities/8-cards-definitions';
-import { rangesOf } from '../../effects';
+import { rangesOf } from '../../8-effects';
 import { COLORS, FONT_BODY } from '../../../game/theme';
 
 const W = 140;

@@ -3,10 +3,10 @@
 // those ability amounts are applied.
 
 import type { AbilityValues, CardAbilities } from '../entities/8-cards-definitions';
-import type { EncounterState } from './state';
+import type { EncounterState } from './9-state';
 import type { Combatant } from './combat';
 import { healUnit, hitUnit, isStanding, unitId } from './combat';
-import { cureStatus, inflictStatus, outgoingDamageMod, statusName, type StatusId } from './statuses';
+import { cureStatus, inflictStatus, outgoingDamageMod, statusName, type StatusId } from './8-statuses';
 
 export interface AbilityRange {
     lo: number;

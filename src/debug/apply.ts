@@ -1,7 +1,7 @@
 // Debug edits and restore. These mutate AppState directly; the caller decides
 // when to notify the store. Campaign and encounter rules are reused from the
 // game modules, so no game file needs to know about debug mode.
-import { SCENES } from '../modules/config';
+import { SCENES } from '../modules/0-config';
 import { createAppState, startScene, type AppState } from '../modules/app';
 import { advanceScene, type CampaignState } from '../modules/campaign';
 import type { DebugSnapshot } from './snapshot';

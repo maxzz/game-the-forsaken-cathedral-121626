@@ -9,7 +9,7 @@ import { createHero } from '../../entities/1-0-factory';
 import { DialogueOverlay } from './combat/DialogueOverlay';
 import { Button } from '../../ui/Button';
 import { burst } from '../../fx/particles';
-import { FINALE_DIALOGUE } from '../config';
+import { FINALE_DIALOGUE } from '../0-config';
 import { COLORS, FONT_TITLE } from '../../game/theme';
 import { REDUCED, killDeep } from '../../game/motion';
 

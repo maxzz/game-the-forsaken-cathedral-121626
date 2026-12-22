@@ -7,7 +7,7 @@ import { Backdrop } from '../../entities/Backdrop';
 import { Pools } from '../../entities/Pools';
 import { createHero } from '../../entities/1-0-factory';
 import { REDUCED, killDeep } from '../../game/motion';
-import type { ClassId } from '../config';
+import type { ClassId } from '../0-config';
 
 export interface TransitionOpts {
     backdropKey: string;

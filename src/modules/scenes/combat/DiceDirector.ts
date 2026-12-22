@@ -7,8 +7,8 @@ import { simulateThrow, type DieThrowSpec } from '../../../dice/throw-simulation
 import { DiceLayer } from '../../../dice/dice-layer';
 import type { AudioDirector } from '../../../game/audio';
 import { REDUCED } from '../../../game/motion';
-import { CLASS_DEFS } from '../../config';
-import type { EncounterState } from '../../state';
+import { CLASS_DEFS } from '../../0-config';
+import type { EncounterState } from '../../9-state';
 
 interface DieMap { heroId: string | null; dieIndex: number; }
 

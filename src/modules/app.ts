@@ -2,10 +2,14 @@
 import { createSession, type Session } from './session';
 import { createCampaign, currentBoss, currentScene, heroSetups, type CampaignState } from './campaign';
 import { createEncounterWithBoss, finishIntro, rollRound } from './encounter';
-import type { EncounterState } from './state';
-import type { Rng } from './dice';
+import type { EncounterState } from './9-state';
+import type { Rng } from './dice-random';
+
+//---------------------------------------------------------------------------
 
 export type Screen = 'roster' | 'intro' | 'combat' | 'chest' | 'finale' | 'ending';
+
+//---------------------------------------------------------------------------
 
 export interface AppState {
     screen: Screen;
@@ -27,6 +31,8 @@ export function createAppState(): AppState {
         ending: null,
     };
 }
+
+//---------------------------------------------------------------------------
 
 export function beginCampaign(app: AppState): boolean {
     if (!app.session.players.length) {

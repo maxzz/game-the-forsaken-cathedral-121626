@@ -6,7 +6,7 @@ import type { GameAssets } from '../game/assets';
 import {
     abilityDefs, type Abilities, type CardAbilities, type HeroCard,
 } from './8-cards-definitions';
-import { rangeIndexFor, rangesOf } from '../modules/effects';
+import { rangeIndexFor, rangesOf } from '../modules/8-effects';
 import { COLORS, FONT_BODY } from '../game/theme';
 import { killDeep } from '../game/motion';
 

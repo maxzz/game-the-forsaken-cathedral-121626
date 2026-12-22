@@ -1,5 +1,5 @@
 // Roster: names, the four-player cap, host promotion, class uniqueness.
-import type { ClassId } from './config';
+import type { ClassId } from './0-config';
 
 export interface PlayerSlot {
     id: string;
@@ -21,11 +21,19 @@ export function hostId(session: Session): string | null {
     return session.players[0]?.id ?? null;
 }
 
+//---------------------------------------------------------------------------
+
 /** Returns an error string, or null on success (mutates the session). */
 export function addPlayer(session: Session, name: string, classId: ClassId, id: string): string | null {
-    if (session.players.length >= MAX_PLAYERS) return 'The party is full (4 acolytes).';
-    if (!name.trim()) return 'Give the acolyte a name.';
-    if (session.players.some((p) => p.classId === classId)) return 'That class is already taken.';
+    if (session.players.length >= MAX_PLAYERS) {
+        return 'The party is full (4 acolytes).';
+    }
+    if (!name.trim()) {
+        return 'Give the acolyte a name.';
+    }
+    if (session.players.some((p) => p.classId === classId)) {
+        return 'That class is already taken.';
+    }
     session.players.push({ id, name: name.trim(), classId });
     return null;
 }
@@ -37,7 +45,9 @@ export function removePlayer(session: Session, id: string): void {
 
 export function setPlayerClass(session: Session, id: string, classId: ClassId): string | null {
     const p = session.players.find((x) => x.id === id);
-    if (!p) return 'No such acolyte.';
+    if (!p) {
+        return 'No such acolyte.';
+    }
     if (session.players.some((x) => x.id !== id && x.classId === classId)) return 'That class is already taken.';
     p.classId = classId;
     return null;

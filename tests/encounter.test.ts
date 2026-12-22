@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { BOSS_DEFS, SCENES } from '../src/modules/config';
-import { seededRng } from '../src/modules/dice';
+import { BOSS_DEFS, SCENES } from '../src/modules/0-config';
+import { seededRng } from '../src/modules/dice-random';
 import {
     confirmOrder, createEncounterWithBoss, finishIntro, lockQueue,
     planDie, resolveNext, rollRound,
 } from '../src/modules/encounter';
-import { abilitiesFor, rangesOf } from '../src/modules/effects';
+import { abilitiesFor, rangesOf } from '../src/modules/8-effects';
 import { combatCardById, combatCardDefs, type CardAbilities } from '../src/entities/8-cards-definitions';
 import { createSession, addPlayer, removePlayer, hostId } from '../src/modules/session';
-import type { EncounterState } from '../src/modules/state';
+import type { EncounterState } from '../src/modules/9-state';
 
 // Hero card indices (knight hand): 0 Strike, 1 Heal, 2 Heal Strike, 3 Treat, 4 Special Strike.
 
