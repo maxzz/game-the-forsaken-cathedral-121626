@@ -30,6 +30,9 @@ export type CardAbilities = Partial<Record<AbilityKey, AbilityValues>>;
 export type HeroType = "knight" | "witch" | "cleric" | "duelist";
 export type BossType = "boss_cave" | "boss_deep" | "boss_lake";
 
+//---------------------------------------------------------------------------
+// Card types:
+
 export type HeroCard = {
     heroType: HeroType;
     cardName: string;
@@ -61,6 +64,9 @@ type BossItemDefs = Record<BossType, ThreeCards<BossCard>>;
 
 const CARD_ART = "/assets/ui/cards";
 
+//---------------------------------------------------------------------------
+// Hero cards:
+
 const knight_Cards: FiveCards<HeroCard> = [
     {
         heroType: "knight",
@@ -81,11 +87,7 @@ const knight_Cards: FiveCards<HeroCard> = [
         cardName: "Heal Strike",
         cardDescription: "Deal minor damage to an enemy and heal yourself.",
         cardImage: `${CARD_ART}/knight_heal_strike.webp`,
-        cardAbilities: {
-            12: { damage: 3, heal: 3 },
-            7: { damage: 2, heal: 2 },
-            5: { damage: 1, heal: 1 },
-        },
+        cardAbilities: { 12: { damage: 3, heal: 3 }, 7: { damage: 2, heal: 2 }, 5: { damage: 1, heal: 1 } },
     },
     {
         heroType: "knight",
@@ -203,11 +205,7 @@ const duelist_Cards: FiveCards<HeroCard> = [
         cardName: "Heal Strike",
         cardDescription: "Deal minor damage to an enemy and heal yourself.",
         cardImage: `${CARD_ART}/duelist_heal_strike.webp`,
-        cardAbilities: {
-            12: { damage: 3, heal: 3 },
-            7: { damage: 2, heal: 2 },
-            5: { damage: 1, heal: 1 },
-        },
+        cardAbilities: { 12: { damage: 3, heal: 3 }, 7: { damage: 2, heal: 2 }, 5: { damage: 1, heal: 1 } },
     },
     {
         heroType: "duelist",
@@ -233,6 +231,7 @@ export const heroCardDefs: HeroCardDefs = {
 };
 
 //---------------------------------------------------------------------------
+// Boss cards:
 
 export const bossItemDefs: BossItemDefs = {
     boss_cave: [
@@ -307,9 +306,9 @@ export const bossItemDefs: BossItemDefs = {
 };
 
 //---------------------------------------------------------------------------
+// Combat cards:
 
-const COMBAT_RANGE_BLURB =
-    "A hidden die of 8–12 deals 5, 5–7 deals 3, and 1–4 deals 1.";
+const COMBAT_RANGE_BLURB = "A hidden die of 8–12 deals 5, 5–7 deals 3, and 1–4 deals 1.";
 
 export const combatCardDefs: CombatCardDef[] = [
     {
@@ -341,6 +340,8 @@ export const combatCardDefs: CombatCardDef[] = [
         cardAbilities: { 12: { damage: 5 }, 7: { damage: 3 }, 4: { damage: 1 } },
     },
 ];
+
+//---------------------------------------------------------------------------
 
 export function combatCardById(id: string): CombatCardDef | undefined {
     return combatCardDefs.find((card) => card.id === id);

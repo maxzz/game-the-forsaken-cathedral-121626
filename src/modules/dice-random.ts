@@ -5,20 +5,20 @@ export type Rng = () => number;
 
 /** Deterministic RNG (mulberry32) so tests and replays are stable. */
 export function seededRng(seed: number): Rng {
-  let a = seed >>> 0;
-  return () => {
-    a |= 0; a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+    let a = seed >>> 0;
+    return () => {
+        a |= 0; a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
 }
 
 export function rollDie(rng: Rng): number {
-  return 1 + Math.floor(rng() * 12);
+    return 1 + Math.floor(rng() * 12);
 }
 
 /** The boss rolls one face-up attack die at the start of the round. */
 export function rollBossDice(rng: Rng): number[] {
-  return [rollDie(rng)];
+    return [rollDie(rng)];
 }

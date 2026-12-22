@@ -1,110 +1,123 @@
 // Asset manifest: backdrops, character atlases, stills, props, UI.
 // Shipped files live under public/assets/ (processed WebP + MP3).
-import { Assets, Spritesheet, Texture } from 'pixi.js';
-import {
-  bossItemDefs, CARD_BACK_IMAGE, CARD_FRAME_IMAGE, combatCardDefs, heroCardDefs,
-} from '../entities/8-cards-definitions';
+import { Assets, Spritesheet, Texture } from "pixi.js";
+import { bossItemDefs, CARD_BACK_IMAGE, CARD_FRAME_IMAGE, combatCardDefs, heroCardDefs } from "../entities/8-cards-definitions";
 
 export const CHARACTERS = ['knight', 'battle_mage', 'duelist', 'cleric', 'boss_cave', 'boss_deep', 'boss_lake'] as const;
 export const HERO_ANIMS = ['idle', 'attack', 'walk'] as const;
 export const BOSS_ANIMS = ['idle', 'attack', 'hurt', 'death'] as const;
 
+//---------------------------------------------------------------------------
+
 export interface AnimMeta {
-  feetAnchor: { x: number; y: number };
-  figureHeight: number;
-  grid: { cols: number; rows: number; cellW: number; cellH: number };
-  frameRate: number;
+    feetAnchor: { x: number; y: number; };
+    figureHeight: number;
+    grid: { cols: number; rows: number; cellW: number; cellH: number; };
+    frameRate: number;
 }
 
 export class GameAssets {
-  sheets = new Map<string, Spritesheet>();
-  singles = new Map<string, Texture>();
+    sheets = new Map<string, Spritesheet>();
+    singles = new Map<string, Texture>();
 
-  sheet(id: string, anim: string): Spritesheet | undefined {
-    return this.sheets.get(`${id}_${anim}`);
-  }
+    sheet(id: string, anim: string): Spritesheet | undefined {
+        return this.sheets.get(`${id}_${anim}`);
+    }
 
-  animMeta(id: string, anim: string): AnimMeta | undefined {
-    const s = this.sheet(id, anim);
-    return (s?.data?.meta ?? undefined) as AnimMeta | undefined;
-  }
+    animMeta(id: string, anim: string): AnimMeta | undefined {
+        const s = this.sheet(id, anim);
+        return (s?.data?.meta ?? undefined) as AnimMeta | undefined;
+    }
 
-  /** Sorted textures for one animation (frame names idle_00.png ...). */
-  animTextures(id: string, anim: string): Texture[] {
-    const s = this.sheet(id, anim);
-    if (!s) return [];
-    const dict = s.textures as unknown as Record<string, Texture>;
-    const re = new RegExp(`_${anim}_\\d+\\.png$`);
-    return Object.keys(dict)
-      .filter((k) => re.test(k))
-      .sort()
-      .map((k) => dict[k]);
-  }
+    /** Sorted textures for one animation (frame names idle_00.png ...). */
+    animTextures(id: string, anim: string): Texture[] {
+        const s = this.sheet(id, anim);
+        if (!s) return [];
+        const dict = s.textures as unknown as Record<string, Texture>;
+        const re = new RegExp(`_${anim}_\\d+\\.png$`);
+        return Object.keys(dict)
+            .filter((k) => re.test(k))
+            .sort()
+            .map((k) => dict[k]);
+    }
 
-  tex(key: string): Texture | undefined {
-    return this.singles.get(key);
-  }
+    tex(key: string): Texture | undefined {
+        return this.singles.get(key);
+    }
 }
+
+//---------------------------------------------------------------------------
+// Load game assets:
 
 interface AssetDef { alias: string; src: string; }
 
 export async function loadGameAssets(onProgress?: (p: number) => void): Promise<GameAssets> {
-  const singles: AssetDef[] = [
-    { alias: 'backdrop_cave1', src: '/assets/environment/cave1/backdrop.webp' },
-    { alias: 'backdrop_cave2', src: '/assets/environment/cave2/backdrop.webp' },
-    { alias: 'backdrop_lakeside', src: '/assets/environment/lakeside/backdrop.webp' },
-    { alias: 'backdrop_cathedral', src: '/assets/environment/cathedral/backdrop.webp' },
-    { alias: 'chest', src: '/assets/props/chest.webp' },
-    { alias: 'foreground_frame', src: '/assets/props/foreground_frame.webp' },
-    { alias: 'gold_pile', src: '/assets/props/gold_pile.webp' },
-    { alias: 'panel_frame', src: '/assets/ui/panel_frame.webp' },
-    { alias: 'button_plate', src: '/assets/ui/button_plate.webp' },
-    { alias: 'card_frame', src: '/assets/ui/card_frame.webp' },
-  ];
-  const optionalCards: AssetDef[] = [
-    { alias: 'card_border', src: CARD_FRAME_IMAGE },
-    { alias: 'card_back', src: CARD_BACK_IMAGE },
-  ];
-  for (const hand of Object.values(heroCardDefs)) {
-    for (const card of hand) optionalCards.push({ alias: card.cardImage, src: card.cardImage });
-  }
-  for (const items of Object.values(bossItemDefs)) {
-    for (const card of items) optionalCards.push({ alias: card.cardImage, src: card.cardImage });
-  }
-  for (const card of combatCardDefs) {
-    optionalCards.push({ alias: card.cardImage, src: card.cardImage });
-  }
-  for (const id of CHARACTERS) {
-    singles.push({ alias: `still_${id}`, src: `/assets/characters/${id}/still.webp` });
-  }
-  const sheetDefs: AssetDef[] = [];
-  for (const id of CHARACTERS) {
-    const anims = id.startsWith('boss') ? BOSS_ANIMS : HERO_ANIMS;
-    for (const anim of anims) {
-      sheetDefs.push({ alias: `${id}_${anim}`, src: `/assets/characters/${id}/${anim}.json` });
+    const singles: AssetDef[] = [
+        { alias: 'backdrop_cave1', src: '/assets/environment/cave1/backdrop.webp' },
+        { alias: 'backdrop_cave2', src: '/assets/environment/cave2/backdrop.webp' },
+        { alias: 'backdrop_lakeside', src: '/assets/environment/lakeside/backdrop.webp' },
+        { alias: 'backdrop_cathedral', src: '/assets/environment/cathedral/backdrop.webp' },
+        { alias: 'chest', src: '/assets/props/chest.webp' },
+        { alias: 'foreground_frame', src: '/assets/props/foreground_frame.webp' },
+        { alias: 'gold_pile', src: '/assets/props/gold_pile.webp' },
+        { alias: 'panel_frame', src: '/assets/ui/panel_frame.webp' },
+        { alias: 'button_plate', src: '/assets/ui/button_plate.webp' },
+        { alias: 'card_frame', src: '/assets/ui/card_frame.webp' },
+    ];
+
+    const optionalCards: AssetDef[] = [
+        { alias: 'card_border', src: CARD_FRAME_IMAGE },
+        { alias: 'card_back', src: CARD_BACK_IMAGE },
+    ];
+    for (const hand of Object.values(heroCardDefs)) {
+        for (const card of hand) optionalCards.push({ alias: card.cardImage, src: card.cardImage });
     }
-  }
-  const all = [...singles, ...sheetDefs];
-  await Assets.init({
-    manifest: { bundles: [{ name: 'game', assets: all }] },
-  });
-  const bundle = await Assets.loadBundle('game', (p) => onProgress?.(p));
-  const out = new GameAssets();
-  for (const def of singles) {
-    const res = (bundle as Record<string, unknown>)[def.alias];
-    if (res instanceof Texture) out.singles.set(def.alias, res);
-  }
-  for (const def of sheetDefs) {
-    const res = (bundle as Record<string, unknown>)[def.alias];
-    if (res instanceof Spritesheet) out.sheets.set(def.alias, res);
-  }
-  await Promise.all(optionalCards.map(async (def) => {
-    try {
-      const res = await Assets.load(def.src);
-      if (res instanceof Texture) out.singles.set(def.alias, res);
-    } catch {
-      // Card art is optional until the generated files are in place.
+    for (const items of Object.values(bossItemDefs)) {
+        for (const card of items) optionalCards.push({ alias: card.cardImage, src: card.cardImage });
     }
-  }));
-  return out;
+    for (const card of combatCardDefs) {
+        optionalCards.push({ alias: card.cardImage, src: card.cardImage });
+    }
+    for (const id of CHARACTERS) {
+        singles.push({ alias: `still_${id}`, src: `/assets/characters/${id}/still.webp` });
+    }
+
+    const sheetDefs: AssetDef[] = [];
+    for (const id of CHARACTERS) {
+        const anims = id.startsWith('boss') ? BOSS_ANIMS : HERO_ANIMS;
+        for (const anim of anims) {
+            sheetDefs.push({ alias: `${id}_${anim}`, src: `/assets/characters/${id}/${anim}.json` });
+        }
+    }
+
+    const all = [...singles, ...sheetDefs];
+    await Assets.init({
+        manifest: { bundles: [{ name: 'game', assets: all }] },
+    });
+
+    const bundle = await Assets.loadBundle('game', (p) => onProgress?.(p));
+
+    const out = new GameAssets();
+
+    for (const def of singles) {
+        const res = (bundle as Record<string, unknown>)[def.alias];
+        if (res instanceof Texture) out.singles.set(def.alias, res);
+    }
+    for (const def of sheetDefs) {
+        const res = (bundle as Record<string, unknown>)[def.alias];
+        if (res instanceof Spritesheet) out.sheets.set(def.alias, res);
+    }
+
+    await Promise.all(optionalCards.map(
+        async (def) => {
+            try {
+                const res = await Assets.load(def.src);
+                if (res instanceof Texture) out.singles.set(def.alias, res);
+            } catch {
+                // Card art is optional until the generated files are in place.
+            }
+        }
+    ));
+
+    return out;
 }

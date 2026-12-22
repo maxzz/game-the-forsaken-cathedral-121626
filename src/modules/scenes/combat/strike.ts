@@ -6,8 +6,8 @@ export const STRIKE_MIN_X = 100;
 export const STRIKE_MAX_X = 1820;
 
 export interface StrikeBody {
-  bodyFront: number;
-  strikeReach: number;
+    bodyFront: number;
+    strikeReach: number;
 }
 
 /**
@@ -15,16 +15,16 @@ export interface StrikeBody {
  * faces right (heroes) and -1 when they face left (bosses).
  */
 export function strikeStandX(
-  actorX: number,
-  targetX: number,
-  actor: StrikeBody,
-  target: Pick<StrikeBody, 'bodyFront'>,
-  fallbackDir: number,
+    actorX: number,
+    targetX: number,
+    actor: StrikeBody,
+    target: Pick<StrikeBody, 'bodyFront'>,
+    fallbackDir: number,
 ): number {
-  const dir = Math.sign(targetX - actorX) || fallbackDir;
-  const tipStand = target.bodyFront + actor.strikeReach;
-  const bodyStand = target.bodyFront + actor.bodyFront + STRIKE_BODY_GAP;
-  const stand = Math.max(tipStand, bodyStand);
-  const x = targetX - dir * stand;
-  return Math.max(STRIKE_MIN_X, Math.min(STRIKE_MAX_X, x));
+    const dir = Math.sign(targetX - actorX) || fallbackDir;
+    const tipStand = target.bodyFront + actor.strikeReach;
+    const bodyStand = target.bodyFront + actor.bodyFront + STRIKE_BODY_GAP;
+    const stand = Math.max(tipStand, bodyStand);
+    const x = targetX - dir * stand;
+    return Math.max(STRIKE_MIN_X, Math.min(STRIKE_MAX_X, x));
 }
