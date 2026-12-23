@@ -20,7 +20,7 @@ import { DEFEAT_LINES } from "../0-config";
 import { combatCardById } from "../../entities/8-cards-definitions";
 import { abilitiesFor } from "../8-effects";
 import { isFinalScene } from "../campaign";
-import { confirmOrder, finishIntro, lockQueue, planDie, resolveNext, reorderQueue, rollRound, setTurnOrder, unplanDie, type ResolutionEvent } from "../encounter";
+import { confirmOrder, finishIntro, heroAttacksAgain, lockQueue, planDie, resolveNext, reorderQueue, rollRound, setTurnOrder, unplanDie, type ResolutionEvent } from "../encounter";
 import { type EncounterState } from "../9-state";
 import { getHero } from "../9-state";
 import { seededRng, type Rng } from "../dice-random";
@@ -420,7 +420,9 @@ export class CombatScene extends Scene {
                 if (!ev) {
                     break;
                 }
-                await this.choreograph(ev);
+                // Back-to-back attacks by one hero play as a single sortie, even when stepping.
+                const attacksAgain = heroAttacksAgain(enc, ev);
+                await this.choreograph(ev, attacksAgain);
                 if (ev.actor === 'boss') {
                     this.resolvedBossDice.add(ev.dieIndex);
                 }
@@ -429,6 +431,9 @@ export class CombatScene extends Scene {
                 this.combatLog.update(enc.log);
                 if ((enc.phase as string) === 'done') {
                     break;
+                }
+                if (attacksAgain) {
+                    continue;
                 }
                 if (!all) {
                     break;
@@ -478,7 +483,8 @@ export class CombatScene extends Scene {
         return this.fighters.get(id) ?? null;
     }
 
-    private async choreograph(ev: ResolutionEvent): Promise<void> {
+    /** Animate one event. With `holdPosition` the attacker stays at the target for their next attack. */
+    private async choreograph(ev: ResolutionEvent, holdPosition = false): Promise<void> {
         const actor = this.fighterFor(ev.actor === 'hero' ? ev.heroId ?? null : 'boss');
         const target = this.fighterFor(ev.targetId);
         if (!actor) {
@@ -516,7 +522,10 @@ export class CombatScene extends Scene {
                     target,
                     ev.actor === 'hero' ? 1 : -1,
                 );
-                await actor.moveTo(strikeX, actor.position.y, 0.34);
+                // A follow-up attack starts where the previous one ended.
+                if (Math.abs(strikeX - actor.position.x) > 1) {
+                    await actor.moveTo(strikeX, actor.position.y, 0.34);
+                }
                 moved = true;
             }
         }
@@ -535,6 +544,9 @@ export class CombatScene extends Scene {
             await actor.playAttack();
             await doImpact();
             actor.clearFrameWatch();
+            if (holdPosition) {
+                return;
+            }
             await delay(0.22);
         } else if (isSupport || isCombat) {
             await delay(0.28);
