@@ -1,6 +1,6 @@
 // One hero card: subtle border, title, illustration, range groups (the group
 // the queued or previewed die lands in is highlighted), and a question-mark
-// tooltip with the description. A die badge appears once a die is queued.
+// tooltip with the description. A queued die lies on the illustration.
 import { Container, Graphics, Sprite, Text } from "pixi.js";
 import { type GameAssets } from "../game/assets";
 import {
@@ -8,10 +8,23 @@ import {
 } from "./8-cards-definitions";
 import { rangeIndexFor, rangesOf } from "../modules/8-effects";
 import { COLORS, FONT_BODY } from "../game/theme";
+import { makeDieFace } from "../ui/DieFace";
 import { killDeep } from "../game/motion";
 
-export const CARD_W = 176;
-export const CARD_H = 236;
+export const CARD_W = 216;
+export const CARD_H = 472;
+
+// The illustrations are 3:4, so the art box keeps that ratio.
+const ART_W = 196;
+const ART_H = ART_W * (4 / 3);
+const ART_TOP = -CARD_H / 2 + 46;
+/** Centre of the illustration relative to the card: where a queued die lands. */
+export const ART_CENTER_Y = ART_TOP + ART_H / 2;
+const RANGES_TOP = ART_TOP + ART_H + 11;
+const RANGE_FONT = 19;
+const RANGE_LINE = 21;
+const RANGE_GAP = 5;
+const RANGE_VALUE_X = 60;
 
 const ABILITY_ORDER: Abilities[] = ['damage', 'heal', 'treat', 'bleeding', 'weaken', 'augury'];
 
@@ -22,8 +35,7 @@ export class ActionCard extends Container {
     private nameText: Text;
     private rangeRows = new Container();
     private rangeGroups: { root: Container; index: number; }[] = [];
-    private badge: Graphics;
-    private badgeText: Text;
+    private badge = new Container();
     private helpIcon: Container;
     private tooltip: Container;
     private isSelected = false;
@@ -31,11 +43,10 @@ export class ActionCard extends Container {
     private isDisabled = false;
     private previewValue: number | null = null;
 
-    constructor(assets: GameAssets, readonly card: HeroCard, readonly index: number, accent: number) {
+    constructor(assets: GameAssets, readonly card: HeroCard, readonly index: number, private accent: number) {
         super();
         this.eventMode = 'static';
         this.cursor = 'pointer';
-        void accent;
 
         const g = new Graphics();
         g.roundRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, 10);
@@ -48,13 +59,13 @@ export class ActionCard extends Container {
         if (artTex) {
             const sprite = new Sprite(artTex);
             sprite.anchor.set(0.5);
-            sprite.width = CARD_W - 28;
-            sprite.height = 78;
-            sprite.position.set(0, -42);
+            sprite.width = ART_W;
+            sprite.height = ART_H;
+            sprite.position.set(0, ART_CENTER_Y);
             this.art = sprite;
         } else {
             const g = new Graphics();
-            g.roundRect(-(CARD_W - 28) / 2, -81, CARD_W - 28, 78, 6);
+            g.roundRect(-ART_W / 2, ART_TOP, ART_W, ART_H, 6);
             g.fill({ color: 0x2a1c12, alpha: 0.95 });
             this.art = g;
         }
@@ -63,28 +74,20 @@ export class ActionCard extends Container {
         this.nameText = new Text({
             text: card.cardName,
             style: {
-                fontFamily: FONT_BODY, fontSize: 18, fill: COLORS.parchment, fontWeight: 'bold',
-                align: 'center', wordWrap: true, wordWrapWidth: CARD_W - 28,
+                fontFamily: FONT_BODY, fontSize: 25, fill: COLORS.parchment, fontWeight: 'bold',
+                align: 'center',
             },
         });
         this.nameText.anchor.set(0.5, 0);
         this.nameText.position.set(0, -CARD_H / 2 + 10);
         this.addChild(this.nameText);
 
-        this.rangeRows.position.set(-CARD_W / 2 + 12, 8);
+        this.rangeRows.position.set(-CARD_W / 2 + 14, RANGES_TOP);
         this.addChild(this.rangeRows);
         this.buildRangeGroups(card.cardAbilities);
 
-        this.badge = new Graphics();
-        this.badge.position.set(CARD_W / 2 - 14, -CARD_H / 2 + 16);
+        this.badge.position.set(0, ART_CENTER_Y);
         this.addChild(this.badge);
-        this.badgeText = new Text({
-            text: '',
-            style: { fontFamily: FONT_BODY, fontSize: 24, fill: 0x2a1a05, fontWeight: 'bold' },
-        });
-        this.badgeText.anchor.set(0.5);
-        this.badgeText.position.copyFrom(this.badge.position);
-        this.addChild(this.badgeText);
 
         this.tooltip = this.buildTooltip(card.cardDescription);
         this.tooltip.visible = false;
@@ -104,7 +107,7 @@ export class ActionCard extends Container {
         this.refreshRangeHighlight();
     }
 
-    /** One group per die range: a heading, then each ability that fires in that range. */
+    /** One group per die range: the range on the left, its abilities stacked beside it. */
     private buildRangeGroups(cardAbilities: CardAbilities): void {
         this.rangeRows.removeChildren().forEach((c) => c.destroy());
         this.rangeGroups = [];
@@ -114,22 +117,21 @@ export class ActionCard extends Container {
             root.position.set(0, y);
             const heading = new Text({
                 text: `${range.lo}-${range.hi}`,
-                style: { fontFamily: FONT_BODY, fontSize: 11, fill: COLORS.goldBright, fontWeight: 'bold' },
+                style: { fontFamily: FONT_BODY, fontSize: RANGE_FONT, fill: COLORS.goldBright, fontWeight: 'bold' },
             });
             root.addChild(heading);
-            y += 12;
             for (const key of ABILITY_ORDER) {
                 const amount = range.values[key];
                 if (amount === undefined) continue;
                 const line = new Text({
                     text: `${abilityDefs[key].name} ${amount}`,
-                    style: { fontFamily: FONT_BODY, fontSize: 11, fill: COLORS.parchment },
+                    style: { fontFamily: FONT_BODY, fontSize: RANGE_FONT, fill: COLORS.parchment },
                 });
-                line.position.set(0, y - root.position.y);
+                line.position.set(RANGE_VALUE_X, y - root.position.y);
                 root.addChild(line);
-                y += 12;
+                y += RANGE_LINE;
             }
-            y += 2;
+            y += RANGE_GAP;
             this.rangeRows.addChild(root);
             this.rangeGroups.push({ root, index });
         });
@@ -148,7 +150,7 @@ export class ActionCard extends Container {
         });
         q.anchor.set(0.5);
         wrap.addChild(q);
-        wrap.position.set(-CARD_W / 2 + 18, CARD_H / 2 - 18);
+        wrap.position.set(ART_W / 2 - 18, ART_TOP + ART_H - 18);
         wrap.eventMode = 'static';
         wrap.cursor = 'help';
         wrap.hitArea = { contains: (x: number, y: number) => Math.hypot(x, y) <= 16 } as never;
@@ -180,13 +182,6 @@ export class ActionCard extends Container {
         this.frame.tint = this.isQueued ? 0xffd27a : this.isSelected ? 0xffe9a8 : this.isDisabled ? 0x6a6258 : 0xffffff;
         this.alpha = this.isDisabled ? 0.62 : 1;
         this.cursor = this.isDisabled ? 'default' : 'pointer';
-        const bg = this.badge;
-        bg.clear();
-        if (this.isQueued) {
-            bg.circle(0, 0, 21);
-            bg.fill({ color: COLORS.goldBright, alpha: 1 });
-            bg.stroke({ color: 0x2a1a05, width: 2.5 });
-        }
     }
 
     /** Highlight the range group the die value lands in; dim the others. */
@@ -211,9 +206,13 @@ export class ActionCard extends Container {
         this.refreshTint();
     }
 
-    setQueuedDie(value: number | null): void {
+    /** Mark a die as queued here. Its face stays hidden while the 3D die is still flying in. */
+    setQueuedDie(value: number | null, isInFlight = false): void {
         this.isQueued = value !== null;
-        this.badgeText.text = value !== null ? String(value) : '';
+        this.badge.removeChildren().forEach((c) => c.destroy({ children: true }));
+        if (value !== null && !isInFlight) {
+            this.badge.addChild(makeDieFace(value, 46, { rimColor: this.accent, glowColor: COLORS.goldBright }));
+        }
         this.refreshTint();
     }
 

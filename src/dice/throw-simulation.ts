@@ -10,6 +10,7 @@ import { symmetryMapping, topFaceIndex } from "./symmetry";
 export const TRAY_W = 9.8; // world units (design px / 100)
 export const TRAY_D = 3.12;
 const FPS = 60;
+const SPAWN_GAP = DIE_INRADIUS * 2.4; // between dice of one hand before the throw
 
 export interface DieThrowSpec {
     value: number;
@@ -73,6 +74,7 @@ function runSim(specs: DieThrowSpec[], rng: Rng, useConvex: boolean): SimResult 
     const bodies: CANNON.Body[] = [];
     const impacts: SimResult['impacts'] = [];
     let simT = 0;
+    let leftCount = 0, rightCount = 0;
     specs.forEach(
         (spec, i) => {
             const b = new CANNON.Body({
@@ -86,10 +88,14 @@ function runSim(specs: DieThrowSpec[], rng: Rng, useConvex: boolean): SimResult 
                 sleepTimeLimit: 0.45,
             });
             const left = spec.from === 'left';
+            // Each hand starts as a loose block of dice, three across and two deep per
+            // layer. Overlapping dice would blast each other out of the tray.
+            const slot = left ? leftCount++ : rightCount++;
+            const jitter = () => (rng() - 0.5) * 0.06;
             b.position.set(
-                (left ? -1 : 1) * (3.1 + rng() * 1.2),
-                2.1 + rng() * 0.9,
-                -1.1 + rng() * 2.2,
+                (left ? -1 : 1) * (4.2 - Math.floor((slot % 6) / 3) * SPAWN_GAP + jitter()),
+                1.5 + Math.floor(slot / 6) * SPAWN_GAP + jitter(),
+                (slot % 3 - 1) * 0.98 + jitter(),
             );
             b.velocity.set((left ? 1 : -1) * (1.6 + rng() * 1.6), 1.1 + rng(), (rng() - 0.5) * 0.9);
             b.angularVelocity.set((rng() - 0.5) * 11, (rng() - 0.5) * 11, (rng() - 0.5) * 11);

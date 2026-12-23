@@ -4,10 +4,12 @@
 
 import * as THREE from "three";
 import gsap from "gsap";
-import { makeDieMesh } from "./geometry";
+import { faceIndexForValue, faceQuaternion, makeDieMesh } from "./geometry";
 import { TRAY_D, TRAY_W, type DieThrowSpec, type ThrowRecording } from "./throw-simulation";
 
 export interface ImpactEvent { t: number; strength: number; die: number; }
+
+interface Rect { x: number; y: number; w: number; h: number; }
 
 export class DiceWorld {
     readonly renderer: THREE.WebGLRenderer;
@@ -16,10 +18,13 @@ export class DiceWorld {
     private dice: THREE.Group[] = [];
     private recording: ThrowRecording | null = null;
     private playTween: gsap.core.Tween | null = null;
+    private flights = new Map<number, gsap.core.Tween>();
+    /** Resting transforms of dice that have flown out of the tray. */
+    private flownFrom = new Map<number, { pos: THREE.Vector3; quat: THREE.Quaternion; }>();
     onImpact: ((strength: number) => void) | null = null;
     private firedImpacts = new Set<number>();
 
-    constructor(private canvas: HTMLCanvasElement, pxW: number, pxH: number) {
+    constructor(private canvas: HTMLCanvasElement, pxW: number, pxH: number, trayAspect: number) {
         this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
         this.renderer.setPixelRatio(1);
         this.renderer.setSize(pxW, pxH, false);
@@ -28,9 +33,8 @@ export class DiceWorld {
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
         this.renderer.toneMappingExposure = 1.12;
 
-        const aspect = pxW / pxH;
-        this.camera = new THREE.PerspectiveCamera(38, aspect, 0.1, 100);
-        this.fitCamera(aspect);
+        this.camera = new THREE.PerspectiveCamera(38, trayAspect, 0.1, 100);
+        this.fitCamera(trayAspect);
 
         const hemi = new THREE.HemisphereLight(0xfff2d8, 0x33261a, 0.95);
         this.scene.add(hemi);
@@ -125,6 +129,7 @@ export class DiceWorld {
             this.scene.remove(d);
         }
 
+        this.flownFrom.clear();
         specs.forEach(
             (spec, i) => {
                 const holder = this.dice[i];
@@ -132,6 +137,7 @@ export class DiceWorld {
                 const mesh = makeDieMesh(spec.stone, spec.rimColor);
                 holder.add(mesh);
                 holder.visible = true;
+                holder.matrixAutoUpdate = true;
                 holder.scale.setScalar(1);
             }
         );
@@ -201,53 +207,86 @@ export class DiceWorld {
         return this.dice[index]?.position.clone() ?? null;
     }
 
-    /** Project a world point to sprite-local pixels in the tray texture. */
-    projectToTrayPx(world: THREE.Vector3, trayPxW: number, trayPxH: number): { x: number; y: number; } {
+    /** Place the tray camera's frame at `tray` inside the area the canvas covers (both in design space). */
+    setFrame(tray: Rect, view: Rect): void {
+        this.camera.setViewOffset(tray.w, tray.h, view.x - tray.x, view.y - tray.y, view.w, view.h);
+    }
+
+    /** Project a world point to canvas coordinates in 0..1. */
+    projectToView(world: THREE.Vector3): { x: number; y: number; } {
+        this.camera.updateMatrixWorld();
         const p = world.clone().project(this.camera);
-        return { x: ((p.x + 1) / 2) * trayPxW, y: ((1 - p.y) / 2) * trayPxH };
+        return { x: (p.x + 1) / 2, y: (1 - p.y) / 2 };
     }
 
-    /** Solve a world target (on the dice plane y=0.3) for a design-space point in the tray sprite. */
-    designToWorld(designX: number, designY: number, trayDesign: { x: number; y: number; w: number; h: number; }): THREE.Vector3 {
-        const ndcX = ((designX - trayDesign.x) / trayDesign.w) * 2 - 1;
-        const ndcY = 1 - ((designY - trayDesign.y) / trayDesign.h) * 2;
-        const ray = new THREE.Raycaster();
-        ray.setFromCamera(new THREE.Vector2(ndcX, ndcY), this.camera);
-        const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.3);
-        const hit = new THREE.Vector3();
-        ray.ray.intersectPlane(plane, hit);
-        return hit;
+    /** World point under a canvas position (0..1), at the same camera depth as `depthOf`. */
+    viewToWorld(x: number, y: number, depthOf: THREE.Vector3): THREE.Vector3 {
+        this.camera.updateMatrixWorld();
+        const ndcZ = depthOf.clone().project(this.camera).z;
+        return new THREE.Vector3(x * 2 - 1, 1 - y * 2, ndcZ).unproject(this.camera);
     }
 
-    /** Fly the given dice to targets (e.g. panel slots), arcing up and shrinking slightly. */
-    flyDiceTo(indices: number[], targets: THREE.Vector3[], scaleTo = 0.55): Promise<void> {
-        const tweens = indices.map((dieIdx, k) => {
-            const holder = this.dice[dieIdx];
-            const target = targets[k];
-            if (!holder || !target) {
-                return Promise.resolve();
+    /**
+     * Fly one die to a target, arcing up, scaling, and turning its rolled face to the viewer.
+     * Resolves false if the flight was cut short.
+     */
+    flyDieTo(index: number, target: THREE.Vector3, scaleTo: number): Promise<boolean> {
+        const holder = this.dice[index];
+        const spec = this.recording?.specs[index];
+        if (!holder || !spec) {
+            return Promise.resolve(false);
+        }
+        this.flights.get(index)?.kill();
+        const start = holder.position.clone();
+        const startQuat = holder.quaternion.clone();
+        this.flownFrom.set(index, { pos: start, quat: startQuat });
+        const facing = this.camera.quaternion.clone().multiply(faceQuaternion(faceIndexForValue(spec.value)).invert());
+        const state = { t: 0 };
+        return new Promise<boolean>(
+            (resolve) => {
+                this.flights.set(index, gsap.to(state, {
+                    t: 1,
+                    duration: 0.55,
+                    ease: 'power2.inOut',
+                    onUpdate: () => {
+                        holder.position.lerpVectors(start, target, state.t);
+                        holder.position.y += Math.sin(state.t * Math.PI) * 1.1;
+                        holder.quaternion.slerpQuaternions(startQuat, facing, state.t);
+                        holder.scale.setScalar(1 + (scaleTo - 1) * state.t);
+                        this.straighten(holder, state.t);
+                    },
+                    onComplete: () => { this.flights.delete(index); resolve(true); },
+                    onInterrupt: () => resolve(false),
+                }));
             }
-            const start = holder.position.clone();
-            const state = { t: 0 };
-            return new Promise<void>(
-                (resolve) => {
-                    gsap.to(state, {
-                        t: 1,
-                        duration: 0.55,
-                        ease: 'power2.inOut',
-                        onUpdate: () => {
-                            holder.position.lerpVectors(start, target, state.t);
-                            holder.position.y += Math.sin(state.t * Math.PI) * 1.1;
-                            const s = 1 + (scaleTo - 1) * state.t;
-                            holder.scale.setScalar(s);
-                        },
-                        onComplete: () => resolve(),
-                    });
-                }
-            );
-        });
+        );
+    }
 
-        return Promise.all(tweens).then(() => undefined);
+    /**
+     * Cancel the perspective stretch of a die far off the camera's axis, by `amount` (0..1).
+     * Shears the die along its line of sight so it looks as it would in the middle of the view.
+     */
+    private straighten(holder: THREE.Group, amount: number): void {
+        const forward = this.camera.getWorldDirection(new THREE.Vector3());
+        const lean = holder.position.clone().sub(this.camera.position);
+        const depth = lean.dot(forward);
+        lean.addScaledVector(forward, -depth).multiplyScalar(amount / depth);
+        const { x, y, z } = lean;
+        const f = forward;
+        const shear = new THREE.Matrix4().set(
+            1 + x * f.x, x * f.y, x * f.z, 0,
+            y * f.x, 1 + y * f.y, y * f.z, 0,
+            z * f.x, z * f.y, 1 + z * f.z, 0,
+            0, 0, 0, 1,
+        );
+        holder.matrixAutoUpdate = false;
+        holder.matrix.compose(new THREE.Vector3(), holder.quaternion, holder.scale).premultiply(shear).setPosition(holder.position);
+        holder.matrixWorldNeedsUpdate = true;
+    }
+
+    private stopFlight(index: number): void {
+        this.flights.get(index)?.kill();
+        this.flights.delete(index);
     }
 
     setDieVisible(index: number, visible: boolean): void {
@@ -257,12 +296,17 @@ export class DiceWorld {
         }
     }
 
-    restoreDie(index: number, pos: THREE.Vector3): void {
+    /** Put a flown die back where it rested in the tray. */
+    restoreDie(index: number): void {
         const d = this.dice[index];
-        if (!d) {
+        const rest = this.flownFrom.get(index);
+        if (!d || !rest) {
             return;
         }
-        d.position.copy(pos);
+        this.stopFlight(index);
+        d.matrixAutoUpdate = true;
+        d.position.copy(rest.pos);
+        d.quaternion.copy(rest.quat);
         d.scale.setScalar(1);
         d.visible = true;
     }
@@ -285,6 +329,9 @@ export class DiceWorld {
 
     dispose(): void {
         this.playTween?.kill();
+        for (const index of [...this.flights.keys()]) {
+            this.stopFlight(index);
+        }
         this.renderer.dispose();
     }
 }

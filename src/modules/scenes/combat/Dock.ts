@@ -2,7 +2,7 @@
 import { Container, Graphics } from "pixi.js";
 import { COLORS } from "../../../game/theme";
 import { RollPanel } from "./RollPanel";
-import { PlanPanel, type PlanCallbacks } from "./PlanPanel";
+import { PLAN_LEFT, PLAN_RIGHT, PlanPanel, type PlanCallbacks } from "./PlanPanel";
 import { ConfirmPanel } from "./ConfirmPanel";
 import { ResolvePanel } from "./ResolvePanel";
 import { type GameAssets } from "../../../game/assets";
@@ -16,6 +16,8 @@ export interface DockCallbacks extends PlanCallbacks {
 }
 
 export class Dock extends Container {
+    private backing = new Graphics();
+    private backingIsPlan: boolean | null = null;
     readonly rollPanel: RollPanel;
     readonly planPanel: PlanPanel;
     readonly confirmPanel: ConfirmPanel;
@@ -23,13 +25,8 @@ export class Dock extends Container {
 
     constructor(assets: GameAssets, cb: DockCallbacks) {
         super();
-        // Dark backing strip so dock text reads over the bright cave floor.
-        const backing = new Graphics();
-        backing.roundRect(14, 848, 1892, 220, 18);
-        backing.fill({ color: 0x0d0906, alpha: 0.62 });
-        backing.rect(14, 868, 1892, 3);
-        backing.fill({ color: COLORS.gold, alpha: 0.6 });
-        this.addChild(backing);
+        this.addChild(this.backing);
+        this.drawBacking(false);
         this.rollPanel = new RollPanel(assets);
         this.rollPanel.rollBtn.onPress = () => cb.onRoll();
         this.planPanel = new PlanPanel(assets, cb);
@@ -44,7 +41,26 @@ export class Dock extends Container {
         this.addChild(this.rollPanel, this.planPanel, this.confirmPanel, this.resolvePanel);
     }
 
+    /** Dark backing so dock text reads over the bright cave floor. */
+    private drawBacking(isPlan: boolean): void {
+        if (this.backingIsPlan === isPlan) {
+            return;
+        }
+        this.backingIsPlan = isPlan;
+        // Planning has taller side columns; its cards bring their own background.
+        const areas = isPlan ? [PLAN_LEFT, PLAN_RIGHT] : [{ x: 14, y: 848, w: 1892, h: 220 }];
+        const g = this.backing;
+        g.clear();
+        for (const { x, y, w, h } of areas) {
+            g.roundRect(x, y, w, h, 18);
+            g.fill({ color: 0x0d0906, alpha: isPlan ? 0.78 : 0.62 });
+            g.rect(x, y + 20, w, 3);
+            g.fill({ color: COLORS.gold, alpha: 0.6 });
+        }
+    }
+
     showPhase(enc: EncounterState, rolling = false): void {
+        this.drawBacking(enc.phase === 'plan');
         // Hide the roll button for the whole throw so it cannot be pressed again.
         this.rollPanel.visible = enc.phase === 'roll' && !rolling;
         this.planPanel.visible = enc.phase === 'plan';

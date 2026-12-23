@@ -1,6 +1,7 @@
 // The boss's visible preparation: rolled dice and named intentions,
 // shown before anyone locks so the party can answer it.
-import { Container, Graphics, Text } from "pixi.js";
+import { Container, Text } from "pixi.js";
+import { makeDieFace } from "../../../ui/DieFace";
 import { Panel } from "../../../ui/Panel";
 import { type GameAssets } from "../../../game/assets";
 import { COLORS, FONT_BODY } from "../../../game/theme";
@@ -33,20 +34,10 @@ export class IntentPanel extends Container {
         this.diceRow.removeChildren().forEach((c) => c.destroy());
         enc.boss.dice.forEach(
             (v, i) => {
-                const g = new Graphics();
-                g.circle(26, 26, 25);
-                g.fill({ color: resolvedBossDice.has(i) ? 0x4a4238 : 0x241a2e, alpha: 0.95 });
-                g.stroke({ color: resolvedBossDice.has(i) ? 0x8a7a5a : 0xb9a8d8, width: 2.5 });
-                const t = new Text({
-                    text: String(v),
-                    style: { fontFamily: FONT_BODY, fontSize: 28, fill: resolvedBossDice.has(i) ? 0x9a8a72 : 0xe8ddff, fontWeight: 'bold' },
-                });
-                t.anchor.set(0.5);
-                t.position.set(26, 27);
-                const wrap = new Container();
-                wrap.position.set(i * 60, 0);
-                wrap.addChild(g, t);
-                this.diceRow.addChild(wrap);
+                const die = makeDieFace(v, 27, { stone: 'obsidian', rimColor: 0xb9a8d8 });
+                die.position.set(27 + i * 62, 27);
+                die.alpha = resolvedBossDice.has(i) ? 0.45 : 1;
+                this.diceRow.addChild(die);
             }
         );
         const lines = enc.boss.prepared.map(

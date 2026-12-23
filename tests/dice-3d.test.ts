@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
-import { FACE_NORMALS, FACE_VALUES, faceIndexForValue } from "../src/dice/geometry";
+import { DIE_INRADIUS, DIE_RADIUS, FACE_NORMALS, FACE_VALUES, dodecaVertices, faceIndexForValue } from "../src/dice/geometry";
 import { symmetryGroup, symmetryMapping, topFaceIndex } from "../src/dice/symmetry";
 import { simulateThrow } from "../src/dice/throw-simulation";
 
@@ -54,4 +54,35 @@ describe('throw simulation', () => {
         );
         expect(rec.impacts.length).toBeGreaterThan(0);
     });
+});
+
+describe('die hull', () => {
+    it('has a flat five-cornered face at DIE_INRADIUS along every face normal', () => {
+        const vertices = dodecaVertices();
+        for (const v of vertices) expect(v.length()).toBeCloseTo(DIE_RADIUS, 5);
+        for (const n of FACE_NORMALS) {
+            const reach = vertices.map((v) => v.dot(n));
+            expect(Math.max(...reach)).toBeCloseTo(DIE_INRADIUS, 3);
+            expect(reach.filter((d) => Math.abs(d - DIE_INRADIUS) < 1e-3)).toHaveLength(5);
+        }
+    });
+
+    it('is unchanged by every symmetry rotation', () => {
+        const vertices = dodecaVertices();
+        expect(symmetryGroup()).toHaveLength(60);
+        for (const g of symmetryGroup()) {
+            const moved = vertices[0].clone().applyQuaternion(g);
+            expect(vertices.some((v) => v.distanceTo(moved) < 1e-4)).toBe(true);
+        }
+    });
+
+    it('settles full parties across many seeds', () => {
+        const specs = Array.from({ length: 11 }, (_, i) => ({
+            value: i + 1, from: i < 8 ? 'left' as const : 'right' as const, stone: 'limestone' as const, rimColor: 0,
+        }));
+        for (let seed = 1; seed <= 12; seed++) {
+            const last = simulateThrow(specs, seed * 1013).frames.at(-1)!;
+            specs.forEach((spec, i) => expect(FACE_VALUES[topFaceIndex(last.quat[i])]).toBe(spec.value));
+        }
+    }, 60000);
 });
