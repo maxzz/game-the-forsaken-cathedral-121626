@@ -296,6 +296,20 @@ export class DiceWorld {
         }
     }
 
+    /** Take a die out of the tray without a flight; restoreDie brings it back. */
+    stowDie(index: number): void {
+        const d = this.dice[index];
+        if (!d) {
+            return;
+        }
+        this.stopFlight(index);
+        // A visible, unscaled die is still at rest; one in flight or on a card already has its rest saved.
+        if (d.visible && d.scale.x === 1) {
+            this.flownFrom.set(index, { pos: d.position.clone(), quat: d.quaternion.clone() });
+        }
+        d.visible = false;
+    }
+
     /** Put a flown die back where it rested in the tray. */
     restoreDie(index: number): void {
         const d = this.dice[index];

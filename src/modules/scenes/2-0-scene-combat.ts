@@ -154,7 +154,7 @@ export class CombatScene extends Scene {
         this.dock = new Dock(assets, {
             onRoll: () => void this.doRoll(),
             onPlanDie: (dieIndex, cardIndex) => this.handlePlan(dieIndex, cardIndex),
-            onMoveDie: (dieIndex, cardIndex) => this.handleMove(dieIndex, cardIndex),
+            onDropDie: (dieIndex, cardIndex) => this.handleDrop(dieIndex, cardIndex),
             onUnplanDie: (dieIndex) => this.handleUnplan(dieIndex),
             onReorder: (order) => {
                 const planner = enc.plannerId;
@@ -175,19 +175,20 @@ export class CombatScene extends Scene {
         // Above the dock: the planning cards are tall enough to reach the chronicle.
         this.combatLog = new CombatLog(assets);
         this.addChild(this.combatLog);
+        // Above the dice tray, so a die dragged out of it stays in view.
+        this.addChild(this.dock.planPanel.dragLayer);
 
         this.dialogue = new DialogueOverlay(assets);
         this.addChild(this.dialogue);
         this.results = new ResultsOverlay(assets);
         this.addChild(this.results);
 
-        this.director.onDieClicked = (heroId, dieIndex) => {
+        this.director.onDieClicked = (heroId, dieIndex, e) => {
             if (enc.plannerId !== heroId) {
                 this.ctx.toast.show(`It is ${getHero(enc, enc.plannerId ?? '')?.name ?? '?'}’s moment to plan.`);
                 return;
             }
-            this.dock.planPanel.selectDie(dieIndex);
-            this.dock.planPanel.refresh(enc);
+            this.dock.planPanel.grabTrayDie(enc, dieIndex, e);
             audio.playSfx('ui_click', 0.7);
         };
 
@@ -353,16 +354,23 @@ export class CombatScene extends Scene {
         this.refresh();
     }
 
-    /** A queued die was dragged onto another card. Its 3D twin is already hidden, so only the plan changes. */
-    private handleMove(dieIndex: number, cardIndex: number): void {
+    /** A die was dragged onto a card, from the dice area or from another card. It is already there, so nothing flies. */
+    private handleDrop(dieIndex: number, cardIndex: number): void {
         const enc = this.enc;
         const planner = enc.plannerId;
         if (this.storeLocked || !planner) {
             return;
         }
-        const err = movePlannedDie(enc, planner, dieIndex, cardIndex);
+        const isQueued = !!getHero(enc, planner)?.planned[dieIndex];
+        const err = isQueued
+            ? movePlannedDie(enc, planner, dieIndex, cardIndex)
+            : planDie(enc, planner, dieIndex, cardIndex);
         if (err) {
             this.ctx.toast.show(err);
+        } else {
+            this.dock.planPanel.setDieInFlight(planner, dieIndex, false);
+            this.director.stowDie(planner, dieIndex);
+            this.director.refreshZones(enc);
         }
         this.ctx.audio.playSfx('ui_click', err ? 0.4 : 0.85);
         this.refresh();

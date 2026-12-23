@@ -1,7 +1,7 @@
 // Owns the 3D dice during a combat round: builds throw specs from the
 // rolled values, pre-simulates, plays the throw, exposes tray click zones,
 // and flies spent dice to their dock slots.
-import { Container, Graphics } from "pixi.js";
+import { Container, Graphics, type FederatedPointerEvent } from "pixi.js";
 import * as THREE from "three";
 import { simulateThrow, type DieThrowSpec } from "../../../dice/throw-simulation";
 import { DiceLayer, TRAY_CORNER_RECT, TRAY_RECT } from "../../../dice/dice-layer";
@@ -12,8 +12,8 @@ import { type EncounterState } from "../../9-state";
 
 interface DieMap { heroId: string | null; dieIndex: number; }
 
-/** Size of a queued die relative to one lying in the corner tray, so it reads over a card. */
-const CARD_DIE_SCALE = 2;
+/** Size of a queued die relative to one lying in the corner tray, matching its face on the card. */
+const CARD_DIE_SCALE = 1.7;
 const ZONE_RADIUS = 28;
 
 export class DiceDirector {
@@ -22,7 +22,7 @@ export class DiceDirector {
     private map: DieMap[] = [];
     private restPositions = new Map<number, THREE.Vector3>();
     private lastImpactAt = 0;
-    onDieClicked: ((heroId: string, dieIndex: number) => void) | null = null;
+    onDieClicked: ((heroId: string, dieIndex: number, e: FederatedPointerEvent) => void) | null = null;
 
     constructor(private audio: AudioDirector) {
         this.layer.world.onImpact = (strength) => {
@@ -105,11 +105,11 @@ export class DiceDirector {
             zone.fill({ color: 0xffffff, alpha: 0.001 });
             zone.position.set(d.x, d.y);
             zone.eventMode = 'static';
-            zone.cursor = 'pointer';
+            zone.cursor = 'grab';
             zone.hitArea = { contains: (x: number, y: number) => Math.hypot(x, y) <= ZONE_RADIUS } as never;
-            zone.on('pointerdown', () => {
+            zone.on('pointerdown', (e: FederatedPointerEvent) => {
                 if (entry.heroId) {
-                    this.onDieClicked?.(entry.heroId, entry.dieIndex);
+                    this.onDieClicked?.(entry.heroId, entry.dieIndex, e);
                 }
             });
             this.zones.addChild(zone);
@@ -133,6 +133,14 @@ export class DiceDirector {
             this.layer.world.setDieVisible(globalIdx, false);
         }
         return landed;
+    }
+
+    /** Hide a die that was dragged onto a card by hand, cutting short any flight. */
+    stowDie(heroId: string, dieIndex: number): void {
+        const globalIdx = this.map.findIndex((m) => m.heroId === heroId && m.dieIndex === dieIndex);
+        if (globalIdx >= 0) {
+            this.layer.world.stowDie(globalIdx);
+        }
     }
 
     /** Return a flown die to its resting spot in the tray (on un-plan). */

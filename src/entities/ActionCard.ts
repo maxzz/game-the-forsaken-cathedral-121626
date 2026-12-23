@@ -1,6 +1,6 @@
 // One hero card: subtle border, title, illustration, range groups (the group
 // the queued or previewed die lands in is highlighted), and a question-mark
-// tooltip with the description. A queued die lies on the illustration.
+// tooltip with the description. A queued die sits in the illustration's top-left corner.
 import { Container, Graphics, Sprite, Text, type FederatedPointerEvent } from "pixi.js";
 import { type GameAssets } from "../game/assets";
 import {
@@ -18,10 +18,15 @@ export const CARD_H = 472;
 const ART_W = 196;
 const ART_H = ART_W * (4 / 3);
 const ART_TOP = -CARD_H / 2 + 46;
-/** Centre of the illustration relative to the card: where a queued die lands. */
-export const ART_CENTER_Y = ART_TOP + ART_H / 2;
+const ART_CENTER_Y = ART_TOP + ART_H / 2;
 /** Radius of a queued die's face. */
-export const QUEUED_DIE_R = 46;
+export const QUEUED_DIE_R = 32;
+const QUEUED_DIE_INSET = 8;
+/** Where a queued die sits relative to the card: the top-left corner of the illustration. */
+export const QUEUED_DIE_POS = {
+    x: -ART_W / 2 + QUEUED_DIE_INSET + QUEUED_DIE_R,
+    y: ART_TOP + QUEUED_DIE_INSET + QUEUED_DIE_R,
+};
 const RANGES_TOP = ART_TOP + ART_H + 11;
 const RANGE_FONT = 19;
 const RANGE_LINE = 21;
@@ -90,7 +95,7 @@ export class ActionCard extends Container {
         this.addChild(this.rangeRows);
         this.buildRangeGroups(card.cardAbilities);
 
-        this.badge.position.set(0, ART_CENTER_Y);
+        this.badge.position.set(QUEUED_DIE_POS.x, QUEUED_DIE_POS.y);
         this.badge.eventMode = 'none';
         this.badge.cursor = 'grab';
         this.badge.hitArea = { contains: (x: number, y: number) => Math.hypot(x, y) <= QUEUED_DIE_R + 6 } as never;
