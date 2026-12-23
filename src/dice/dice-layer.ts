@@ -1,11 +1,20 @@
 // Bridges the three.js dice world into the Pixi stage as a textured sprite.
+// The canvas covers VIEW_RECT, an area larger than the tray, so the tray can
+// move and dice can fly out over the cards without being clipped.
 import { Container, Sprite, Texture, CanvasSource } from "pixi.js";
+import gsap from "gsap";
 import { type Vector3 } from "three";
 import { DiceWorld } from "./dice-world";
+import { REDUCED } from "../game/motion";
 
 export interface TrayRect { x: number; y: number; w: number; h: number; }
 
+/** Where the tray camera's frame sits while dice are thrown. The tray fills only its middle. */
 export const TRAY_RECT: TrayRect = { x: 470, y: 548, w: 980, h: 312 };
+/** The same frame (same aspect) once the throw is over: tray in the bottom-left corner. */
+export const TRAY_CORNER_RECT: TrayRect = { x: -396, y: 794, w: 1300, h: 1300 * (312 / 980) };
+/** Design-space area the canvas covers: both tray positions and the cards. */
+const VIEW_RECT: TrayRect = { x: 0, y: 540, w: 1660, h: 540 };
 const SS = 1.5; // supersample for crisp dice on hidpi
 
 //---------------------------------------------------------------------------
@@ -15,33 +24,59 @@ export class DiceLayer extends Container {
     private source: CanvasSource;
     private texture: Texture;
     readonly sprite: Sprite;
-    readonly trayPxW = Math.round(TRAY_RECT.w * SS);
-    readonly trayPxH = Math.round(TRAY_RECT.h * SS);
+    private trayRect: TrayRect = { ...TRAY_RECT };
 
     constructor() {
         super();
+        const pxW = Math.round(VIEW_RECT.w * SS);
+        const pxH = Math.round(VIEW_RECT.h * SS);
         const canvas = document.createElement('canvas');
-        this.world = new DiceWorld(canvas, this.trayPxW, this.trayPxH);
-        this.source = new CanvasSource({ resource: canvas, width: this.trayPxW, height: this.trayPxH });
+        this.world = new DiceWorld(canvas, pxW, pxH, TRAY_RECT.w / TRAY_RECT.h);
+        this.source = new CanvasSource({ resource: canvas, width: pxW, height: pxH });
         this.texture = new Texture({ source: this.source });
         this.sprite = new Sprite(this.texture);
-        this.sprite.position.set(TRAY_RECT.x, TRAY_RECT.y);
-        this.sprite.width = TRAY_RECT.w;
-        this.sprite.height = TRAY_RECT.h;
+        this.sprite.position.set(VIEW_RECT.x, VIEW_RECT.y);
+        this.sprite.width = VIEW_RECT.w;
+        this.sprite.height = VIEW_RECT.h;
         this.addChild(this.sprite);
+        this.applyTrayRect();
+    }
+
+    /** Put the tray at a rect immediately. */
+    setTrayRect(rect: TrayRect): void {
+        gsap.killTweensOf(this.trayRect);
+        Object.assign(this.trayRect, rect);
+        this.applyTrayRect();
+    }
+
+    /** Slide the tray to a rect; resolves on arrival. */
+    async slideTrayTo(rect: TrayRect): Promise<void> {
+        if (REDUCED) {
+            this.setTrayRect(rect);
+            return;
+        }
+        await gsap.to(this.trayRect, {
+            ...rect,
+            duration: 0.6,
+            ease: 'power2.inOut',
+            overwrite: true,
+            onUpdate: () => this.applyTrayRect(),
+        });
+    }
+
+    private applyTrayRect(): void {
+        this.world.setFrame(this.trayRect, VIEW_RECT);
     }
 
     /** Project a world (three) point to design coordinates on screen. */
     worldToDesign(world: Vector3): { x: number; y: number; } {
-        const px = this.world.projectToTrayPx(world, this.trayPxW, this.trayPxH);
-        return {
-            x: TRAY_RECT.x + (px.x / this.trayPxW) * TRAY_RECT.w,
-            y: TRAY_RECT.y + (px.y / this.trayPxH) * TRAY_RECT.h,
-        };
+        const p = this.world.projectToView(world);
+        return { x: VIEW_RECT.x + p.x * VIEW_RECT.w, y: VIEW_RECT.y + p.y * VIEW_RECT.h };
     }
 
-    designToWorld(x: number, y: number): Vector3 {
-        return this.world.designToWorld(x, y, TRAY_RECT);
+    /** World point that appears at a design-space point, at the same camera depth as `depthOf`. */
+    designToWorld(x: number, y: number, depthOf: Vector3): Vector3 {
+        return this.world.viewToWorld((x - VIEW_RECT.x) / VIEW_RECT.w, (y - VIEW_RECT.y) / VIEW_RECT.h, depthOf);
     }
 
     render(): void {
@@ -50,6 +85,7 @@ export class DiceLayer extends Container {
     }
 
     override destroy(_options?: unknown): void {
+        gsap.killTweensOf(this.trayRect);
         this.world.dispose();
         super.destroy();
     }

@@ -4,12 +4,12 @@ import * as THREE from "three";
 import { ConvexGeometry } from "three/addons/geometries/ConvexGeometry.js";
 import { FONT_BODY } from "../game/theme";
 
-export const DIE_RADIUS = 0.34; // circumradius in world units (tray is ~9.8 wide)
-export const DIE_INRADIUS = DIE_RADIUS * 0.7956; // centre-to-face distance
+export const DIE_RADIUS = 0.34 * Math.sqrt(3); // circumradius in world units (tray is ~9.8 wide)
+export const DIE_INRADIUS = DIE_RADIUS * 0.79465; // centre-to-face distance
 
 const PHI = (1 + Math.sqrt(5)) / 2;
 
-/** The 20 vertices of a unit-circumradius dodecahedron. */
+/** The 20 vertices of a dodecahedron with circumradius DIE_RADIUS. */
 export function dodecaVertices(): THREE.Vector3[] {
     const t = 1 / PHI;
     const pts: [number, number, number][] = [
@@ -19,16 +19,16 @@ export function dodecaVertices(): THREE.Vector3[] {
         [t, PHI, 0], [t, -PHI, 0], [-t, PHI, 0], [-t, -PHI, 0],
         [PHI, 0, t], [PHI, 0, -t], [-PHI, 0, t], [-PHI, 0, -t],
     ];
-    return pts.map(([x, y, z]) => new THREE.Vector3(x, y, z).multiplyScalar(DIE_RADIUS));
+    return pts.map(([x, y, z]) => new THREE.Vector3(x, y, z).setLength(DIE_RADIUS));
 }
 
-/** 12 face normals (dual icosahedron vertices), unit length. */
+/** 12 face normals (dual icosahedron vertices), unit length. Must match the faces of dodecaVertices(). */
 export const FACE_NORMALS: THREE.Vector3[] = (() => {
     const raw: [number, number, number][] = [];
     for (const a of [-1, 1]) for (const b of [-1, 1]) {
-        raw.push([0, a, b * PHI]);
-        raw.push([a, b * PHI, 0]);
-        raw.push([a * PHI, 0, b]);
+        raw.push([a, 0, b * PHI]);
+        raw.push([0, b * PHI, a]);
+        raw.push([b * PHI, a, 0]);
     }
     return raw.map(([x, y, z]) => new THREE.Vector3(x, y, z).normalize());
 })();
@@ -99,18 +99,31 @@ export function makeNumberTexture(value: number, ink: string): THREE.CanvasTextu
     const g = c.getContext('2d')!;
 
     g.clearRect(0, 0, 128, 128);
-    g.font = `700 72px ${FONT_BODY}`;
+    g.font = `700 104px ${FONT_BODY}`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillStyle = ink;
-    g.fillText(String(value), 64, 68);
+    g.fillText(String(value), 64, 62);
     // tiny underline flourish
-    g.fillRect(34, 100, 60, 4);
+    g.fillRect(34, 114, 60, 5);
 
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 4;
     return tex;
+}
+
+/** Orientation of the number on a face: local X along the text, Y up the text, Z out of the die. */
+export function faceQuaternion(faceIndex: number): THREE.Quaternion {
+    const up = new THREE.Vector3(0, 1, 0);
+    const n = FACE_NORMALS[faceIndex];
+    let t = up.clone().addScaledVector(n, -up.dot(n));
+    if (t.lengthSq() < 1e-6) {
+        t = new THREE.Vector3(1, 0, 0).addScaledVector(n, -n.x);
+    }
+    t.normalize();
+    const b = new THREE.Vector3().crossVectors(n, t).normalize();
+    return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(t, b, n));
 }
 
 /** One die: stone hull, rim edges, and a numbered plane inset on each face. */
@@ -134,27 +147,17 @@ export function makeDieMesh(stone: 'limestone' | 'obsidian', rimColor: number): 
     group.add(edges);
 
     const ink = stone === 'limestone' ? '#4a3820' : '#d8cfe8';
-    const planeGeo = new THREE.PlaneGeometry(DIE_RADIUS * 0.78, DIE_RADIUS * 0.78);
+    const planeGeo = new THREE.PlaneGeometry(DIE_RADIUS * 0.7, DIE_RADIUS * 0.7);
 
-    const up = new THREE.Vector3(0, 1, 0);
     for (let i = 0; i < 12; i++) {
-        const n = FACE_NORMALS[i];
-        let t = up.clone().addScaledVector(n, -up.dot(n));
-        if (t.lengthSq() < 1e-6) {
-            t = new THREE.Vector3(1, 0, 0).addScaledVector(n, -n.x);
-        }
-        t.normalize();
-        const b = new THREE.Vector3().crossVectors(n, t).normalize();
-        const m = new THREE.Matrix4().makeBasis(t, b, n.clone());
-        const q = new THREE.Quaternion().setFromRotationMatrix(m);
         const matNum = new THREE.MeshBasicMaterial({
             map: makeNumberTexture(FACE_VALUES[i], ink),
             transparent: true,
             toneMapped: false,
         });
         const p = new THREE.Mesh(planeGeo, matNum);
-        p.position.copy(n).multiplyScalar(DIE_INRADIUS + 0.004);
-        p.quaternion.copy(q);
+        p.position.copy(FACE_NORMALS[i]).multiplyScalar(DIE_INRADIUS + 0.004);
+        p.quaternion.copy(faceQuaternion(i));
         group.add(p);
     }
     return group;

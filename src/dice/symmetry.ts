@@ -11,7 +11,7 @@ let groupCache: THREE.Quaternion[] | null = null;
         return groupCache;
     }
     const phi = (1 + Math.sqrt(5)) / 2;
-    const faceAxis = new THREE.Vector3(0, 1, phi).normalize();
+    const faceAxis = new THREE.Vector3(1, 0, phi).normalize();
     const vertAxis = new THREE.Vector3(1, 1, 1).normalize();
     const gens = [
         new THREE.Quaternion().setFromAxisAngle(faceAxis, (Math.PI * 2) / 5), // 72° about a face axis

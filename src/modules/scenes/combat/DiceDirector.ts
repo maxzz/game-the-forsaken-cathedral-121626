@@ -4,13 +4,17 @@
 import { Container, Graphics } from "pixi.js";
 import * as THREE from "three";
 import { simulateThrow, type DieThrowSpec } from "../../../dice/throw-simulation";
-import { DiceLayer } from "../../../dice/dice-layer";
+import { DiceLayer, TRAY_CORNER_RECT, TRAY_RECT } from "../../../dice/dice-layer";
 import { type AudioDirector } from "../../../game/audio";
 import { REDUCED } from "../../../game/motion";
 import { CLASS_DEFS } from "../../0-config";
 import { type EncounterState } from "../../9-state";
 
 interface DieMap { heroId: string | null; dieIndex: number; }
+
+/** Size of a queued die relative to one lying in the corner tray, so it reads over a card. */
+const CARD_DIE_SCALE = 2;
+const ZONE_RADIUS = 28;
 
 export class DiceDirector {
     readonly layer = new DiceLayer();
@@ -61,17 +65,30 @@ export class DiceDirector {
         } else {
             await this.layer.world.play(recording);
         }
+        this.restPositions.clear();
+        this.map.forEach((_, globalIdx) => {
+            const rest = this.layer.world.dieRestingPosition(globalIdx);
+            if (rest) {
+                this.restPositions.set(globalIdx, rest);
+            }
+        });
+    }
+
+    /** Bring the tray back to its throwing position. */
+    trayToCenter(): void {
+        this.layer.setTrayRect(TRAY_RECT);
+    }
+
+    /** After the throw: slide the tray to the bottom-left corner and make its dice clickable. */
+    async trayToCorner(enc: EncounterState): Promise<void> {
+        await this.layer.slideTrayTo(TRAY_CORNER_RECT);
         this.buildZones(enc);
     }
 
     private buildZones(enc: EncounterState): void {
         this.clearZones();
-        this.restPositions.clear();
         this.map.forEach((entry, globalIdx) => {
-            const rest = this.layer.world.dieRestingPosition(globalIdx);
-            if (rest) {
-                this.restPositions.set(globalIdx, rest.clone());
-            }
+            const rest = this.restPositions.get(globalIdx);
             if (!entry.heroId) {
                 return;
             }
@@ -84,12 +101,12 @@ export class DiceDirector {
             }
             const d = this.layer.worldToDesign(rest);
             const zone = new Graphics();
-            zone.circle(0, 0, 52);
+            zone.circle(0, 0, ZONE_RADIUS);
             zone.fill({ color: 0xffffff, alpha: 0.001 });
             zone.position.set(d.x, d.y);
             zone.eventMode = 'static';
             zone.cursor = 'pointer';
-            zone.hitArea = { contains: (x: number, y: number) => Math.hypot(x, y) <= 52 } as never;
+            zone.hitArea = { contains: (x: number, y: number) => Math.hypot(x, y) <= ZONE_RADIUS } as never;
             zone.on('pointerdown', () => {
                 if (entry.heroId) {
                     this.onDieClicked?.(entry.heroId, entry.dieIndex);
@@ -103,15 +120,19 @@ export class DiceDirector {
         this.zones.removeChildren().forEach((c) => c.destroy());
     }
 
-    /** Fly one die (by hero+dieIndex) to a design-space slot and hide it there. */
-    async flyDieTo(heroId: string, dieIndex: number, designX: number, designY: number): Promise<void> {
+    /** Fly one die (by hero+dieIndex) to a design-space slot and hide it there. Resolves false if it never landed. */
+    async flyDieTo(heroId: string, dieIndex: number, designX: number, designY: number): Promise<boolean> {
         const globalIdx = this.map.findIndex((m) => m.heroId === heroId && m.dieIndex === dieIndex);
-        if (globalIdx < 0) {
-            return;
+        const start = this.layer.world.dieRestingPosition(globalIdx);
+        if (!start) {
+            return false;
         }
-        const target = this.layer.designToWorld(designX, designY);
-        await this.layer.world.flyDiceTo([globalIdx], [target], 0.5);
-        this.layer.world.setDieVisible(globalIdx, false);
+        const target = this.layer.designToWorld(designX, designY, start);
+        const landed = await this.layer.world.flyDieTo(globalIdx, target, CARD_DIE_SCALE);
+        if (landed) {
+            this.layer.world.setDieVisible(globalIdx, false);
+        }
+        return landed;
     }
 
     /** Return a flown die to its resting spot in the tray (on un-plan). */
@@ -120,10 +141,7 @@ export class DiceDirector {
         if (globalIdx < 0) {
             return;
         }
-        const rest = this.restPositions.get(globalIdx);
-        if (rest) {
-            this.layer.world.restoreDie(globalIdx, rest);
-        }
+        this.layer.world.restoreDie(globalIdx);
     }
 
     refreshZones(enc: EncounterState): void {

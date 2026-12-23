@@ -150,8 +150,6 @@ export class CombatScene extends Scene {
 
         this.intent = new IntentPanel(assets);
         this.addChild(this.intent);
-        this.combatLog = new CombatLog(assets);
-        this.addChild(this.combatLog);
 
         this.dock = new Dock(assets, {
             onRoll: () => void this.doRoll(),
@@ -172,6 +170,10 @@ export class CombatScene extends Scene {
         });
         this.dock.position.set(0, 0);
         this.addChild(this.dock);
+
+        // Above the dock: the planning cards are tall enough to reach the chronicle.
+        this.combatLog = new CombatLog(assets);
+        this.addChild(this.combatLog);
 
         this.dialogue = new DialogueOverlay(assets);
         this.addChild(this.dialogue);
@@ -225,6 +227,8 @@ export class CombatScene extends Scene {
         }
         if (this.director && enc.phase === 'roll' && this.prevPhase !== 'roll') {
             this.director.hideAllDice();
+            this.director.trayToCenter();
+            this.lowerTray();
         }
         this.dock?.resolvePanel.setBusy(this.resolving);
         if (enc.phase === 'confirm' && this.prevPhase !== 'confirm') {
@@ -300,6 +304,8 @@ export class CombatScene extends Scene {
             if ((enc.phase as string) !== 'done') {
                 const seed = Math.floor(Math.random() * 1e9);
                 await this.director.throwRound(enc, seed);
+                this.raiseTray();
+                await this.director.trayToCorner(enc);
             }
         } catch (err) {
             console.error('Dice throw failed', err);
@@ -330,9 +336,19 @@ export class CombatScene extends Scene {
             return;
         }
         this.ctx.audio.playSfx('ui_click', 0.85);
-        // The die flies onto the chosen card.
-        const slot = this.dock.planPanel.getCardDesignPos(cardIndex);
-        void this.director.flyDieTo(planner, dieIndex, slot.x, slot.y);
+        // The die flies onto the chosen card, which shows its face once it lands.
+        const { planPanel } = this.dock;
+        const slot = planPanel.getCardDesignPos(cardIndex);
+        planPanel.setDieInFlight(planner, dieIndex, true);
+        void this.director.flyDieTo(planner, dieIndex, slot.x, slot.y).then((landed) => {
+            if (!landed || this.destroyed) {
+                return;
+            }
+            planPanel.setDieInFlight(planner, dieIndex, false);
+            if (enc.phase === 'plan') {
+                planPanel.refresh(enc);
+            }
+        });
         this.refresh();
     }
 
@@ -346,6 +362,7 @@ export class CombatScene extends Scene {
             return;
         }
         unplanDie(enc, planner, dieIndex);
+        this.dock.planPanel.setDieInFlight(planner, dieIndex, false);
         this.director.showDie(planner, dieIndex);
         this.director.refreshZones(enc);
         this.refresh();
@@ -555,17 +572,33 @@ export class CombatScene extends Scene {
         this.addChild(this.fxLayer);
     }
 
-    /** Heroes, then the boss, then plates, then FX: the resting combat order. */
+    /** Heroes, then the boss, then plates, then FX, all under the HUD: the resting combat order. */
     private restackFighters(): void {
         for (const f of this.fighters.values()) {
-            this.addChild(f);
+            this.placeBelow(f, this.topBar);
         }
-        this.addChild(this.bossFighter);
+        this.placeBelow(this.bossFighter, this.topBar);
         for (const p of this.plates.values()) {
-            this.addChild(p);
+            this.placeBelow(p, this.topBar);
         }
-        this.addChild(this.bossPlate);
-        this.addChild(this.fxLayer);
+        this.placeBelow(this.bossPlate, this.topBar);
+        this.placeBelow(this.fxLayer, this.topBar);
+    }
+
+    /** While dice are thrown the tray sits behind the fighters. */
+    private lowerTray(): void {
+        const [firstFighter] = this.fighters.values();
+        this.placeBelow(this.director.layer, firstFighter ?? this.bossFighter);
+    }
+
+    /** While planning the tray sits above the dock, so a die can fly over the cards. */
+    private raiseTray(): void {
+        this.placeBelow(this.director.layer, this.combatLog);
+    }
+
+    private placeBelow(child: Container, sibling: Container): void {
+        this.removeChild(child);
+        this.addChildAt(child, this.getChildIndex(sibling));
     }
 
     /** Impact FX for the attack itself, then floating text and feedback for each applied effect. */
