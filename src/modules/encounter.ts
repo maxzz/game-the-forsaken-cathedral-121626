@@ -182,6 +182,20 @@ export function planDie(enc: EncounterState, heroId: string, dieIndex: number, c
     return null;
 }
 
+/** Move an already queued die to another card that has no die. Its place in the queue is kept. */
+export function movePlannedDie(enc: EncounterState, heroId: string, dieIndex: number, cardIndex: number): string | null {
+    if (enc.phase !== 'plan') return 'Not planning right now.';
+    if (enc.plannerId !== heroId) return 'It is not this acolyte’s moment to plan.';
+    const hero = getHero(enc, heroId);
+    if (!hero || !hero.alive) return 'That acolyte cannot act.';
+    if (!hero.planned[dieIndex]) return 'That die is not queued.';
+    const card = handFor(hero.classId)[cardIndex];
+    if (!card) return 'No such card.';
+    if (hero.planned.some((p, i) => i !== dieIndex && p?.cardIndex === cardIndex)) return `${card.cardName} already has a die.`;
+    hero.planned[dieIndex] = { dieIndex, cardIndex };
+    return null;
+}
+
 export function unplanDie(enc: EncounterState, heroId: string, dieIndex: number): void {
     const hero = getHero(enc, heroId);
     if (!hero || enc.plannerId !== heroId || enc.phase !== 'plan') {

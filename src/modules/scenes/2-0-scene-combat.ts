@@ -20,7 +20,7 @@ import { DEFEAT_LINES } from "../0-config";
 import { combatCardById } from "../../entities/8-cards-definitions";
 import { abilitiesFor } from "../8-effects";
 import { isFinalScene } from "../campaign";
-import { confirmOrder, finishIntro, heroAttacksAgain, lockQueue, planDie, resolveNext, reorderQueue, rollRound, setTurnOrder, unplanDie, type ResolutionEvent } from "../encounter";
+import { confirmOrder, finishIntro, heroAttacksAgain, lockQueue, movePlannedDie, planDie, resolveNext, reorderQueue, rollRound, setTurnOrder, unplanDie, type ResolutionEvent } from "../encounter";
 import { type EncounterState } from "../9-state";
 import { getHero } from "../9-state";
 import { seededRng, type Rng } from "../dice-random";
@@ -154,6 +154,7 @@ export class CombatScene extends Scene {
         this.dock = new Dock(assets, {
             onRoll: () => void this.doRoll(),
             onPlanDie: (dieIndex, cardIndex) => this.handlePlan(dieIndex, cardIndex),
+            onMoveDie: (dieIndex, cardIndex) => this.handleMove(dieIndex, cardIndex),
             onUnplanDie: (dieIndex) => this.handleUnplan(dieIndex),
             onReorder: (order) => {
                 const planner = enc.plannerId;
@@ -349,6 +350,21 @@ export class CombatScene extends Scene {
                 planPanel.refresh(enc);
             }
         });
+        this.refresh();
+    }
+
+    /** A queued die was dragged onto another card. Its 3D twin is already hidden, so only the plan changes. */
+    private handleMove(dieIndex: number, cardIndex: number): void {
+        const enc = this.enc;
+        const planner = enc.plannerId;
+        if (this.storeLocked || !planner) {
+            return;
+        }
+        const err = movePlannedDie(enc, planner, dieIndex, cardIndex);
+        if (err) {
+            this.ctx.toast.show(err);
+        }
+        this.ctx.audio.playSfx('ui_click', err ? 0.4 : 0.85);
         this.refresh();
     }
 
