@@ -3,7 +3,7 @@ import { BOSS_DEFS, SCENES } from "../src/modules/0-config";
 import { seededRng } from "../src/modules/dice-random";
 import {
     confirmOrder, createEncounterWithBoss, finishIntro, lockQueue,
-    planDie, resolveNext, rollRound,
+    movePlannedDie, planDie, resolveNext, rollRound,
 } from "../src/modules/encounter";
 import { abilitiesFor, rangesOf } from "../src/modules/8-effects";
 import { combatCardById, combatCardDefs, type CardAbilities } from "../src/entities/8-cards-definitions";
@@ -129,6 +129,26 @@ describe('round flow', () => {
         const e2 = resolveNext(enc, rng)!;
         expect(e2.itemName).toBe('Heal');
         expect(e2.mode).toBe('support');
+    });
+
+    it('moves a queued die to a free card and rejects an occupied one', () => {
+        const enc = makeEncounter([{ id: 'h1', name: 'A', classId: 'knight' }]);
+        finishIntro(enc);
+        rollRound(enc, seededRng(42));
+        enc.heroes[0].dice = [11, 3];
+        enc.heroes[0].planned = [null, null];
+        expect(movePlannedDie(enc, 'h1', 0, 2)).toContain('not queued');
+        planDie(enc, 'h1', 0, 0);
+        planDie(enc, 'h1', 1, 1);
+        expect(movePlannedDie(enc, 'h1', 0, 1)).toContain('already has a die');
+        expect(enc.heroes[0].planned[0]?.cardIndex).toBe(0);
+        expect(movePlannedDie(enc, 'h1', 0, 2)).toBeNull();
+        expect(lockQueue(enc, 'h1')).toBeNull();
+        expect(enc.heroes[0].queue).toEqual([
+            { dieIndex: 0, cardIndex: 2, die: 11 },
+            { dieIndex: 1, cardIndex: 1, die: 3 },
+        ]);
+        expect(movePlannedDie(enc, 'h1', 0, 3)).not.toBeNull();
     });
 
     it('victory cuts off the warden’s answer', () => {

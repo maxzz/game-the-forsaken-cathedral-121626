@@ -68,6 +68,8 @@ export class Dock extends Container {
         this.resolvePanel.visible = enc.phase === 'resolve';
         if (enc.phase === 'plan') {
             this.planPanel.refresh(enc);
+        } else {
+            this.planPanel.cancelDrag();
         }
         if (enc.phase === 'confirm') {
             this.confirmPanel.refresh(enc);

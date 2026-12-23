@@ -1,7 +1,8 @@
-// Planning dock: pick a die (tray or chip), click a card to queue it.
+// Planning dock: pick a die (tray or chip), click a card to queue it, and drag
+// a queued die to another free card to change that choice.
 // Queues lock permanently; the planner may reorder their own queue first.
-import { Container, Text } from "pixi.js";
-import { ActionCard, ART_CENTER_Y, CARD_H, CARD_W } from "../../../entities/ActionCard";
+import { Container, Text, type DestroyOptions, type FederatedPointerEvent } from "pixi.js";
+import { ActionCard, ART_CENTER_Y, CARD_H, CARD_W, QUEUED_DIE_R } from "../../../entities/ActionCard";
 import { Button } from "../../../ui/Button";
 import { makeDieFace } from "../../../ui/DieFace";
 import { type GameAssets } from "../../../game/assets";
@@ -14,6 +15,7 @@ import { killDeep } from "../../../game/motion";
 
 export interface PlanCallbacks {
     onPlanDie(dieIndex: number, cardIndex: number): void;
+    onMoveDie(dieIndex: number, cardIndex: number): void;
     onUnplanDie(dieIndex: number): void;
     onReorder(dieIndices: number[]): void;
     onLock(): void;
@@ -32,6 +34,21 @@ const cardX = (i: number) => 508 + CARD_W / 2 + i * (CARD_W + 10);
 const QUEUE_X = PLAN_RIGHT.x + 16;
 const QUEUE_Y = 874;
 const QUEUE_ROW = 54;
+/** Pointer travel (design px) that turns a press on a queued die into a drag. */
+const DRAG_THRESHOLD = 8;
+
+/** A queued die being dragged. It lives on the panel because refresh() rebuilds the cards. */
+interface DieDrag {
+    enc: EncounterState;
+    heroId: string;
+    dieIndex: number;
+    fromCard: number;
+    pointerId: number;
+    ghost: Container;
+    start: { x: number; y: number; };
+    pointer: { x: number; y: number; };
+    moved: boolean;
+}
 
 //---------------------------------------------------------------------------
 
@@ -43,6 +60,9 @@ export class PlanPanel extends Container {
     private lockBtn: Button;
     selectedDie: number | null = null;
     private inFlight = new Set<string>();
+    private drag: DieDrag | null = null;
+    // Released anywhere, even off the canvas.
+    private onPointerUp = (e: PointerEvent) => this.endDrag(e);
 
     constructor(private assets: GameAssets, private cb: PlanCallbacks) {
         super();
@@ -87,8 +107,114 @@ export class PlanPanel extends Container {
         this.cards.get(index)?.onPress?.();
     }
 
+    // ---- dragging a queued die ---------------------------------------------
+
+    private startDrag(enc: EncounterState, hero: HeroState, dieIndex: number, fromCard: number, e: FederatedPointerEvent): void {
+        if (this.drag) {
+            return;
+        }
+        const ghost = makeDieFace(hero.dice[dieIndex], QUEUED_DIE_R, {
+            rimColor: CLASS_DEFS[hero.classId].rimColor,
+            glowColor: COLORS.goldBright,
+        });
+        const at = this.getCardDesignPos(fromCard);
+        ghost.position.set(at.x, at.y);
+        ghost.eventMode = 'static';
+        ghost.cursor = 'grabbing';
+        ghost.on('globalpointermove', (ev: FederatedPointerEvent) => this.moveDrag(ev));
+        const p = e.getLocalPosition(this);
+        this.drag = {
+            enc, heroId: hero.id, dieIndex, fromCard, pointerId: e.pointerId, ghost,
+            start: { x: p.x, y: p.y }, pointer: { x: p.x, y: p.y }, moved: false,
+        };
+        this.addChild(ghost);
+        window.addEventListener('pointerup', this.onPointerUp);
+        window.addEventListener('pointercancel', this.onPointerUp);
+        this.showDragOnCards(hero);
+    }
+
+    private moveDrag(e: FederatedPointerEvent): void {
+        const drag = this.drag;
+        if (!drag || e.pointerId !== drag.pointerId) {
+            return;
+        }
+        const p = e.getLocalPosition(this);
+        drag.pointer = { x: p.x, y: p.y };
+        const dx = p.x - drag.start.x;
+        const dy = p.y - drag.start.y;
+        drag.moved ||= Math.hypot(dx, dy) > DRAG_THRESHOLD;
+        const from = this.getCardDesignPos(drag.fromCard);
+        drag.ghost.position.set(from.x + dx, from.y + dy);
+        const hero = getHero(drag.enc, drag.heroId);
+        if (hero) {
+            this.showDragOnCards(hero);
+        }
+    }
+
+    private endDrag(e: PointerEvent): void {
+        const drag = this.drag;
+        if (!drag || e.pointerId !== drag.pointerId) {
+            return;
+        }
+        const target = this.cardAt(drag.pointer);
+        this.cancelDrag();
+        if (e.type === 'pointerup' && drag.moved && target !== null && target !== drag.fromCard) {
+            this.cb.onMoveDie(drag.dieIndex, target);
+            return;
+        }
+        // Dropped elsewhere: the die goes back to its card.
+        this.refresh(drag.enc);
+        if (e.type === 'pointerup' && !drag.moved) {
+            this.cb.onHint('Drag this die to a free card to change your choice.');
+        }
+    }
+
+    /** Drop the drag without changing the plan. */
+    cancelDrag(): void {
+        window.removeEventListener('pointerup', this.onPointerUp);
+        window.removeEventListener('pointercancel', this.onPointerUp);
+        const drag = this.drag;
+        this.drag = null;
+        drag?.ghost.destroy({ children: true });
+    }
+
+    private cardAt(p: { x: number; y: number; }): number | null {
+        for (const i of this.cards.keys()) {
+            if (Math.abs(p.x - cardX(i)) <= CARD_W / 2 && Math.abs(p.y - CARD_Y) <= CARD_H / 2) {
+                return i;
+            }
+        }
+        return null;
+    }
+
+    /** Empty the source card, preview the dragged die on free cards, and mark the one under the pointer. */
+    private showDragOnCards(hero: HeroState): void {
+        const drag = this.drag;
+        if (!drag) {
+            return;
+        }
+        const value = hero.dice[drag.dieIndex];
+        const over = this.cardAt(drag.pointer);
+        for (const [i, card] of this.cards) {
+            if (i === drag.fromCard) {
+                card.setQueuedDie(value, true);
+            } else if (!hero.planned.some((p) => p?.cardIndex === i)) {
+                card.setPreviewValue(value);
+                card.setSelected(i === over);
+            }
+        }
+    }
+
+    override destroy(options?: DestroyOptions): void {
+        this.cancelDrag();
+        super.destroy(options);
+    }
+
     refresh(enc: EncounterState): void {
         const hero = enc.plannerId ? getHero(enc, enc.plannerId) : undefined;
+        if (this.drag && (hero?.id !== this.drag.heroId || hero.planned[this.drag.dieIndex]?.cardIndex !== this.drag.fromCard)) {
+            this.cancelDrag();
+        }
         this.plannerLabel.text = hero
             ? `${hero.name} plans · HP ${hero.hp}/${hero.maxHp}${hero.block ? ` · Block ${hero.block}` : ''}`
             : '';
@@ -124,6 +250,9 @@ export class PlanPanel extends Container {
                 card.setSelected(false);
                 card.setQueuedDie(queuedValue, this.inFlight.has(`${hero.id}:${queuedIdx}`));
                 card.setPreviewValue(previewValue);
+                if (queuedIdx >= 0) {
+                    card.onDieGrab = (e) => this.startDrag(enc, hero, queuedIdx, i, e);
+                }
                 this.cards.set(i, card);
                 this.addChild(card);
             }
@@ -135,6 +264,11 @@ export class PlanPanel extends Container {
             this.chips.addChild(chip);
         });
         this.refreshQueueList(enc, hero);
+        // Rebuilt mid-drag (another die landed): keep the dragged die on top.
+        if (this.drag) {
+            this.addChild(this.drag.ghost);
+            this.showDragOnCards(hero);
+        }
     }
 
     private makeChip(enc: EncounterState, hero: HeroState, i: number, value: number): Container {

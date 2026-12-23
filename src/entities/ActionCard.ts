@@ -1,7 +1,7 @@
 // One hero card: subtle border, title, illustration, range groups (the group
 // the queued or previewed die lands in is highlighted), and a question-mark
 // tooltip with the description. A queued die lies on the illustration.
-import { Container, Graphics, Sprite, Text } from "pixi.js";
+import { Container, Graphics, Sprite, Text, type FederatedPointerEvent } from "pixi.js";
 import { type GameAssets } from "../game/assets";
 import {
     abilityDefs, type Abilities, type CardAbilities, type HeroCard,
@@ -20,6 +20,8 @@ const ART_H = ART_W * (4 / 3);
 const ART_TOP = -CARD_H / 2 + 46;
 /** Centre of the illustration relative to the card: where a queued die lands. */
 export const ART_CENTER_Y = ART_TOP + ART_H / 2;
+/** Radius of a queued die's face. */
+export const QUEUED_DIE_R = 46;
 const RANGES_TOP = ART_TOP + ART_H + 11;
 const RANGE_FONT = 19;
 const RANGE_LINE = 21;
@@ -30,6 +32,8 @@ const ABILITY_ORDER: Abilities[] = ['damage', 'heal', 'treat', 'bleeding', 'weak
 
 export class ActionCard extends Container {
     onPress: (() => void) | null = null;
+    /** Pointer pressed on the queued die: the start of a drag to another card. */
+    onDieGrab: ((e: FederatedPointerEvent) => void) | null = null;
     private frame: Sprite | Graphics;
     private art: Sprite | Graphics;
     private nameText: Text;
@@ -87,6 +91,13 @@ export class ActionCard extends Container {
         this.buildRangeGroups(card.cardAbilities);
 
         this.badge.position.set(0, ART_CENTER_Y);
+        this.badge.eventMode = 'none';
+        this.badge.cursor = 'grab';
+        this.badge.hitArea = { contains: (x: number, y: number) => Math.hypot(x, y) <= QUEUED_DIE_R + 6 } as never;
+        this.badge.on('pointerdown', (e) => {
+            e.stopPropagation();
+            this.onDieGrab?.(e);
+        });
         this.addChild(this.badge);
 
         this.tooltip = this.buildTooltip(card.cardDescription);
@@ -210,8 +221,10 @@ export class ActionCard extends Container {
     setQueuedDie(value: number | null, isInFlight = false): void {
         this.isQueued = value !== null;
         this.badge.removeChildren().forEach((c) => c.destroy({ children: true }));
-        if (value !== null && !isInFlight) {
-            this.badge.addChild(makeDieFace(value, 46, { rimColor: this.accent, glowColor: COLORS.goldBright }));
+        const isShown = value !== null && !isInFlight;
+        this.badge.eventMode = isShown ? 'static' : 'none';
+        if (isShown) {
+            this.badge.addChild(makeDieFace(value, QUEUED_DIE_R, { rimColor: this.accent, glowColor: COLORS.goldBright }));
         }
         this.refreshTint();
     }
