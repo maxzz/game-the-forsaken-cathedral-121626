@@ -23,6 +23,7 @@ export class Fighter extends Container {
     private sprite: AnimatedSprite | null = null;
     private currentAnim = '';
     private weaponTint = 0xffffff;
+    private hurtRun = 0; // latest hurt playback, so an older one cannot cut it short
     onFrame: ((frame: number) => void) | null = null;
 
     constructor(
@@ -82,7 +83,12 @@ export class Fighter extends Container {
         const textures = this.assets.animTextures(this.config.id, anim);
         if (!textures.length) return;
         if (this.currentAnim === anim && this.sprite && this.sprite.loop === loop) {
-            this.sprite.play();
+            if (loop) {
+                this.sprite.play();
+            } else {
+                // A one-shot sheet may be parked on its last frame: replay it.
+                this.sprite.gotoAndPlay(0);
+            }
             return;
         }
         const meta = this.assets.animMeta(this.config.id, anim);
@@ -192,12 +198,16 @@ export class Fighter extends Container {
             this.hurtFlash(1);
             return Promise.resolve();
         }
+        const run = ++this.hurtRun;
         this.setAnim('hurt', false, 1.4);
         const meta = this.assets.animMeta(this.config.id, 'hurt');
         const frames = this.assets.animTextures(this.config.id, 'hurt').length || 16;
         const fps = (meta?.frameRate || 12) * 1.4;
         return new Promise((resolve) => gsap.delayedCall(frames / Math.max(1, fps), () => {
-            this.playIdle();
+            // A newer hit or another animation (death) owns the sprite now.
+            if (run === this.hurtRun && this.currentAnim === 'hurt') {
+                this.playIdle();
+            }
             resolve();
         }));
     }

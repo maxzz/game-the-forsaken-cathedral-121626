@@ -308,6 +308,23 @@ export function resolveNext(enc: EncounterState, rng: Rng): ResolutionEvent | nu
     return resolveBoss(enc, item, rng);
 }
 
+/** True when the hero who just attacked attacks again with the next item, so they can stay at the enemy. */
+export function heroAttacksAgain(enc: EncounterState, ev: ResolutionEvent): boolean {
+    const next = enc.resolution[0];
+    if (enc.phase !== 'resolve' || ev.actor !== 'hero' || ev.mode !== 'attack' || !next) {
+        return false;
+    }
+    if (next.actor !== 'hero' || next.kind !== 'item' || next.heroId !== ev.heroId) {
+        return false;
+    }
+    const hero = getHero(enc, next.heroId!);
+    if (!hero || !hero.alive || hero.hp <= 0) {
+        return false;
+    }
+    const card = handFor(hero.classId)[next.cardIndex!];
+    return !isAugury(card.cardAbilities, next.die) && isOffensive(card.cardAbilities);
+}
+
 function baseEvent(actor: 'hero' | 'boss', die: number, dieIndex: number): ResolutionEvent {
     return {
         actor, mode: 'idle', itemName: '', die, dieIndex,
