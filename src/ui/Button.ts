@@ -1,8 +1,39 @@
 // Plate button with label; gold variant for the primary action of a panel.
-import { Container, Graphics, Sprite, Text } from "pixi.js";
+import gsap from "gsap";
+import { Container, Graphics, Sprite, Text, type DestroyOptions } from "pixi.js";
 import { type GameAssets } from "../game/assets";
 import { COLORS, FONT_BODY } from "../game/theme";
 import { killDeep } from "../game/motion";
+
+/** Scale of a button while it is held down. */
+const PRESSED_SCALE = 0.96;
+
+/**
+ * Shrink the button while it is held and run the action on release. Acting on
+ * pointerdown would often hide the button before the shrink is ever drawn.
+ */
+function addPressFeedback(button: Container, isEnabled: () => boolean, action: () => void): void {
+    const release = () => {
+        if (button.scale.x === 1) return;
+        gsap.to(button.scale, { x: 1, y: 1, duration: 0.12, ease: 'power2.out', overwrite: true });
+    };
+    button.on('pointerdown', () => {
+        if (!isEnabled()) return;
+        gsap.killTweensOf(button.scale);
+        button.scale.set(PRESSED_SCALE);
+    });
+    button.on('pointerup', release);
+    button.on('pointerupoutside', release);
+    button.on('pointerout', release);
+    button.on('pointertap', () => { if (isEnabled()) action(); });
+}
+
+/** Hit area that keeps its full size while the button is shrunk, so edge clicks still register. */
+function setButtonHitArea(button: Container, w: number, h: number): void {
+    button.hitArea = {
+        contains: (x: number, y: number) => Math.abs(x * button.scale.x) <= w / 2 && Math.abs(y * button.scale.y) <= h / 2,
+    } as never;
+}
 
 export class Button extends Container {
     private labelText: Text;
@@ -38,14 +69,8 @@ export class Button extends Container {
         });
         this.labelText.anchor.set(0.5);
         this.addChild(this.labelText);
-        this.hitArea = { contains: (x: number, y: number) => Math.abs(x) <= w / 2 && Math.abs(y) <= h / 2 } as never;
-        this.on('pointerdown', () => {
-            if (this.isDisabled) return;
-            this.scale.set(0.96);
-            this.onPress?.();
-        });
-        this.on('pointerup', () => this.scale.set(1));
-        this.on('pointerupoutside', () => this.scale.set(1));
+        setButtonHitArea(this, w, h);
+        addPressFeedback(this, () => !this.isDisabled, () => this.onPress?.());
         this.on('pointerover', () => { if (!this.isDisabled) this.plate.tint = this.isGold ? 0xffe9a8 : 0xd8c9a8; });
         this.on('pointerout', () => { this.plate.tint = this.isGold ? 0xffd27a : 0xffffff; });
         this.setGold(this.isGold);
@@ -57,7 +82,7 @@ export class Button extends Container {
         this.plate.width = w * 1.35;
         this.plate.height = h * 2.1;
         this.drawGold();
-        this.hitArea = { contains: (x: number, y: number) => Math.abs(x) <= w / 2 && Math.abs(y) <= h / 2 } as never;
+        setButtonHitArea(this, w, h);
     }
 
     private drawGold(): void {
@@ -99,6 +124,11 @@ export class Button extends Container {
     dispose(): void {
         killDeep(this);
     }
+
+    override destroy(options?: DestroyOptions): void {
+        gsap.killTweensOf(this.scale);
+        super.destroy(options);
+    }
 }
 
 /** Small square icon button (mute, chronicle). */
@@ -121,8 +151,8 @@ export class IconButton extends Container {
         });
         this.glyph.anchor.set(0.5);
         this.addChild(this.glyph);
-        this.hitArea = { contains: (x: number, y: number) => Math.abs(x) <= size / 2 && Math.abs(y) <= size / 2 } as never;
-        this.on('pointerdown', () => this.onPress?.());
+        setButtonHitArea(this, size, size);
+        addPressFeedback(this, () => true, () => this.onPress?.());
         this.on('pointerover', () => { bg.tint = 0xffe0a0; });
         this.on('pointerout', () => { bg.tint = 0xffffff; });
     }
@@ -133,5 +163,10 @@ export class IconButton extends Container {
 
     dispose(): void {
         killDeep(this);
+    }
+
+    override destroy(options?: DestroyOptions): void {
+        gsap.killTweensOf(this.scale);
+        super.destroy(options);
     }
 }
