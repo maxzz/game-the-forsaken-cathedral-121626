@@ -1,10 +1,15 @@
 // Dialogue banner: advanced by hand, skippable by the host, shown before results.
 import { Container, Text } from "pixi.js";
-import { Panel } from "../../../ui/Panel";
+import { Panel, PANEL_INSET } from "../../../ui/Panel";
 import { Button } from "../../../ui/Button";
 import { type GameAssets } from "../../../game/assets";
 import { type DialogueLine } from "../../0-config";
 import { COLORS, FONT_BODY } from "../../../game/theme";
+
+const PANEL_W = 1420;
+const PANEL_H = 220;
+const LEFT = -PANEL_W / 2 + PANEL_INSET;
+const BUTTON_Y = PANEL_H / 2 - PANEL_INSET - 24;
 
 export class DialogueOverlay extends Container {
     private speaker: Text;
@@ -17,27 +22,27 @@ export class DialogueOverlay extends Container {
 
     constructor(assets: GameAssets) {
         super();
-        const panel = new Panel(assets, 1420, 196, '');
-        panel.position.set(960, 968);
+        const panel = new Panel(assets, PANEL_W, PANEL_H, '');
+        panel.position.set(960, 1068 - PANEL_H / 2);
         this.addChild(panel);
         this.speaker = new Text({
             text: '',
             style: { fontFamily: FONT_BODY, fontSize: 27, fill: COLORS.goldBright, fontWeight: 'bold' },
         });
-        this.speaker.position.set(-680, -78);
+        this.speaker.position.set(LEFT, -PANEL_H / 2 + 30);
         panel.addChild(this.speaker);
         this.body = new Text({
             text: '',
-            style: { fontFamily: FONT_BODY, fontSize: 29, fill: COLORS.parchment, wordWrap: true, wordWrapWidth: 1340, lineHeight: 38 },
+            style: { fontFamily: FONT_BODY, fontSize: 29, fill: COLORS.parchment, wordWrap: true, wordWrapWidth: PANEL_W - PANEL_INSET * 2, lineHeight: 38 },
         });
-        this.body.position.set(-680, -34);
+        this.body.position.set(LEFT, -PANEL_H / 2 + 68);
         panel.addChild(this.body);
         this.nextBtn = new Button(assets, 'Next ▸', 200, 58, { gold: true, fontSize: 26 });
-        this.nextBtn.position.set(560, 62);
+        this.nextBtn.position.set(-LEFT - 100, BUTTON_Y);
         this.nextBtn.onPress = () => this.advance();
         panel.addChild(this.nextBtn);
         const skip = new Button(assets, 'Skip (host)', 190, 58, { fontSize: 24 });
-        skip.position.set(330, 62);
+        skip.position.set(-LEFT - 325, BUTTON_Y);
         skip.onPress = () => this.finish();
         panel.addChild(skip);
         this.visible = false;

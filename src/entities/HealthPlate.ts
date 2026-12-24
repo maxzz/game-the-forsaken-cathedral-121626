@@ -1,6 +1,7 @@
 // Name + HP bar + block pips floating over a fighter.
 import { Container, Graphics, Text } from "pixi.js";
 import { COLORS, FONT_BODY } from "../game/theme";
+import { fitText } from "../ui/fit-text";
 
 export class HealthPlate extends Container {
     private nameText: Text;
@@ -21,6 +22,8 @@ export class HealthPlate extends Container {
                 stroke: { color: 0x000000, width: 5, alpha: 0.7 },
             },
         });
+        // Heroes stand side by side: a long name must not run into the next one.
+        fitText(this.nameText, w);
         this.nameText.anchor.set(0.5, 1);
         this.nameText.position.set(0, -26);
         this.addChild(this.nameText);

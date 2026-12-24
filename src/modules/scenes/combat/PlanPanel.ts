@@ -5,6 +5,7 @@ import { Container, Text, type DestroyOptions, type FederatedPointerEvent } from
 import { ActionCard, CARD_H, CARD_W, QUEUED_DIE_POS, QUEUED_DIE_R } from "../../../entities/ActionCard";
 import { Button } from "../../../ui/Button";
 import { makeDieFace } from "../../../ui/DieFace";
+import { fitText } from "../../../ui/fit-text";
 import { type GameAssets } from "../../../game/assets";
 import { CLASS_DEFS } from "../../0-config";
 import { type EncounterState, type HeroState } from "../../9-state";
@@ -242,6 +243,7 @@ export class PlanPanel extends Container {
         this.plannerLabel.text = hero
             ? `${hero.name} plans · HP ${hero.hp}/${hero.maxHp}${hero.block ? ` · Block ${hero.block}` : ''}`
             : '';
+        fitText(this.plannerLabel, PLAN_LEFT.w - 40);
         this.chips.removeChildren().forEach((c) => c.destroy());
         // Rebuild action cards for the planner's class.
         for (const [, card] of this.cards) {
