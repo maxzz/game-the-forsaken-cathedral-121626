@@ -2,35 +2,39 @@
 // shown before anyone locks so the party can answer it.
 import { Container, Text } from "pixi.js";
 import { makeDieFace } from "../../../ui/DieFace";
-import { Panel } from "../../../ui/Panel";
+import { Panel, PANEL_INSET } from "../../../ui/Panel";
 import { type GameAssets } from "../../../game/assets";
 import { COLORS, FONT_BODY } from "../../../game/theme";
 import { type EncounterState } from "../../9-state";
 import { getHero } from "../../9-state";
 
+const PANEL_W = 640;
+const PANEL_X = 360;
+const PANEL_TOP = 82;
+const DICE_Y = 72;
+const ROWS_Y = 138;
+
 export class IntentPanel extends Container {
+    private panel: Panel;
     private diceRow = new Container();
     private rowsText: Text;
 
     constructor(assets: GameAssets) {
         super();
-        const panel = new Panel(assets, 640, 252, '');
-        panel.position.set(360, 204);
-        this.addChild(panel);
-        this.diceRow.position.set(66, 56);
-        panel.body.addChild(this.diceRow);
+        this.panel = new Panel(assets, PANEL_W, 252, '');
+        this.addChild(this.panel);
+        this.diceRow.position.set(PANEL_INSET, DICE_Y);
+        this.panel.body.addChild(this.diceRow);
         this.rowsText = new Text({
             text: '',
-            style: { fontFamily: FONT_BODY, fontSize: 24, fill: COLORS.parchment, lineHeight: 32, wordWrap: true, wordWrapWidth: 520 },
+            style: { fontFamily: FONT_BODY, fontSize: 24, fill: COLORS.parchment, lineHeight: 32, wordWrap: true, wordWrapWidth: PANEL_W - PANEL_INSET * 2 },
         });
-        this.rowsText.position.set(66, 118);
-        panel.body.addChild(this.rowsText);
+        this.rowsText.position.set(PANEL_INSET, ROWS_Y);
+        this.panel.body.addChild(this.rowsText);
     }
 
     update(enc: EncounterState, resolvedBossDice: Set<number>): void {
-        // Title via first child panel
-        const panel = this.children[0] as Panel;
-        panel.setTitle(`${enc.boss.def.name} prepares…`);
+        this.panel.setTitle(`${enc.boss.def.name} prepares…`);
         this.diceRow.removeChildren().forEach((c) => c.destroy());
         enc.boss.dice.forEach(
             (v, i) => {
@@ -54,5 +58,9 @@ export class IntentPanel extends Container {
                     ? 'Crystal light gathers in the deep…'
                     : 'The warden broods in the dark…';
         this.rowsText.text = lines.length ? lines.join('\n') : idleText;
+        // The window grows with the number of intentions.
+        const h = Math.ceil(ROWS_Y + this.rowsText.height + PANEL_INSET - 6);
+        this.panel.resize(PANEL_W, h);
+        this.panel.position.set(PANEL_X, PANEL_TOP + h / 2);
     }
 }

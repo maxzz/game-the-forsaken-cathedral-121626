@@ -1,15 +1,35 @@
 // Roster: 1-4 acolytes, names + class picks (no duplicates), host first.
-import { Container, Graphics, Sprite, Text } from "pixi.js";
+import { Container, Graphics, Rectangle, Sprite, Text } from "pixi.js";
 import { Scene } from "./1-0-scene";
 import { Backdrop } from "../../entities/Backdrop";
 import { Button } from "../../ui/Button";
-import { Panel } from "../../ui/Panel";
+import { Panel, PANEL_INSET } from "../../ui/Panel";
 import { TextField } from "../../ui/TextField";
 import { CLASS_DEFS, CLASS_ORDER, type ClassId } from "../0-config";
 import { MAX_PLAYERS, addPlayer, removePlayer, setPlayerClass } from "../session";
 import { beginCampaign } from "../app";
 import { COLORS, FONT_BODY, FONT_TITLE } from "../../game/theme";
 import { killDeep } from "../../game/motion";
+
+// Roster window, in design px. It grows with the number of rows; everything on
+// it is placed from its top-left corner.
+const PANEL_W = 1100;
+const PANEL_X = (1920 - PANEL_W) / 2;
+const PANEL_TOP = 214;
+const ROWS_TOP = 74;
+const ROW_GAP = 10;
+const FOOTER_H = 84;
+const FOOTER_GAP = 18;
+const FIELD_W = 330;
+const FIELD_H = 58;
+
+// A hero to pick: the portrait with its class name below, both inside the ring.
+const CARD_W = 120;
+const CARD_H = 144;
+const CARD_GAP = 12;
+const CARDS_X = 424;
+const PORTRAIT_H = 118;
+const RING_W = 4;
 
 interface Row {
     id: string;
@@ -51,19 +71,11 @@ export class RosterScene extends Scene {
         sub.position.set(960, 182);
         this.addChild(sub);
 
-        this.panel = new Panel(assets, 1100, 640, 'The Roster');
-        this.panel.position.set(960, 540);
+        this.panel = new Panel(assets, PANEL_W, 640, 'The Roster');
         this.addChild(this.panel);
-        // Rows live above the panel frame so sprites are never clipped by its border.
-        this.rowsRoot.position.set(960 - 550, 540 - 320);
-        this.addChild(this.rowsRoot);
-
-        this.addRow();
-        this.addRow();
-        this.layout();
+        this.panel.body.addChild(this.rowsRoot);
 
         this.addBtn = new Button(assets, '+ Add acolyte', 320, 66);
-        this.addBtn.position.set(630, 896);
         this.addBtn.onPress = () => {
             if (this.rows.length >= MAX_PLAYERS) {
                 return;
@@ -72,12 +84,14 @@ export class RosterScene extends Scene {
             this.addRow();
             this.layout();
         };
-        this.addChild(this.addBtn);
+        this.panel.body.addChild(this.addBtn);
 
-        this.beginBtn = new Button(assets, 'BEGIN THE DESCENT', 480, 84, { gold: true, fontSize: 34 });
-        this.beginBtn.position.set(960, 956);
+        this.beginBtn = new Button(assets, 'BEGIN THE DESCENT', 480, FOOTER_H, { gold: true, fontSize: 34 });
         this.beginBtn.onPress = () => this.begin();
-        this.addChild(this.beginBtn);
+        this.panel.body.addChild(this.beginBtn);
+
+        this.addRow();
+        this.addRow();
         this.ctx.setPrimary(() => this.begin());
         this.syncSession();
     }
@@ -95,13 +109,11 @@ export class RosterScene extends Scene {
         const classId = this.nextClass();
         const root = new Container();
         this.rowsRoot.addChild(root);
-        const rowIdx = this.rows.length;
 
         const nameText = new Text({
             text: '',
             style: { fontFamily: FONT_BODY, fontSize: 24, fill: COLORS.goldBright, fontWeight: 'bold' },
         });
-        nameText.position.set(36, 18 + rowIdx * 124);
         root.addChild(nameText);
 
         const field = new TextField(this.ctx.viewport, DEFAULT_NAMES[classId]);
@@ -115,26 +127,28 @@ export class RosterScene extends Scene {
             const cardRoot = new Container();
             const tex = this.ctx.assets.tex(`still_${cid}`);
             const spr = new Sprite(tex);
-            spr.anchor.set(0.5, 0.88);
-            spr.height = 124;
+            spr.anchor.set(0.5, 0);
+            spr.position.set(CARD_W / 2, 2);
+            spr.height = PORTRAIT_H;
             if (tex) {
-                spr.width = 124 * (tex.width / tex.height);
+                spr.width = PORTRAIT_H * (tex.width / tex.height);
             }
             cardRoot.addChild(spr);
+            // The stroke stays inside the card, so rings of neighbours never touch.
             const ring = new Graphics();
-            ring.roundRect(-58, -122, 116, 150, 12);
-            ring.stroke({ color: def.rimColor, width: 4, alpha: 1 });
+            ring.roundRect(RING_W / 2, RING_W / 2, CARD_W - RING_W, CARD_H - RING_W, 12);
+            ring.stroke({ color: def.rimColor, width: RING_W, alpha: 1 });
             cardRoot.addChild(ring);
             const label = new Text({
                 text: def.name,
                 style: { fontFamily: FONT_BODY, fontSize: 19, fill: COLORS.parchment, fontWeight: 'bold' },
             });
-            label.anchor.set(0.5, 0);
-            label.position.set(0, 20);
+            label.anchor.set(0.5, 1);
+            label.position.set(CARD_W / 2, CARD_H - 8);
             cardRoot.addChild(label);
             cardRoot.eventMode = 'static';
             cardRoot.cursor = 'pointer';
-            cardRoot.hitArea = { contains: (x: number, y: number) => Math.abs(x) <= 58 && Math.abs(y) <= 122 } as never;
+            cardRoot.hitArea = new Rectangle(0, 0, CARD_W, CARD_H);
             cardRoot.on('pointerdown', () => this.pickClass(id, cid));
             cards.set(cid, { root: cardRoot, ring });
             root.addChild(cardRoot);
@@ -186,32 +200,35 @@ export class RosterScene extends Scene {
     }
 
     private layout(): void {
+        const rowY = (i: number) => ROWS_TOP + i * (CARD_H + ROW_GAP);
         this.rows.forEach(
             (row, i) => {
-                const y = 118 + i * 150; // body-local (panel body is top-left origin)
-                row.root.position.set(0, 0);
+                const y = rowY(i);
+                const fieldY = y + (CARD_H - FIELD_H) / 2;
                 row.nameText.text = i === 0 ? 'HOST' : '';
-                row.nameText.position.set(36, y - 30);
-                // Name field (DOM): panel centre (960,540), body offset (-550,-320) => design coords:
-                const designX = 960 - 550 + 30;
-                const designY = 540 - 320 + y - 26;
-                row.field.place(designX, designY, 330, 58);
+                row.nameText.position.set(PANEL_INSET + 4, fieldY - 32);
+                // The name field is a DOM element, placed in design coordinates.
+                row.field.place(PANEL_X + PANEL_INSET, PANEL_TOP + fieldY, FIELD_W, FIELD_H);
                 CLASS_ORDER.forEach(
                     (cid, ci) => {
                         const card = row.cards.get(cid)!;
-                        card.root.position.set(512 + ci * 128, y + 34);
+                        card.root.position.set(CARDS_X + ci * (CARD_W + CARD_GAP), y);
                         card.ring.visible = row.classId === cid;
                     }
                 );
                 const remove = (row as Row & { removeBtn: Button; }).removeBtn;
                 remove.visible = this.rows.length > 1;
-                remove.position.set(1036, y + 10);
+                remove.position.set(PANEL_W - PANEL_INSET - 34, y + CARD_H / 2);
             }
         );
-        if (this.addBtn) {
-            this.addBtn.visible = this.rows.length < MAX_PLAYERS;
-            this.addBtn.alpha = this.addBtn.visible ? 1 : 0;
-        }
+        const footerY = rowY(this.rows.length) - ROW_GAP + FOOTER_GAP + FOOTER_H / 2;
+        this.addBtn.visible = this.rows.length < MAX_PLAYERS;
+        this.addBtn.position.set(PANEL_INSET + 178, footerY);
+        this.beginBtn.position.set(this.addBtn.visible ? PANEL_W - PANEL_INSET - 240 : PANEL_W / 2, footerY);
+
+        const h = footerY + FOOTER_H / 2 + PANEL_INSET - 6;
+        this.panel.resize(PANEL_W, h);
+        this.panel.position.set(PANEL_X + PANEL_W / 2, PANEL_TOP + h / 2);
     }
 
     private syncSession(): void {

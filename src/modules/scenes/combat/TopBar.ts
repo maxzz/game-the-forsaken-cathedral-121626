@@ -25,15 +25,15 @@ export class TopBar extends Container {
             text: '',
             style: { fontFamily: FONT_BODY, fontSize: 30, fill: COLORS.parchment, fontWeight: 'bold' },
         });
-        this.titleText.position.set(28, 20);
+        this.titleText.position.set(28, 5);
         this.addChild(this.titleText);
 
         this.roundText = new Text({
             text: '',
-            style: { fontFamily: FONT_BODY, fontSize: 26, fill: COLORS.goldBright, fontWeight: 'bold' },
+            style: { fontFamily: FONT_BODY, fontSize: 24, fill: COLORS.goldBright, fontWeight: 'bold' },
         });
         this.roundText.anchor.set(0, 0);
-        this.roundText.position.set(28, 52);
+        this.roundText.position.set(28, 39);
         this.addChild(this.roundText);
 
         this.bossName = new Text({

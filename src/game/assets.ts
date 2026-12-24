@@ -60,7 +60,7 @@ export async function loadGameAssets(onProgress?: (p: number) => void): Promise<
         { alias: 'chest', src: '/assets/props/chest.webp' },
         { alias: 'foreground_frame', src: '/assets/props/foreground_frame.webp' },
         { alias: 'gold_pile', src: '/assets/props/gold_pile.webp' },
-        { alias: 'panel_frame', src: '/assets/ui/panel_frame.webp' },
+        { alias: 'window_frame', src: '/assets/ui/window_frame.webp' },
         { alias: 'button_plate', src: '/assets/ui/button_plate.webp' },
         { alias: 'card_frame', src: '/assets/ui/card_frame.webp' },
     ];

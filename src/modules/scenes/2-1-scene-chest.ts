@@ -52,7 +52,7 @@ export class ChestScene extends Scene {
                 gsap.to(f.position, { x, duration: 1.1, delay: i * 0.18, ease: 'power2.out' });
                 f.playWalk();
                 gsap.delayedCall(1.15 + i * 0.18, () => f.playIdle());
-                const plate = new HealthPlate(h.name, 220);
+                const plate = new HealthPlate(h.name, 154);
                 plate.position.set(x, groundY - f.displayHeight - 30);
                 this.addChild(plate);
             }
@@ -98,15 +98,12 @@ export class ChestScene extends Scene {
             style: { fontFamily: FONT_BODY, fontSize: 32, fill: COLORS.parchment, fontWeight: 'bold' },
         });
         label.anchor.set(0.5, 0);
-        label.position.set(960, 884);
-        // Label is added after the option buttons below so their tall plates
-        // cannot draw over it.
+        label.position.set(960, 864);
         const options = chestOptions(campaign, hero.id);
         options.forEach(
             (opt, i) => {
-                const btn = new Button(assets, `${opt.name} — ${opt.desc}`, 760, 64, { fontSize: 26 });
-                btn.position.set(960, 936 + i * 46 - 46);
-                btn.position.y = 928 + i * 52;
+                const btn = new Button(assets, `${opt.name} — ${opt.desc}`, 820, 48, { fontSize: 24 });
+                btn.position.set(960, 934 + i * 58);
                 btn.onPress = () => {
                     audio.playSfx('chest', 0.85);
                     void this.chest.open(this.fxLayer).then(() => {
