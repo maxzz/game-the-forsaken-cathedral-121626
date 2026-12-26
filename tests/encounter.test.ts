@@ -6,11 +6,12 @@ import {
     movePlannedDie, planDie, resolveNext, rollRound,
 } from "../src/modules/encounter";
 import { abilitiesFor, rangesOf } from "../src/modules/8-effects";
-import { combatCardById, combatCardDefs, type CardAbilities } from "../src/entities/8-cards-definitions";
+import { type AbilityTable } from "../src/entities/8-actions-definitions";
+import { combatCardById, combatCardDefs } from "../src/entities/8-cards-definitions";
 import { createSession, addPlayer, removePlayer, hostId } from "../src/modules/session";
 import { type EncounterState } from "../src/modules/9-state";
 
-// Hero card indices (knight hand): 0 Strike, 1 Heal, 2 Heal Strike, 3 Treat, 4 Special Strike.
+// Hero action indices (knight): 0 Strike, 1 Heal, 2 Heal Strike, 3 Treat, 4 Special Strike.
 
 function makeEncounter(players: { id: string; name: string; classId: 'knight' | 'battle_mage' | 'duelist' | 'cleric'; }[]) {
     return createEncounterWithBoss(SCENES[0], BOSS_DEFS.boss_cave, players);
@@ -43,10 +44,10 @@ describe('session roster', () => {
     });
 });
 
-describe('card abilities', () => {
+describe('action abilities', () => {
     it('maps die values to the range their key bounds', () => {
         // Witch Strike: {12: damage 7}, {5: damage 3}. Six lies in the 12..5 range, so it gets 7.
-        const witchStrike: CardAbilities = { 12: { damage: 7 }, 5: { damage: 3 } };
+        const witchStrike: AbilityTable = { 12: { damage: 7 }, 5: { damage: 3 } };
         expect(abilitiesFor(witchStrike, 12).damage).toBe(7);
         expect(abilitiesFor(witchStrike, 6).damage).toBe(7);
         expect(abilitiesFor(witchStrike, 5).damage).toBe(3);
@@ -55,7 +56,7 @@ describe('card abilities', () => {
     });
 
     it('splits a three-level table into contiguous ranges', () => {
-        const knightStrike: CardAbilities = { 12: { damage: 7 }, 7: { damage: 5 }, 5: { damage: 3 } };
+        const knightStrike: AbilityTable = { 12: { damage: 7 }, 7: { damage: 5 }, 5: { damage: 3 } };
         expect(rangesOf(knightStrike).map((r) => [r.lo, r.hi, r.values.damage])).toEqual([
             [1, 5, 3],
             [6, 7, 5],
@@ -64,7 +65,7 @@ describe('card abilities', () => {
     });
 
     it('lets a lone key of 12 cover the whole die', () => {
-        const special: CardAbilities = { 12: { damage: 7 } };
+        const special: AbilityTable = { 12: { damage: 7 } };
         expect(abilitiesFor(special, 1).damage).toBe(7);
         expect(abilitiesFor(special, 12).damage).toBe(7);
     });
@@ -107,7 +108,7 @@ describe('round flow', () => {
         expect(enc.heroes[0].dice).toHaveLength(2);
         expect(enc.boss.dice).toHaveLength(1);
         expect(enc.boss.prepared).toHaveLength(1);
-        expect(enc.boss.prepared[0].kind).toBe('item');
+        expect(enc.boss.prepared[0].kind).toBe('action');
         expect(enc.combatCards[0].die).toBeGreaterThanOrEqual(1);
         expect(enc.combatCards[0].die).toBeLessThanOrEqual(12);
 
@@ -115,7 +116,7 @@ describe('round flow', () => {
         enc.heroes[0].planned = [null, null];
         enc.boss.block = 0;
         expect(planDie(enc, 'h1', 0, 0)).toBeNull();
-        // Each card takes one die.
+        // Each action takes one die.
         expect(planDie(enc, 'h1', 1, 0)).toContain('already has a die');
         expect(planDie(enc, 'h1', 1, 1)).toBeNull();
         expect(lockQueue(enc, 'h1')).toBeNull();
@@ -131,7 +132,7 @@ describe('round flow', () => {
         expect(e2.mode).toBe('support');
     });
 
-    it('moves a queued die to a free card and rejects an occupied one', () => {
+    it('moves a queued die to a free action and rejects an occupied one', () => {
         const enc = makeEncounter([{ id: 'h1', name: 'A', classId: 'knight' }]);
         finishIntro(enc);
         rollRound(enc, seededRng(42));
@@ -141,12 +142,12 @@ describe('round flow', () => {
         planDie(enc, 'h1', 0, 0);
         planDie(enc, 'h1', 1, 1);
         expect(movePlannedDie(enc, 'h1', 0, 1)).toContain('already has a die');
-        expect(enc.heroes[0].planned[0]?.cardIndex).toBe(0);
+        expect(enc.heroes[0].planned[0]?.actionIndex).toBe(0);
         expect(movePlannedDie(enc, 'h1', 0, 2)).toBeNull();
         expect(lockQueue(enc, 'h1')).toBeNull();
         expect(enc.heroes[0].queue).toEqual([
-            { dieIndex: 0, cardIndex: 2, die: 11 },
-            { dieIndex: 1, cardIndex: 1, die: 3 },
+            { dieIndex: 0, actionIndex: 2, die: 11 },
+            { dieIndex: 1, actionIndex: 1, die: 3 },
         ]);
         expect(movePlannedDie(enc, 'h1', 0, 3)).not.toBeNull();
     });
@@ -220,8 +221,8 @@ describe('round flow', () => {
         ]);
         finishIntro(enc);
         rollRound(enc, seededRng(99));
-        // Boss has one damaging item, marked at h2.
-        enc.boss.prepared = [{ dieIndex: 0, die: 6, kind: 'item', itemIndex: 0, targetHeroId: 'h2', label: 'Crush' }];
+        // Boss has one damaging action, marked at h2.
+        enc.boss.prepared = [{ dieIndex: 0, die: 6, kind: 'action', actionIndex: 0, targetHeroId: 'h2', label: 'Crush' }];
         enc.heroes[1].dice = [6, 6];
         enc.heroes[1].planned = [null, null];
         enc.heroes[0].dice = [6, 6];
@@ -238,7 +239,7 @@ describe('round flow', () => {
         enc.heroes[1].alive = false;
         const rng = seededRng(5);
         const fallen = resolveNext(enc, rng)!;
-        expect(fallen.mode).toBe('idle'); // fallen actor's card does nothing
+        expect(fallen.mode).toBe('idle'); // fallen actor's action does nothing
         let bossAttackSeen = false;
         for (let i = 0; i < 12 && enc.phase === 'resolve'; i++) {
             const ev = resolveNext(enc, rng);

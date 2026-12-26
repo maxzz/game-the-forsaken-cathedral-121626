@@ -1,6 +1,6 @@
 // Bridges the three.js dice world into the Pixi stage as a textured sprite.
 // The canvas covers VIEW_RECT, an area larger than the tray, so the tray can
-// move and dice can fly out over the cards without being clipped.
+// move and dice can fly out over the actions without being clipped.
 import { Container, Sprite, Texture, CanvasSource } from "pixi.js";
 import gsap from "gsap";
 import { type Vector3 } from "three";
@@ -13,7 +13,7 @@ export interface TrayRect { x: number; y: number; w: number; h: number; }
 export const TRAY_RECT: TrayRect = { x: 470, y: 548, w: 980, h: 312 };
 /** The same frame (same aspect) once the throw is over: tray in the bottom-left corner. */
 export const TRAY_CORNER_RECT: TrayRect = { x: -396, y: 794, w: 1300, h: 1300 * (312 / 980) };
-/** Design-space area the canvas covers: both tray positions and the cards. */
+/** Design-space area the canvas covers: both tray positions and the actions. */
 const VIEW_RECT: TrayRect = { x: 0, y: 540, w: 1660, h: 540 };
 const SS = 1.5; // supersample for crisp dice on hidpi
 

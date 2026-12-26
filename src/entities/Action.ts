@@ -1,28 +1,28 @@
-// One hero card: subtle border, title, illustration, range groups (the group
+// One hero action: subtle border, title, illustration, range groups (the group
 // the queued or previewed die lands in is highlighted), and a question-mark
 // tooltip with the description. A queued die sits in the illustration's top-left corner.
 import { Container, Graphics, Sprite, Text, type FederatedPointerEvent } from "pixi.js";
 import { type GameAssets } from "../game/assets";
 import {
-    abilityDefs, type Abilities, type CardAbilities, type HeroCard,
-} from "./8-cards-definitions";
+    abilityDefs, type Abilities, type AbilityTable, type HeroAction,
+} from "./8-actions-definitions";
 import { rangeIndexFor, rangesOf } from "../modules/8-effects";
 import { COLORS, FONT_BODY } from "../game/theme";
 import { makeDieFace } from "../ui/DieFace";
 import { killDeep } from "../game/motion";
 
-export const CARD_W = 216;
-export const CARD_H = 472;
+export const ACTION_W = 216;
+export const ACTION_H = 472;
 
 // The illustrations are 3:4, so the art box keeps that ratio.
 const ART_W = 196;
 const ART_H = ART_W * (4 / 3);
-const ART_TOP = -CARD_H / 2 + 46;
+const ART_TOP = -ACTION_H / 2 + 46;
 const ART_CENTER_Y = ART_TOP + ART_H / 2;
 /** Radius of a queued die's face. */
 export const QUEUED_DIE_R = 32;
 const QUEUED_DIE_INSET = 8;
-/** Where a queued die sits relative to the card: the top-left corner of the illustration. */
+/** Where a queued die sits relative to the action: the top-left corner of the illustration. */
 export const QUEUED_DIE_POS = {
     x: -ART_W / 2 + QUEUED_DIE_INSET + QUEUED_DIE_R,
     y: ART_TOP + QUEUED_DIE_INSET + QUEUED_DIE_R,
@@ -35,9 +35,9 @@ const RANGE_VALUE_X = 60;
 
 const ABILITY_ORDER: Abilities[] = ['damage', 'heal', 'treat', 'bleeding', 'weaken', 'augury'];
 
-export class ActionCard extends Container {
+export class Action extends Container {
     onPress: (() => void) | null = null;
-    /** Pointer pressed on the queued die: the start of a drag to another card. */
+    /** Pointer pressed on the queued die: the start of a drag to another action. */
     onDieGrab: ((e: FederatedPointerEvent) => void) | null = null;
     private frame: Sprite | Graphics;
     private art: Sprite | Graphics;
@@ -52,19 +52,19 @@ export class ActionCard extends Container {
     private isDisabled = false;
     private previewValue: number | null = null;
 
-    constructor(assets: GameAssets, readonly card: HeroCard, readonly index: number, private accent: number) {
+    constructor(assets: GameAssets, readonly action: HeroAction, readonly index: number, private accent: number) {
         super();
         this.eventMode = 'static';
         this.cursor = 'pointer';
 
         const g = new Graphics();
-        g.roundRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, 10);
+        g.roundRect(-ACTION_W / 2, -ACTION_H / 2, ACTION_W, ACTION_H, 10);
         g.fill({ color: 0x1a120c, alpha: 0.92 });
         g.stroke({ color: 0xd8c49a, width: 1.5, alpha: 0.72 });
         this.frame = g;
         this.addChild(this.frame);
 
-        const artTex = assets.tex(card.cardImage);
+        const artTex = assets.tex(action.actionImage);
         if (artTex) {
             const sprite = new Sprite(artTex);
             sprite.anchor.set(0.5);
@@ -81,19 +81,19 @@ export class ActionCard extends Container {
         this.addChild(this.art);
 
         this.nameText = new Text({
-            text: card.cardName,
+            text: action.actionName,
             style: {
                 fontFamily: FONT_BODY, fontSize: 25, fill: COLORS.parchment, fontWeight: 'bold',
                 align: 'center',
             },
         });
         this.nameText.anchor.set(0.5, 0);
-        this.nameText.position.set(0, -CARD_H / 2 + 10);
+        this.nameText.position.set(0, -ACTION_H / 2 + 10);
         this.addChild(this.nameText);
 
-        this.rangeRows.position.set(-CARD_W / 2 + 14, RANGES_TOP);
+        this.rangeRows.position.set(-ACTION_W / 2 + 14, RANGES_TOP);
         this.addChild(this.rangeRows);
-        this.buildRangeGroups(card.cardAbilities);
+        this.buildRangeGroups(action.actionAbilities);
 
         this.badge.position.set(QUEUED_DIE_POS.x, QUEUED_DIE_POS.y);
         this.badge.eventMode = 'none';
@@ -105,14 +105,14 @@ export class ActionCard extends Container {
         });
         this.addChild(this.badge);
 
-        this.tooltip = this.buildTooltip(card.cardDescription);
+        this.tooltip = this.buildTooltip(action.actionDescription);
         this.tooltip.visible = false;
 
         this.helpIcon = this.buildHelpIcon();
         this.addChild(this.helpIcon);
         this.addChild(this.tooltip);
 
-        this.hitArea = { contains: (x: number, y: number) => Math.abs(x) <= CARD_W / 2 && Math.abs(y) <= CARD_H / 2 } as never;
+        this.hitArea = { contains: (x: number, y: number) => Math.abs(x) <= ACTION_W / 2 && Math.abs(y) <= ACTION_H / 2 } as never;
         this.on('pointerdown', () => {
             if (this.isDisabled) return;
             this.onPress?.();
@@ -124,11 +124,11 @@ export class ActionCard extends Container {
     }
 
     /** One group per die range: the range on the left, its abilities stacked beside it. */
-    private buildRangeGroups(cardAbilities: CardAbilities): void {
+    private buildRangeGroups(actionAbilities: AbilityTable): void {
         this.rangeRows.removeChildren().forEach((c) => c.destroy());
         this.rangeGroups = [];
         let y = 0;
-        rangesOf(cardAbilities).forEach((range, index) => {
+        rangesOf(actionAbilities).forEach((range, index) => {
             const root = new Container();
             root.position.set(0, y);
             const heading = new Text({
@@ -190,7 +190,7 @@ export class ActionCard extends Container {
         bg.fill({ color: 0x140e08, alpha: 0.96 });
         bg.stroke({ color: COLORS.gold, width: 2 });
         wrap.addChild(bg, text);
-        wrap.position.set(-width / 2, -CARD_H / 2 - text.height - 26);
+        wrap.position.set(-width / 2, -ACTION_H / 2 - text.height - 26);
         return wrap;
     }
 
@@ -207,7 +207,7 @@ export class ActionCard extends Container {
                 group.root.alpha = 1;
                 continue;
             }
-            const active = rangeIndexFor(this.card.cardAbilities, this.previewValue) === group.index;
+            const active = rangeIndexFor(this.action.actionAbilities, this.previewValue) === group.index;
             group.root.alpha = active ? 1 : 0.4;
         }
     }

@@ -1,6 +1,6 @@
 // Stand-in numbers and content catalog. Everything tunable lives here:
 // per-class stats, per-boss tiers, scene order, dialogue.
-// Hero actions are cards: see src/entities/8-cards-definitions.ts.
+// Hero actions: see src/entities/8-actions-definitions.ts.
 
 export type ClassId = 'knight' | 'battle_mage' | 'duelist' | 'cleric';
 

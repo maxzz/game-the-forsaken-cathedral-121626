@@ -24,7 +24,7 @@ export interface HeroState {
 
 export interface QueuedDie {
     dieIndex: number;
-    cardIndex: number; // index into the hero's hand (heroCardDefs for its hero type)
+    actionIndex: number; // index into the hero's actions (heroActionDefs for its hero type)
 }
 
 export interface QueueEntry extends QueuedDie {
@@ -36,9 +36,9 @@ export interface QueueEntry extends QueuedDie {
 export interface BossPreparedAction {
     dieIndex: number;
     die: number;
-    kind: 'item';
-    itemIndex: number | null; // index into bossItemDefs[bossId]
-    targetHeroId: string | null; // hero hit by the item's offensive effects; null otherwise
+    kind: 'action';
+    actionIndex: number | null; // index into bossActionDefs[bossId]
+    targetHeroId: string | null; // hero hit by the action's offensive effects; null otherwise
     label: string;
 }
 
@@ -67,10 +67,10 @@ export type Outcome = 'victory' | 'defeat' | null;
 export interface ResolutionItem {
     actor: 'hero' | 'boss';
     heroId?: string;
-    kind: 'item' | 'combat';
+    kind: 'action' | 'combat';
     dieIndex: number;
     die: number;
-    cardIndex?: number; // hero item
+    actionIndex?: number; // hero action
     bossActionIndex?: number; // boss prepared action
     cardId?: string; // combat card (enemy-dealt, revealed at confirm)
 }
