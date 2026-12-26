@@ -2,7 +2,8 @@
 import { Container, Graphics } from "pixi.js";
 import { COLORS } from "../../../game/theme";
 import { RollPanel } from "./RollPanel";
-import { PLAN_LEFT, PLAN_RIGHT, PlanPanel, type PlanCallbacks } from "./PlanPanel";
+import { Panel } from "../../../ui/Panel";
+import { PLAN_RIGHT, PLAN_TOP, PlanPanel, type PlanCallbacks } from "./PlanPanel";
 import { ConfirmPanel } from "./ConfirmPanel";
 import { ResolvePanel } from "./ResolvePanel";
 import { type GameAssets } from "../../../game/assets";
@@ -18,6 +19,8 @@ export interface DockCallbacks extends PlanCallbacks {
 export class Dock extends Container {
     private backing = new Graphics();
     private backingIsPlan: boolean | null = null;
+    /** Framed window behind the planner's name, dice, and board. */
+    private planWindow: Panel;
     readonly rollPanel: RollPanel;
     readonly planPanel: PlanPanel;
     readonly confirmPanel: ConfirmPanel;
@@ -25,7 +28,9 @@ export class Dock extends Container {
 
     constructor(assets: GameAssets, cb: DockCallbacks) {
         super();
-        this.addChild(this.backing);
+        this.planWindow = new Panel(assets, PLAN_TOP.w, PLAN_TOP.h);
+        this.planWindow.position.set(PLAN_TOP.x + PLAN_TOP.w / 2, PLAN_TOP.y + PLAN_TOP.h / 2);
+        this.addChild(this.backing, this.planWindow);
         this.drawBacking(false);
         this.rollPanel = new RollPanel(assets);
         this.rollPanel.rollBtn.onPress = () => cb.onRoll();
@@ -47,8 +52,9 @@ export class Dock extends Container {
             return;
         }
         this.backingIsPlan = isPlan;
-        // Planning has taller side columns; its actions bring their own background.
-        const areas = isPlan ? [PLAN_LEFT, PLAN_RIGHT] : [{ x: 14, y: 848, w: 1892, h: 220 }];
+        this.planWindow.visible = isPlan;
+        // Planning only backs the queue here; its window and actions bring their own background.
+        const areas = isPlan ? [PLAN_RIGHT] : [{ x: 14, y: 848, w: 1892, h: 220 }];
         const g = this.backing;
         g.clear();
         for (const { x, y, w, h } of areas) {

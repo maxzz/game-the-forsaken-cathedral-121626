@@ -14,13 +14,18 @@ const TRAY_ASPECT = 312 / 980;
 
 /** Where the tray camera's frame sits while dice are thrown. The tray fills only its middle. */
 export const TRAY_RECT: TrayRect = { x: 470, y: 548, w: 980, h: 312 };
-/** The same frame (same aspect) once the throw is over: a smaller board under the planner's dice. */
-const PLAN_TRAY_W = 420;
+/**
+ * The same frame (same aspect) once the throw is over: a smaller board under the planner's dice.
+ * The visible board is about a third of the frame's width, so the frame is wider than the window around it.
+ */
+const PLAN_TRAY_W = 880;
+const PLAN_TRAY_H = PLAN_TRAY_W * TRAY_ASPECT;
+const PLAN_TRAY_CENTER = { x: 960, y: 354 };
 export const TRAY_PLAN_RECT: TrayRect = {
-    x: 960 - PLAN_TRAY_W / 2,
-    y: 228,
+    x: PLAN_TRAY_CENTER.x - PLAN_TRAY_W / 2,
+    y: PLAN_TRAY_CENTER.y - PLAN_TRAY_H / 2,
     w: PLAN_TRAY_W,
-    h: PLAN_TRAY_W * TRAY_ASPECT,
+    h: PLAN_TRAY_H,
 };
 /** Design-space area the canvas covers: the throw, the planning board, and the actions. */
 const VIEW_RECT: TrayRect = { x: 0, y: 0, w: DESIGN_W, h: DESIGN_H };
