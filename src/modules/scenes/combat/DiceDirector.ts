@@ -4,7 +4,7 @@
 import { Container, Graphics, type FederatedPointerEvent } from "pixi.js";
 import * as THREE from "three";
 import { simulateThrow, type DieThrowSpec } from "../../../dice/throw-simulation";
-import { DiceLayer, TRAY_CORNER_RECT, TRAY_RECT } from "../../../dice/dice-layer";
+import { DiceLayer, TRAY_PLAN_RECT, TRAY_RECT } from "../../../dice/dice-layer";
 import { type AudioDirector } from "../../../game/audio";
 import { REDUCED } from "../../../game/motion";
 import { CLASS_DEFS } from "../../0-config";
@@ -12,8 +12,8 @@ import { type EncounterState } from "../../9-state";
 
 interface DieMap { heroId: string | null; dieIndex: number; }
 
-/** Size of a queued die relative to one lying in the corner tray, matching its face on the action. */
-const ACTION_DIE_SCALE = 1.7;
+/** Size of a queued die relative to one lying on the planning board, matching its face on the action. */
+const ACTION_DIE_SCALE = 1.7 * (1300 / TRAY_PLAN_RECT.w);
 const ZONE_RADIUS = 28;
 
 export class DiceDirector {
@@ -79,9 +79,9 @@ export class DiceDirector {
         this.layer.setTrayRect(TRAY_RECT);
     }
 
-    /** After the throw: slide the tray to the bottom-left corner and make its dice clickable. */
-    async trayToCorner(enc: EncounterState): Promise<void> {
-        await this.layer.slideTrayTo(TRAY_CORNER_RECT);
+    /** After the throw: slide and scale the tray under the planner's dice, then make those dice clickable. */
+    async trayToPlan(enc: EncounterState): Promise<void> {
+        await this.layer.slideTrayTo(TRAY_PLAN_RECT);
         this.buildZones(enc);
     }
 

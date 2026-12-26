@@ -307,7 +307,7 @@ export class CombatScene extends Scene {
                 const seed = Math.floor(Math.random() * 1e9);
                 await this.director.throwRound(enc, seed);
                 this.raiseTray();
-                await this.director.trayToCorner(enc);
+                await this.director.trayToPlan(enc);
             }
         } catch (err) {
             console.error('Dice throw failed', err);
