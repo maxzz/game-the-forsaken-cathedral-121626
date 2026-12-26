@@ -582,12 +582,7 @@ export class CombatScene extends Scene {
 
         // Deaths land now.
         if (ev.targetDied && target) {
-            if (ev.targetId === 'boss') {
-                await target.playDeathSheet();
-            }
-            else {
-                await target.fallDown();
-            }
+            await target.playDeathSheet();
         }
 
         // Return home unless the attacker just fell.
