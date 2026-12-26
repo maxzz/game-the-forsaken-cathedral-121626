@@ -6,15 +6,24 @@ import gsap from "gsap";
 import { type Vector3 } from "three";
 import { DiceWorld } from "./dice-world";
 import { REDUCED } from "../game/motion";
+import { DESIGN_H, DESIGN_W } from "../game/theme";
 
 export interface TrayRect { x: number; y: number; w: number; h: number; }
 
+const TRAY_ASPECT = 312 / 980;
+
 /** Where the tray camera's frame sits while dice are thrown. The tray fills only its middle. */
 export const TRAY_RECT: TrayRect = { x: 470, y: 548, w: 980, h: 312 };
-/** The same frame (same aspect) once the throw is over: tray in the bottom-left corner. */
-export const TRAY_CORNER_RECT: TrayRect = { x: -396, y: 794, w: 1300, h: 1300 * (312 / 980) };
-/** Design-space area the canvas covers: both tray positions and the actions. */
-const VIEW_RECT: TrayRect = { x: 0, y: 540, w: 1660, h: 540 };
+/** The same frame (same aspect) once the throw is over: a smaller board under the planner's dice. */
+const PLAN_TRAY_W = 420;
+export const TRAY_PLAN_RECT: TrayRect = {
+    x: 960 - PLAN_TRAY_W / 2,
+    y: 228,
+    w: PLAN_TRAY_W,
+    h: PLAN_TRAY_W * TRAY_ASPECT,
+};
+/** Design-space area the canvas covers: the throw, the planning board, and the actions. */
+const VIEW_RECT: TrayRect = { x: 0, y: 0, w: DESIGN_W, h: DESIGN_H };
 const SS = 1.5; // supersample for crisp dice on hidpi
 
 //---------------------------------------------------------------------------

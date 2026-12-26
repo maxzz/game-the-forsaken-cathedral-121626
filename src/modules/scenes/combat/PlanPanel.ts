@@ -11,6 +11,7 @@ import { CLASS_DEFS } from "../../0-config";
 import { type EncounterState, type HeroState } from "../../9-state";
 import { getHero } from "../../9-state";
 import { actionsFor } from "../../encounter";
+import { statusName } from "../../8-statuses";
 import { COLORS, FONT_BODY } from "../../../game/theme";
 import { killDeep } from "../../../game/motion";
 
@@ -24,13 +25,18 @@ export interface PlanCallbacks {
     onHint(msg: string): void;
 }
 
-// Left column: planner and dice above the tray. Right column: the queue.
-export const PLAN_LEFT = { x: 14, y: 760, w: 480, h: 308 };
+// Top-center: planner name, status, and dice above the scaled board. Right column: the queue.
+export const PLAN_LEFT = { x: 740, y: 86, w: 440, h: 318 };
 export const PLAN_RIGHT = { x: 1642, y: 760, w: 264, h: 308 };
 
 const CHIP_R = 34;
-const CHIP_Y = 868;
-const chipX = (i: number) => 76 + i * 92;
+const CHIP_Y = 168;
+const CHIP_GAP = 100;
+const chipX = (i: number, count: number) => {
+    const cx = PLAN_LEFT.x + PLAN_LEFT.w / 2;
+    const start = cx - ((Math.max(count, 1) - 1) * CHIP_GAP) / 2;
+    return start + i * CHIP_GAP;
+};
 const ACTION_Y = 1068 - ACTION_H / 2;
 const actionX = (i: number) => 508 + ACTION_W / 2 + i * (ACTION_W + 10);
 const QUEUE_X = PLAN_RIGHT.x + 16;
@@ -66,8 +72,10 @@ export class PlanPanel extends Container {
     private chips = new Container();
     private queueList = new Container();
     private plannerLabel: Text;
+    private statusLabel: Text;
     private lockBtn: Button;
     selectedDie: number | null = null;
+    private diceCount = 2;
     private inFlight = new Set<string>();
     private drag: DieDrag | null = null;
     /** Holds the dragged die. The scene places it above the dice tray; it shares the panel's coordinates. */
@@ -81,8 +89,15 @@ export class PlanPanel extends Container {
             text: '',
             style: { fontFamily: FONT_BODY, fontSize: 27, fill: COLORS.goldBright, fontWeight: 'bold' },
         });
-        this.plannerLabel.position.set(34, 792);
+        this.plannerLabel.position.set(PLAN_LEFT.x + 16, PLAN_LEFT.y + 12);
         this.addChild(this.plannerLabel);
+        this.statusLabel = new Text({
+            text: '',
+            style: { fontFamily: FONT_BODY, fontSize: 24, fill: COLORS.parchment, fontWeight: 'bold' },
+        });
+        this.statusLabel.anchor.set(1, 0);
+        this.statusLabel.position.set(PLAN_LEFT.x + PLAN_LEFT.w - 16, PLAN_LEFT.y + 14);
+        this.addChild(this.statusLabel);
         this.addChild(this.chips);
         this.addChild(this.queueList);
         this.lockBtn = new Button(assets, 'LOCK QUEUE', 232, 62, { gold: true, fontSize: 26 });
@@ -92,7 +107,7 @@ export class PlanPanel extends Container {
     }
 
     getChipDesignPos(dieIndex: number): { x: number; y: number; } {
-        return { x: chipX(dieIndex), y: CHIP_Y };
+        return { x: chipX(dieIndex, this.diceCount), y: CHIP_Y };
     }
 
     /** Where a die lands when queued onto an action. */
@@ -240,10 +255,11 @@ export class PlanPanel extends Container {
         if (this.drag && (hero?.id !== this.drag.heroId || (hero.planned[this.drag.dieIndex]?.actionIndex ?? null) !== this.drag.fromAction)) {
             this.cancelDrag();
         }
-        this.plannerLabel.text = hero
-            ? `${hero.name} plans · HP ${hero.hp}/${hero.maxHp}${hero.block ? ` · Block ${hero.block}` : ''}`
-            : '';
-        fitText(this.plannerLabel, PLAN_LEFT.w - 40);
+        this.plannerLabel.text = hero ? hero.name : '';
+        this.statusLabel.text = hero ? plannerStatus(hero) : '';
+        fitText(this.plannerLabel, PLAN_LEFT.w * 0.52);
+        fitText(this.statusLabel, PLAN_LEFT.w * 0.44);
+        this.diceCount = hero?.dice.length ?? 2;
         this.chips.removeChildren().forEach((c) => c.destroy());
         // Rebuild actions for the planner's class.
         for (const [, action] of this.actions) {
@@ -264,7 +280,7 @@ export class PlanPanel extends Container {
                 action.position.set(actionX(i), ACTION_Y);
                 action.onPress = () => {
                     if (this.selectedDie === null) {
-                        this.cb.onHint('Pick one of your dice first (in the tray or below).');
+                        this.cb.onHint('Pick one of your dice first.');
                         return;
                     }
                     this.cb.onPlanDie(this.selectedDie, i);
@@ -289,7 +305,7 @@ export class PlanPanel extends Container {
         // Dice chips
         hero.dice.forEach((v, i) => {
             const chip = this.makeChip(enc, hero, i, v);
-            chip.position.set(chipX(i), CHIP_Y);
+            chip.position.set(chipX(i, hero.dice.length), CHIP_Y);
             this.chips.addChild(chip);
         });
         this.refreshQueueList(enc, hero);
@@ -409,4 +425,15 @@ export class PlanPanel extends Container {
     dispose(): void {
         killDeep(this);
     }
+}
+
+function plannerStatus(hero: HeroState): string {
+    const parts = [`HP ${hero.hp}/${hero.maxHp}`];
+    if (hero.block) {
+        parts.push(`Block ${hero.block}`);
+    }
+    for (const status of hero.statuses) {
+        parts.push(statusName(status.id));
+    }
+    return parts.join(' · ');
 }
