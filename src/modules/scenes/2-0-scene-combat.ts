@@ -153,8 +153,8 @@ export class CombatScene extends Scene {
 
         this.dock = new Dock(assets, {
             onRoll: () => void this.doRoll(),
-            onPlanDie: (dieIndex, cardIndex) => this.handlePlan(dieIndex, cardIndex),
-            onDropDie: (dieIndex, cardIndex) => this.handleDrop(dieIndex, cardIndex),
+            onPlanDie: (dieIndex, actionIndex) => this.handlePlan(dieIndex, actionIndex),
+            onDropDie: (dieIndex, actionIndex) => this.handleDrop(dieIndex, actionIndex),
             onUnplanDie: (dieIndex) => this.handleUnplan(dieIndex),
             onReorder: (order) => {
                 const planner = enc.plannerId;
@@ -172,7 +172,7 @@ export class CombatScene extends Scene {
         this.dock.position.set(0, 0);
         this.addChild(this.dock);
 
-        // Above the dock: the planning cards are tall enough to reach the chronicle.
+        // Above the dock: the planning actions are tall enough to reach the chronicle.
         this.combatLog = new CombatLog(assets);
         this.addChild(this.combatLog);
         // Above the dice tray, so a die dragged out of it stays in view.
@@ -278,7 +278,7 @@ export class CombatScene extends Scene {
             return;
         }
         if (e.key >= '1' && e.key <= '5' && enc.phase === 'plan') {
-            this.dock.planPanel.pressCard(Number(e.key) - 1);
+            this.dock.planPanel.pressAction(Number(e.key) - 1);
         } else if (e.key === 'l' || e.key === 'L') {
             this.combatLog.toggle();
         } else if (e.key === 'm' || e.key === 'M') {
@@ -322,7 +322,7 @@ export class CombatScene extends Scene {
         }
     }
 
-    private handlePlan(dieIndex: number, cardIndex: number): void {
+    private handlePlan(dieIndex: number, actionIndex: number): void {
         if (this.storeLocked) {
             return;
         }
@@ -331,16 +331,16 @@ export class CombatScene extends Scene {
         if (!planner) {
             return;
         }
-        const err = planDie(enc, planner, dieIndex, cardIndex);
+        const err = planDie(enc, planner, dieIndex, actionIndex);
         if (err) {
             this.ctx.toast.show(err);
             this.ctx.audio.playSfx('ui_click', 0.4);
             return;
         }
         this.ctx.audio.playSfx('ui_click', 0.85);
-        // The die flies onto the chosen card, which shows its face once it lands.
+        // The die flies onto the chosen action, which shows its face once it lands.
         const { planPanel } = this.dock;
-        const slot = planPanel.getCardDesignPos(cardIndex);
+        const slot = planPanel.getActionDesignPos(actionIndex);
         planPanel.setDieInFlight(planner, dieIndex, true);
         void this.director.flyDieTo(planner, dieIndex, slot.x, slot.y).then((landed) => {
             if (!landed || this.destroyed) {
@@ -354,8 +354,8 @@ export class CombatScene extends Scene {
         this.refresh();
     }
 
-    /** A die was dragged onto a card, from the dice area or from another card. It is already there, so nothing flies. */
-    private handleDrop(dieIndex: number, cardIndex: number): void {
+    /** A die was dragged onto an action, from the dice area or from another action. It is already there, so nothing flies. */
+    private handleDrop(dieIndex: number, actionIndex: number): void {
         const enc = this.enc;
         const planner = enc.plannerId;
         if (this.storeLocked || !planner) {
@@ -363,8 +363,8 @@ export class CombatScene extends Scene {
         }
         const isQueued = !!getHero(enc, planner)?.planned[dieIndex];
         const err = isQueued
-            ? movePlannedDie(enc, planner, dieIndex, cardIndex)
-            : planDie(enc, planner, dieIndex, cardIndex);
+            ? movePlannedDie(enc, planner, dieIndex, actionIndex)
+            : planDie(enc, planner, dieIndex, actionIndex);
         if (err) {
             this.ctx.toast.show(err);
         } else {
@@ -622,7 +622,7 @@ export class CombatScene extends Scene {
         this.placeBelow(this.director.layer, firstFighter ?? this.bossFighter);
     }
 
-    /** While planning the tray sits above the dock, so a die can fly over the cards. */
+    /** While planning the tray sits above the dock, so a die can fly over the actions. */
     private raiseTray(): void {
         this.placeBelow(this.director.layer, this.combatLog);
     }

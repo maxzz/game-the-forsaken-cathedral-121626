@@ -12,8 +12,8 @@ import { type EncounterState } from "../../9-state";
 
 interface DieMap { heroId: string | null; dieIndex: number; }
 
-/** Size of a queued die relative to one lying in the corner tray, matching its face on the card. */
-const CARD_DIE_SCALE = 1.7;
+/** Size of a queued die relative to one lying in the corner tray, matching its face on the action. */
+const ACTION_DIE_SCALE = 1.7;
 const ZONE_RADIUS = 28;
 
 export class DiceDirector {
@@ -128,14 +128,14 @@ export class DiceDirector {
             return false;
         }
         const target = this.layer.designToWorld(designX, designY, start);
-        const landed = await this.layer.world.flyDieTo(globalIdx, target, CARD_DIE_SCALE);
+        const landed = await this.layer.world.flyDieTo(globalIdx, target, ACTION_DIE_SCALE);
         if (landed) {
             this.layer.world.setDieVisible(globalIdx, false);
         }
         return landed;
     }
 
-    /** Hide a die that was dragged onto a card by hand, cutting short any flight. */
+    /** Hide a die that was dragged onto an action by hand, cutting short any flight. */
     stowDie(heroId: string, dieIndex: number): void {
         const globalIdx = this.map.findIndex((m) => m.heroId === heroId && m.dieIndex === dieIndex);
         if (globalIdx >= 0) {

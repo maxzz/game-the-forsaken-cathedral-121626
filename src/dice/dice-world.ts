@@ -303,7 +303,7 @@ export class DiceWorld {
             return;
         }
         this.stopFlight(index);
-        // A visible, unscaled die is still at rest; one in flight or on a card already has its rest saved.
+        // A visible, unscaled die is still at rest; one in flight or on an action already has its rest saved.
         if (d.visible && d.scale.x === 1) {
             this.flownFrom.set(index, { pos: d.position.clone(), quat: d.quaternion.clone() });
         }

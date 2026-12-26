@@ -1,8 +1,8 @@
-// Resolves card abilities. Heroes, bosses, and combat cards share this
-// lookup: the die value picks the range whose key is its upper bound, then
-// those ability amounts are applied.
+// Resolves action and card abilities. Heroes, bosses, and combat cards share
+// this lookup: the die value picks the range whose key is its upper bound,
+// then those ability amounts are applied.
 
-import { type AbilityValues, type CardAbilities } from "../entities/8-cards-definitions";
+import { type AbilityValues, type AbilityTable } from "../entities/8-actions-definitions";
 import { type EncounterState } from "./9-state";
 import { type Combatant } from "./combat";
 import { healUnit, hitUnit, isStanding, unitId } from "./combat";
@@ -15,18 +15,18 @@ export interface AbilityRange {
 }
 
 /**
- * Flatten cardAbilities into inclusive ranges, sorted ascending.
+ * Flatten an ability table into inclusive ranges, sorted ascending.
  * Each key is the upper bound of its range; the range starts just above the
  * previous key. A lone key of 12 covers 1..12.
  */
-export function rangesOf(cardAbilities: CardAbilities | undefined): AbilityRange[] {
-    if (!cardAbilities) {
+export function rangesOf(abilities: AbilityTable | undefined): AbilityRange[] {
+    if (!abilities) {
         return [];
     }
-    const keys = Object.keys(cardAbilities).map(Number).sort((a, b) => a - b);
+    const keys = Object.keys(abilities).map(Number).sort((a, b) => a - b);
     let lo = 1;
     return keys.map((hi) => {
-        const values = cardAbilities[hi as keyof CardAbilities] ?? {};
+        const values = abilities[hi as keyof AbilityTable] ?? {};
         const range = { lo, hi, values };
         lo = hi + 1;
         return range;
@@ -34,8 +34,8 @@ export function rangesOf(cardAbilities: CardAbilities | undefined): AbilityRange
 }
 
 /** Ability amounts for a die value; values above the top range use the top range. */
-export function abilitiesFor(cardAbilities: CardAbilities | undefined, die: number): AbilityValues {
-    const ranges = rangesOf(cardAbilities);
+export function abilitiesFor(abilities: AbilityTable | undefined, die: number): AbilityValues {
+    const ranges = rangesOf(abilities);
     if (ranges.length === 0) {
         return {};
     }
@@ -43,28 +43,28 @@ export function abilitiesFor(cardAbilities: CardAbilities | undefined, die: numb
     return hit.values;
 }
 
-/** Index of the range the die value falls into (for highlighting on cards). */
-export function rangeIndexFor(cardAbilities: CardAbilities, die: number): number {
-    const ranges = rangesOf(cardAbilities);
+/** Index of the range the die value falls into (for highlighting on actions). */
+export function rangeIndexFor(abilities: AbilityTable, die: number): number {
+    const ranges = rangesOf(abilities);
     const idx = ranges.findIndex((r) => die <= r.hi);
     return idx < 0 ? ranges.length - 1 : idx;
 }
 
 const STATUS_KEYS: StatusId[] = ['bleeding', 'weaken'];
 
-/** True when the card does anything to an opponent (so it needs a target). */
-export function isOffensive(cardAbilities: CardAbilities | undefined): boolean {
-    if (!cardAbilities) {
+/** True when the action does anything to an opponent (so it needs a target). */
+export function isOffensive(abilities: AbilityTable | undefined): boolean {
+    if (!abilities) {
         return false;
     }
-    return rangesOf(cardAbilities).some((range) =>
+    return rangesOf(abilities).some((range) =>
         !!(range.values.damage || range.values.bleeding || range.values.weaken),
     );
 }
 
-/** True when the card's looked-up abilities include Augury. */
-export function isAugury(cardAbilities: CardAbilities | undefined, die: number): boolean {
-    return (abilitiesFor(cardAbilities, die).augury ?? 0) > 0;
+/** True when the looked-up abilities include Augury. */
+export function isAugury(abilities: AbilityTable | undefined, die: number): boolean {
+    return (abilitiesFor(abilities, die).augury ?? 0) > 0;
 }
 
 //---------------------------------------------------------------------------
@@ -87,21 +87,21 @@ export interface EffectBonus {
 }
 
 /**
- * Apply a card's abilities. `source` is the unit using it, `foe` the opponent
- * for offensive effects (null when there is nobody to hit), and `self` the
- * unit that heals and treats (normally the source).
+ * Apply an action's or card's abilities. `source` is the unit using it, `foe`
+ * the opponent for offensive effects (null when there is nobody to hit), and
+ * `self` the unit that heals and treats (normally the source).
  */
 export function applyEffects(
     enc: EncounterState,
     source: Combatant,
-    cardAbilities: CardAbilities,
+    abilities: AbilityTable,
     die: number,
     targets: { foe: Combatant | null; self: Combatant; },
     bonus: EffectBonus,
 ): AppliedEffect[] {
     const applied: AppliedEffect[] = [];
     const { foe, self } = targets;
-    const values = abilitiesFor(cardAbilities, die);
+    const values = abilitiesFor(abilities, die);
 
     const treat = values.treat;
     if (treat !== undefined) {

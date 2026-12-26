@@ -10,7 +10,8 @@ import { abilitiesFor, applyEffects, describeApplied, isAugury, isOffensive, typ
 import { tickStatuses } from "./8-statuses";
 import { type CombatCardState, type EncounterState, type HeroState, type ResolutionItem } from "./9-state";
 import { getHero, livingHeroes, pushLog } from "./9-state";
-import { bossItemDefs, combatCardById, combatCardDefs, heroCardDefs, type HeroCard, type HeroType } from "../entities/8-cards-definitions";
+import { bossActionDefs, heroActionDefs, type HeroAction, type HeroType } from "../entities/8-actions-definitions";
+import { combatCardById, combatCardDefs } from "../entities/8-cards-definitions";
 
 export interface HeroSetup {
     id: string;
@@ -47,7 +48,7 @@ export interface ResolutionEvent {
 
 //---------------------------------------------------------------------------
 
-// Hero class -> card deck. The card file names the witch "witch".
+// Hero class -> action list. The action file names the witch "witch".
 const HERO_TYPE: Record<ClassId, HeroType> = {
     knight: 'knight',
     battle_mage: 'witch',
@@ -55,9 +56,9 @@ const HERO_TYPE: Record<ClassId, HeroType> = {
     cleric: 'cleric',
 };
 
-/** The five cards a hero of this class can play. */
-export function handFor(classId: ClassId): HeroCard[] {
-    return heroCardDefs[HERO_TYPE[classId]];
+/** The five actions a hero of this class can play. */
+export function actionsFor(classId: ClassId): HeroAction[] {
+    return heroActionDefs[HERO_TYPE[classId]];
 }
 
 //---------------------------------------------------------------------------
@@ -166,8 +167,8 @@ export function rollRound(enc: EncounterState, rng: Rng): void {
     pushLog(enc, `Round ${enc.round} — ${enc.plannerId ? getHero(enc, enc.plannerId)?.name : ''} plans first.`);
 }
 
-/** Assign a hero card to an unused die of the planning hero. Each card takes one die. */
-export function planDie(enc: EncounterState, heroId: string, dieIndex: number, cardIndex: number): string | null {
+/** Assign a hero action to an unused die of the planning hero. Each action takes one die. */
+export function planDie(enc: EncounterState, heroId: string, dieIndex: number, actionIndex: number): string | null {
     if (enc.phase !== 'plan') return 'Not planning right now.';
     if (enc.plannerId !== heroId) return 'It is not this acolyte’s moment to plan.';
     const hero = getHero(enc, heroId);
@@ -175,24 +176,24 @@ export function planDie(enc: EncounterState, heroId: string, dieIndex: number, c
     const die = hero.dice[dieIndex];
     if (die === undefined) return 'No such die.';
     if (hero.planned[dieIndex]) return 'That die is already queued.';
-    const card = handFor(hero.classId)[cardIndex];
-    if (!card) return 'No such card.';
-    if (hero.planned.some((p) => p?.cardIndex === cardIndex)) return `${card.cardName} already has a die.`;
-    hero.planned[dieIndex] = { dieIndex, cardIndex };
+    const action = actionsFor(hero.classId)[actionIndex];
+    if (!action) return 'No such action.';
+    if (hero.planned.some((p) => p?.actionIndex === actionIndex)) return `${action.actionName} already has a die.`;
+    hero.planned[dieIndex] = { dieIndex, actionIndex };
     return null;
 }
 
-/** Move an already queued die to another card that has no die. Its place in the queue is kept. */
-export function movePlannedDie(enc: EncounterState, heroId: string, dieIndex: number, cardIndex: number): string | null {
+/** Move an already queued die to another action that has no die. Its place in the queue is kept. */
+export function movePlannedDie(enc: EncounterState, heroId: string, dieIndex: number, actionIndex: number): string | null {
     if (enc.phase !== 'plan') return 'Not planning right now.';
     if (enc.plannerId !== heroId) return 'It is not this acolyte’s moment to plan.';
     const hero = getHero(enc, heroId);
     if (!hero || !hero.alive) return 'That acolyte cannot act.';
     if (!hero.planned[dieIndex]) return 'That die is not queued.';
-    const card = handFor(hero.classId)[cardIndex];
-    if (!card) return 'No such card.';
-    if (hero.planned.some((p, i) => i !== dieIndex && p?.cardIndex === cardIndex)) return `${card.cardName} already has a die.`;
-    hero.planned[dieIndex] = { dieIndex, cardIndex };
+    const action = actionsFor(hero.classId)[actionIndex];
+    if (!action) return 'No such action.';
+    if (hero.planned.some((p, i) => i !== dieIndex && p?.actionIndex === actionIndex)) return `${action.actionName} already has a die.`;
+    hero.planned[dieIndex] = { dieIndex, actionIndex };
     return null;
 }
 
@@ -227,12 +228,12 @@ export function lockQueue(enc: EncounterState, heroId: string): string | null {
     const order = (hero as HeroState & { order?: number[]; }).order;
     const plannedIdx = hero.planned.map((p, i) => (p ? i : -1)).filter((i) => i >= 0);
     const seq = order && order.length === plannedIdx.length && plannedIdx.every((i) => order.includes(i)) ? order : plannedIdx;
-    hero.queue = seq.map((i) => ({ dieIndex: i, cardIndex: hero.planned[i]!.cardIndex, die: hero.dice[i] }));
+    hero.queue = seq.map((i) => ({ dieIndex: i, actionIndex: hero.planned[i]!.actionIndex, die: hero.dice[i] }));
     hero.planned = hero.dice.map(() => null);
     hero.locked = true;
     delete (hero as HeroState & { order?: number[]; }).order;
-    const hand = handFor(hero.classId);
-    pushLog(enc, `${hero.name} locks the queue: ${hero.queue.map((q) => hand[q.cardIndex].cardName).join(' → ') || '(nothing — dice lost)'}.`);
+    const actions = actionsFor(hero.classId);
+    pushLog(enc, `${hero.name} locks the queue: ${hero.queue.map((q) => actions[q.actionIndex].actionName).join(' → ') || '(nothing — dice lost)'}.`);
     // Next planner = first living hero (roster order) whose queue is not locked.
     const remaining = livingHeroes(enc).filter((h) => !h.locked);
     if (remaining.length === 0) {
@@ -267,7 +268,7 @@ export function confirmOrder(enc: EncounterState): string | null {
         const hero = getHero(enc, heroId);
         if (!hero) continue;
         for (const q of hero.queue) {
-            items.push({ actor: 'hero', heroId, kind: 'item', dieIndex: q.dieIndex, die: q.die, cardIndex: q.cardIndex });
+            items.push({ actor: 'hero', heroId, kind: 'action', dieIndex: q.dieIndex, die: q.die, actionIndex: q.actionIndex });
         }
         const card = enc.combatCards.find((c) => c.heroId === heroId);
         if (card && hero.alive && hero.hp > 0) {
@@ -279,7 +280,7 @@ export function confirmOrder(enc: EncounterState): string | null {
     for (const p of [...enc.boss.prepared].sort((a, b) => a.dieIndex - b.dieIndex)) {
         items.push({
             actor: 'boss',
-            kind: 'item',
+            kind: 'action',
             dieIndex: p.dieIndex, die: p.die, bossActionIndex: p.dieIndex,
         });
     }
@@ -328,15 +329,15 @@ export function heroAttacksAgain(enc: EncounterState, ev: ResolutionEvent): bool
     if (enc.phase !== 'resolve' || ev.actor !== 'hero' || ev.mode !== 'attack' || !next) {
         return false;
     }
-    if (next.actor !== 'hero' || next.kind !== 'item' || next.heroId !== ev.heroId) {
+    if (next.actor !== 'hero' || next.kind !== 'action' || next.heroId !== ev.heroId) {
         return false;
     }
     const hero = getHero(enc, next.heroId!);
     if (!hero || !hero.alive || hero.hp <= 0) {
         return false;
     }
-    const card = handFor(hero.classId)[next.cardIndex!];
-    return !isAugury(card.cardAbilities, next.die) && isOffensive(card.cardAbilities);
+    const action = actionsFor(hero.classId)[next.actionIndex!];
+    return !isAugury(action.actionAbilities, next.die) && isOffensive(action.actionAbilities);
 }
 
 function baseEvent(actor: 'hero' | 'boss', die: number, dieIndex: number): ResolutionEvent {
@@ -408,9 +409,9 @@ function resolveHero(enc: EncounterState, item: ResolutionItem): ResolutionEvent
         return ev;
     }
 
-    // A hero card from the hand.
-    const card = handFor(hero.classId)[item.cardIndex!];
-    ev.itemName = card.cardName;
+    // A hero action from the class list.
+    const action = actionsFor(hero.classId)[item.actionIndex!];
+    ev.itemName = action.actionName;
     if (!hero.alive || hero.hp <= 0) {
         ev.message = `${hero.name} cannot answer.`;
         pushLog(enc, ev.message);
@@ -418,7 +419,7 @@ function resolveHero(enc: EncounterState, item: ResolutionItem): ResolutionEvent
         return ev;
     }
 
-    if (isAugury(card.cardAbilities, item.die)) {
+    if (isAugury(action.actionAbilities, item.die)) {
         const cardState = enc.combatCards.find((c) => c.heroId === hero.id);
         const cardDef = cardState ? combatCardById(cardState.id) : undefined;
         ev.mode = 'support';
@@ -427,22 +428,22 @@ function resolveHero(enc: EncounterState, item: ResolutionItem): ResolutionEvent
             cardState.revealed = true;
             const coming = combatDamageFor(cardDef.id, cardState.die);
             ev.applied = [{ kind: 'augury', targetId: hero.id, amount: coming }];
-            ev.message = `${hero.name} ${card.cardName}: reveals ${cardDef.cardName} (${coming} damage coming).`;
+            ev.message = `${hero.name} ${action.actionName}: reveals ${cardDef.cardName} (${coming} damage coming).`;
         } else {
-            ev.message = `${hero.name} ${card.cardName}: finds no combat card to read.`;
+            ev.message = `${hero.name} ${action.actionName}: finds no combat card to read.`;
         }
         pushLog(enc, ev.message);
         ev.outcome = enc.outcome;
         return ev;
     }
 
-    const offensive = isOffensive(card.cardAbilities);
+    const offensive = isOffensive(action.actionAbilities);
     ev.mode = offensive ? 'attack' : 'support';
     ev.targetId = offensive ? 'boss' : hero.id;
 
     const foe = enc.boss.hp > 0 ? enc.boss : null;
     const applied = applyEffects(
-        enc, hero, card.cardAbilities, item.die,
+        enc, hero, action.actionAbilities, item.die,
         { foe, self: hero },
         { damage: hero.weaponDamage, heal: hero.weaponHeal },
     );
@@ -461,9 +462,9 @@ function resolveBoss(enc: EncounterState, item: ResolutionItem, rng: Rng): Resol
         return ev;
     }
 
-    const fx = (bossItemDefs[def.id as keyof typeof bossItemDefs] ?? [])[prepared.itemIndex ?? -1];
+    const fx = (bossActionDefs[def.id as keyof typeof bossActionDefs] ?? [])[prepared.actionIndex ?? -1];
     ev.itemName = prepared.label;
-    const offensive = isOffensive(fx?.cardAbilities);
+    const offensive = isOffensive(fx?.actionAbilities);
 
     // Invalidated targets fall back: a dead mark is retargeted.
     let target = prepared.targetHeroId ? getHero(enc, prepared.targetHeroId) : undefined;
@@ -490,7 +491,7 @@ function resolveBoss(enc: EncounterState, item: ResolutionItem, rng: Rng): Resol
     ev.mode = offensive ? 'attack' : 'support';
     ev.targetId = offensive && target ? target.id : 'boss';
     const applied = applyEffects(
-        enc, enc.boss, fx.cardAbilities, item.die,
+        enc, enc.boss, fx.actionAbilities, item.die,
         { foe: offensive ? target ?? null : null, self: enc.boss },
         { damage: 0, heal: 0 },
     );

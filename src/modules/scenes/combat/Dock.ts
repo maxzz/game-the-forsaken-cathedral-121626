@@ -47,7 +47,7 @@ export class Dock extends Container {
             return;
         }
         this.backingIsPlan = isPlan;
-        // Planning has taller side columns; its cards bring their own background.
+        // Planning has taller side columns; its actions bring their own background.
         const areas = isPlan ? [PLAN_LEFT, PLAN_RIGHT] : [{ x: 14, y: 848, w: 1892, h: 220 }];
         const g = this.backing;
         g.clear();
