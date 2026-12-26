@@ -214,6 +214,7 @@ export class Fighter extends Container {
 
     playDeathSheet(): Promise<void> {
         if (this.assets.animTextures(this.config.id, 'death').length) {
+            this.rotation = 0;
             this.setAnim('death', false, 1.15);
             const meta = this.assets.animMeta(this.config.id, 'death');
             const frames = this.assets.animTextures(this.config.id, 'death').length || 16;

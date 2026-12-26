@@ -4,7 +4,7 @@ import { Assets, Spritesheet, Texture } from "pixi.js";
 import { bossItemDefs, CARD_BACK_IMAGE, CARD_FRAME_IMAGE, combatCardDefs, heroCardDefs } from "../entities/8-cards-definitions";
 
 export const CHARACTERS = ['knight', 'battle_mage', 'duelist', 'cleric', 'boss_cave', 'boss_deep', 'boss_lake'] as const;
-export const HERO_ANIMS = ['idle', 'attack', 'walk'] as const;
+export const HERO_ANIMS = ['idle', 'attack', 'walk', 'death'] as const;
 export const BOSS_ANIMS = ['idle', 'attack', 'hurt', 'death'] as const;
 
 //---------------------------------------------------------------------------
