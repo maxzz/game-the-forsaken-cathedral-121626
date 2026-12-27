@@ -28,7 +28,7 @@ export class Dock extends Container {
 
     constructor(assets: GameAssets, cb: DockCallbacks) {
         super();
-        this.planWindow = new Panel(assets, PLAN_TOP.w, PLAN_TOP.h);
+        this.planWindow = new Panel(assets, PLAN_TOP.w, PLAN_TOP.h, '', 'slim');
         this.planWindow.position.set(PLAN_TOP.x + PLAN_TOP.w / 2, PLAN_TOP.y + PLAN_TOP.h / 2);
         this.addChild(this.backing, this.planWindow);
         this.drawBacking(false);

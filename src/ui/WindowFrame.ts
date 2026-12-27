@@ -4,40 +4,56 @@
 import { Container, Rectangle, Sprite, Texture, TilingSprite } from "pixi.js";
 import { type GameAssets } from "../game/assets";
 
-// Grid of the source image (px).
+/** Empty margin around the border in the source image (px). */
 const PAD = 4;
-const CORNER = 124;
-const FADE = 14;
-const BAND = 48;
+
+interface FrameSpec {
+    alias: string;
+    // Grid of the source image (px).
+    corner: number;
+    fade: number;
+    band: number;
+    /** How far a window's fill stays inside the outer edge, so it ends under the border (design px). */
+    fillInset: number;
+}
+
+const FRAMES = {
+    /** Stone and gold, for large windows. */
+    stone: { alias: 'window_frame', corner: 124, fade: 14, band: 48, fillInset: 10 },
+    /** Thin gold lines with tracery corners, for small windows over the scene. */
+    slim: { alias: 'window_frame_slim', corner: 128, fade: 12, band: 32, fillInset: 3 },
+} satisfies Record<string, FrameSpec>;
+
+export type FrameStyle = keyof typeof FRAMES;
 
 /** Design px per image px. */
 const SCALE = 0.5;
 
-/** Thickness of the straight border (design px). */
-export const FRAME_THICKNESS = (BAND - PAD * 2) * SCALE;
-
 export class WindowFrame extends Container {
+    private readonly spec: FrameSpec;
     private readonly slices: Texture[] = [];
     private readonly edges: { top: TilingSprite; bottom: TilingSprite; left: TilingSprite; right: TilingSprite; } | null = null;
     private readonly corners: Sprite[] = [];
 
-    constructor(assets: GameAssets, w: number, h: number) {
+    constructor(assets: GameAssets, w: number, h: number, style: FrameStyle = 'stone') {
         super();
-        const tex = assets.tex('window_frame');
+        this.spec = FRAMES[style];
+        const { corner: cornerSize, band: bandSize } = this.spec;
+        const tex = assets.tex(this.spec.alias);
         if (!tex) return;
 
         const size = tex.width;
-        const tile = size - CORNER * 2;
-        const far = size - CORNER;
+        const tile = size - cornerSize * 2;
+        const far = size - cornerSize;
         this.edges = {
-            top: this.edge(tex, CORNER, 0, tile, BAND),
-            bottom: this.edge(tex, CORNER, size - BAND, tile, BAND),
-            left: this.edge(tex, 0, CORNER, BAND, tile),
-            right: this.edge(tex, size - BAND, CORNER, BAND, tile),
+            top: this.edge(tex, cornerSize, 0, tile, bandSize),
+            bottom: this.edge(tex, cornerSize, size - bandSize, tile, bandSize),
+            left: this.edge(tex, 0, cornerSize, bandSize, tile),
+            right: this.edge(tex, size - bandSize, cornerSize, bandSize, tile),
         };
         // Corners go on top: their ends fade out over the edges.
         for (const [x, y] of [[0, 0], [far, 0], [0, far], [far, far]]) {
-            const corner = new Sprite(this.slice(tex, x, y, CORNER, CORNER));
+            const corner = new Sprite(this.slice(tex, x, y, cornerSize, cornerSize));
             corner.anchor.set(x ? 1 : 0, y ? 1 : 0);
             this.corners.push(corner);
             this.addChild(corner);
@@ -45,18 +61,23 @@ export class WindowFrame extends Container {
         this.resize(w, h);
     }
 
+    get fillInset(): number {
+        return this.spec.fillInset;
+    }
+
     /** Fit the border's outer edge to a w x h rectangle centred on the origin. */
     resize(w: number, h: number): void {
         if (!this.edges) return;
+        const { corner: cornerSize, fade, band: bandSize } = this.spec;
         const left = -w / 2 - PAD * SCALE;
         const top = -h / 2 - PAD * SCALE;
         const right = -left;
         const bottom = -top;
         // Only a window smaller than its own corners shrinks them.
-        const scale = Math.min(SCALE, (right - left) / (CORNER * 2), (bottom - top) / (CORNER * 2));
+        const scale = Math.min(SCALE, (right - left) / (cornerSize * 2), (bottom - top) / (cornerSize * 2));
 
-        const start = (CORNER - FADE) * scale;
-        const band = BAND * scale;
+        const start = (cornerSize - fade) * scale;
+        const band = bandSize * scale;
         const { edges } = this;
         for (const e of [edges.top, edges.bottom]) {
             e.width = Math.max(0, right - left - start * 2);
