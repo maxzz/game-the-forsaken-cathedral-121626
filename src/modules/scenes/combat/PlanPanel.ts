@@ -6,6 +6,7 @@ import { Action, ACTION_H, ACTION_W, QUEUED_DIE_POS, QUEUED_DIE_R } from "../../
 import { Button } from "../../../ui/Button";
 import { makeDieFace } from "../../../ui/DieFace";
 import { fitText } from "../../../ui/fit-text";
+import { PANEL_INSET } from "../../../ui/Panel";
 import { type GameAssets } from "../../../game/assets";
 import { CLASS_DEFS } from "../../0-config";
 import { type EncounterState, type HeroState } from "../../9-state";
@@ -25,17 +26,20 @@ export interface PlanCallbacks {
     onHint(msg: string): void;
 }
 
-// Top-center: planner name, status, and dice above the scaled board. Right column: the queue.
-export const PLAN_LEFT = { x: 740, y: 86, w: 440, h: 318 };
+// Top-center window: planner name and status, dice, then the scaled board (TRAY_PLAN_RECT). Right column: the queue.
+export const PLAN_TOP = { x: 760, y: 86, w: 400, h: 350 };
 export const PLAN_RIGHT = { x: 1642, y: 760, w: 264, h: 308 };
 
-const CHIP_R = 34;
-const CHIP_Y = 168;
-const CHIP_GAP = 100;
+const HEADER_Y = PLAN_TOP.y + 50;
+const HEADER_W = PLAN_TOP.w - PANEL_INSET * 2;
+const CHIP_R = 40;
+const CHIP_Y = 224;
+const CHIP_GAP = 120;
+/** Distance between dice; more than three move closer together to stay inside the window. */
+const chipGap = (count: number) => Math.min(CHIP_GAP, (HEADER_W - CHIP_R * 2) / Math.max(count - 1, 1));
 const chipX = (i: number, count: number) => {
-    const cx = PLAN_LEFT.x + PLAN_LEFT.w / 2;
-    const start = cx - ((Math.max(count, 1) - 1) * CHIP_GAP) / 2;
-    return start + i * CHIP_GAP;
+    const cx = PLAN_TOP.x + PLAN_TOP.w / 2;
+    return cx + (i - (Math.max(count, 1) - 1) / 2) * chipGap(count);
 };
 const ACTION_Y = 1068 - ACTION_H / 2;
 const actionX = (i: number) => 508 + ACTION_W / 2 + i * (ACTION_W + 10);
@@ -87,16 +91,17 @@ export class PlanPanel extends Container {
         super();
         this.plannerLabel = new Text({
             text: '',
-            style: { fontFamily: FONT_BODY, fontSize: 27, fill: COLORS.goldBright, fontWeight: 'bold' },
+            style: { fontFamily: FONT_BODY, fontSize: 34, fill: COLORS.goldBright, fontWeight: 'bold' },
         });
-        this.plannerLabel.position.set(PLAN_LEFT.x + 16, PLAN_LEFT.y + 12);
+        this.plannerLabel.anchor.set(0, 0.5);
+        this.plannerLabel.position.set(PLAN_TOP.x + PANEL_INSET, HEADER_Y);
         this.addChild(this.plannerLabel);
         this.statusLabel = new Text({
             text: '',
             style: { fontFamily: FONT_BODY, fontSize: 24, fill: COLORS.parchment, fontWeight: 'bold' },
         });
-        this.statusLabel.anchor.set(1, 0);
-        this.statusLabel.position.set(PLAN_LEFT.x + PLAN_LEFT.w - 16, PLAN_LEFT.y + 14);
+        this.statusLabel.anchor.set(1, 0.5);
+        this.statusLabel.position.set(PLAN_TOP.x + PLAN_TOP.w - PANEL_INSET, HEADER_Y);
         this.addChild(this.statusLabel);
         this.addChild(this.chips);
         this.addChild(this.queueList);
@@ -257,8 +262,9 @@ export class PlanPanel extends Container {
         }
         this.plannerLabel.text = hero ? hero.name : '';
         this.statusLabel.text = hero ? plannerStatus(hero) : '';
-        fitText(this.plannerLabel, PLAN_LEFT.w * 0.52);
-        fitText(this.statusLabel, PLAN_LEFT.w * 0.44);
+        // Plain HP keeps its size; a long name or a list of statuses shrinks to share the row.
+        fitText(this.statusLabel, HEADER_W * 0.5);
+        fitText(this.plannerLabel, HEADER_W - this.statusLabel.width - 16);
         this.diceCount = hero?.dice.length ?? 2;
         this.chips.removeChildren().forEach((c) => c.destroy());
         // Rebuild actions for the planner's class.
@@ -328,10 +334,11 @@ export class PlanPanel extends Container {
             const actionName = hero.planned[i] ? actionsFor(hero.classId)[hero.planned[i]!.actionIndex]?.actionName ?? '' : '';
             const small = new Text({
                 text: actionName,
-                style: { fontFamily: FONT_BODY, fontSize: 16, fill: COLORS.goldBright },
+                style: { fontFamily: FONT_BODY, fontSize: 20, fill: COLORS.goldBright },
             });
+            fitText(small, chipGap(hero.dice.length) - 8);
             small.anchor.set(0.5, 0);
-            small.position.set(0, CHIP_R + 2);
+            small.position.set(0, CHIP_R + 4);
             wrap.addChild(small);
         }
         wrap.eventMode = 'static';

@@ -1,6 +1,6 @@
 // Builds the nine-slice window frame from a generated picture of a square frame
 // on a magenta background:
-//   node tools/slicer/frame.mjs [source] [out.webp]
+//   node tools/slicer/frame.mjs [stone|slim]
 //
 // The output is a 3x3 grid: CORNER | TILE | CORNER in both directions, with an
 // empty centre. Corners are drawn as they are; edge cells repeat along the
@@ -10,24 +10,36 @@
 // pixels of a corner fade out over the rail that runs beneath it, which hides
 // the joint wherever the tile happens to be cut.
 //
-// The numbers in "Output grid" must match src/ui/WindowFrame.ts.
+// Each style's corner, fade and band must match src/ui/WindowFrame.ts.
 import sharp from 'sharp';
 
-const [
-    src = 'assets/source/ui/window_frame_src.jpg',
-    out = 'public/assets/ui/window_frame.webp',
-] = process.argv.slice(2);
-
-// Source geometry (px): the outer edge of each rail, and the straight stretch
-// between the corner brackets and the shadows they cast.
-const RAIL = { top: 21, bottom: 999, left: 20, right: 1003 };
-const STRAIGHT = { from: 164, to: 844 };
+// rail: the outer edge of each rail in the source (px).
+// straight: the stretch between the corner ornaments and the shadows they cast.
+// band: PAD + rail thickness + PAD.
+const STYLES = {
+    stone: {
+        src: 'assets/source/ui/window_frame_src.jpg',
+        out: 'public/assets/ui/window_frame.webp',
+        rail: { top: 21, bottom: 999, left: 20, right: 1003 },
+        straight: { from: 164, to: 844 },
+        corner: 124, fade: 14, band: 48,
+    },
+    slim: {
+        src: 'assets/source/ui/window_frame_slim_src.png',
+        out: 'public/assets/ui/window_frame_slim.webp',
+        rail: { top: 51, bottom: 973, left: 51, right: 973 },
+        straight: { from: 180, to: 844 },
+        corner: 128, fade: 12, band: 32,
+        // Lossy colour blurs lines this thin.
+        lossless: true,
+    },
+};
+const style = STYLES[process.argv[2] ?? 'stone'];
+if (!style) throw new Error(`Unknown frame style. Use one of: ${Object.keys(STYLES).join(', ')}`);
+const { src, out, rail: RAIL, straight: STRAIGHT, corner: CORNER, fade: FADE, band: BAND, lossless } = style;
 
 // Output grid.
 const PAD = 4;      // empty margin outside the rail; the brackets stick out into it
-const CORNER = 124;
-const FADE = 14;
-const BAND = 48;    // PAD + rail thickness + PAD
 const BLEND = 40;   // cross-fade between the rail and its reversed copy
 const TRIM = 70;    // cut off both ends of the copy, so no joint looks mirrored
 
@@ -76,7 +88,7 @@ for (let y = 0; y < CORNER; y++) {
 }
 
 await sharp(image, { raw: { width: size, height: size, channels: 4 } })
-    .webp({ quality: 92, alphaQuality: 100, smartSubsample: true })
+    .webp(lossless ? { lossless: true } : { quality: 92, alphaQuality: 100, smartSubsample: true })
     .toFile(out);
 console.log(`wrote ${out}: ${size}x${size}, corner ${CORNER}, tile ${tile}, band ${BAND}, fade ${FADE}`);
 
@@ -98,6 +110,9 @@ function keyMagenta(data, w, h) {
             b = Math.min(clamp(b), g + 6);
             r = Math.min(clamp(r), g * 1.7 + 8);
             g = Math.min(g, Math.max(r, b) + 2);
+        } else {
+            // Compression would smear leftover magenta into the edges.
+            r = g = b = 0;
         }
         res.set([r, g, b, a], i * 4);
     }
