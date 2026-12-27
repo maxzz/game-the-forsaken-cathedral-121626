@@ -42,6 +42,9 @@ export interface OverlayActions {
     getActionArtVisible(): boolean;
     /** Show or hide the illustrations on planning actions. */
     setActionArtVisible(visible: boolean): void;
+    getClassicCards(): boolean;
+    /** Restore the original illustrated action cards. */
+    setClassicCards(classic: boolean): void;
 }
 
 //---------------------------------------------------------------------------
@@ -208,6 +211,7 @@ export class DebugOverlay {
 
         panel.append(this.intentToggle());
         panel.append(this.actionArtToggle());
+        panel.append(this.classicCardsToggle());
     }
 
     /** Checkbox at the bottom of the panel: show or hide the boss intent window. */
@@ -225,9 +229,20 @@ export class DebugOverlay {
     private actionArtToggle(): HTMLElement {
         return this.checkboxRow(
             'Action images',
-            'Show or hide the illustrations on planning actions. Hidden images shorten each action.',
+            'Show or hide the illustrations on classic planning actions. Hidden images shorten each action.',
             this.actions.getActionArtVisible(),
             (on) => this.actions.setActionArtVisible(on),
+            false,
+        );
+    }
+
+    /** Checkbox under action images: switch between parchment cards and the original look. */
+    private classicCardsToggle(): HTMLElement {
+        return this.checkboxRow(
+            'Classic cards',
+            'Use the original illustrated action cards instead of the parchment cards.',
+            this.actions.getClassicCards(),
+            (on) => this.actions.setClassicCards(on),
             false,
         );
     }

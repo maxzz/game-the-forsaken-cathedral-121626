@@ -1,6 +1,6 @@
-// One hero action: subtle border, title, illustration, range groups (the group
-// the queued or previewed die lands in is highlighted), and a question-mark
-// tooltip with the description. A queued die sits in the illustration's top-left corner.
+// One hero action. The default look is a parchment card: title, flavor text,
+// and die outcomes separated by "N+" badges. Debug mode can restore the classic
+// illustrated cards. A queued die sits in a corner of the card.
 import { Container, Graphics, Sprite, Text, type FederatedPointerEvent } from "pixi.js";
 import { type GameAssets } from "../game/assets";
 import {
@@ -8,13 +8,18 @@ import {
 } from "./8-actions-definitions";
 import { rangeIndexFor, rangesOf } from "../modules/8-effects";
 import { isActionArtVisible } from "../game/action-art";
+import { isClassicActionCards } from "../game/action-style";
 import { COLORS, FONT_BODY } from "../game/theme";
 import { makeDieFace } from "../ui/DieFace";
 import { fitText } from "../ui/fit-text";
 import { killDeep } from "../game/motion";
+import {
+    PARCHMENT_INK, describeRange, drawParchmentFrame, drawPlainRule, drawThresholdRule,
+} from "../ui/parchment-card";
 
 export const ACTION_W = 216;
 export const ACTION_H = 472;
+export const PARCHMENT_H = 448;
 
 // The illustrations are 3:4, so the art box keeps that ratio.
 const ART_W = 196;
@@ -25,18 +30,22 @@ const ART_GAP = 11;
 export const QUEUED_DIE_R = 32;
 /** Smaller face used when the illustration is hidden, so the die fits in the title row. */
 const COMPACT_DIE_R = 16;
+const PARCHMENT_DIE_R = 22;
 const QUEUED_DIE_INSET = 8;
 const RANGE_FONT = 19;
 const RANGE_LINE = 21;
 const RANGE_GAP = 5;
 const RANGE_VALUE_X = 60;
 const HELP_INSET = 18;
+const PARCHMENT_PAD = 22;
+const PARCHMENT_TEXT_W = ACTION_W - PARCHMENT_PAD * 2;
 
 const ABILITY_ORDER: Abilities[] = ['damage', 'heal', 'treat', 'bleeding', 'weaken', 'augury'];
 
 interface ActionLayout {
     h: number;
     showArt: boolean;
+    parchment: boolean;
     artTop: number;
     artCenterY: number;
     rangesTop: number;
@@ -45,31 +54,40 @@ interface ActionLayout {
     helpPos: { x: number; y: number; };
 }
 
-/** Illustrated height, or the shorter height used when illustrations are hidden. */
+/** Illustrated height, parchment height, or the shorter classic height when illustrations are hidden. */
 export function actionHeight(): number {
+    if (!isClassicActionCards()) {
+        return PARCHMENT_H;
+    }
     return isActionArtVisible() ? ACTION_H : ACTION_H - ART_H;
 }
 
 function actionLayout(): ActionLayout {
-    const showArt = isActionArtVisible();
+    const parchment = !isClassicActionCards();
+    const showArt = !parchment && isActionArtVisible();
     const h = actionHeight();
     const artTop = -h / 2 + NAME_BLOCK;
     const artCenterY = artTop + ART_H / 2;
     const rangesTop = showArt ? artTop + ART_H + ART_GAP : -h / 2 + NAME_BLOCK + ART_GAP;
-    const dieR = showArt ? QUEUED_DIE_R : COMPACT_DIE_R;
-    const diePos = showArt
+    const dieR = parchment ? PARCHMENT_DIE_R : showArt ? QUEUED_DIE_R : COMPACT_DIE_R;
+    const diePos = parchment
         ? {
-            x: -ART_W / 2 + QUEUED_DIE_INSET + QUEUED_DIE_R,
-            y: artTop + QUEUED_DIE_INSET + QUEUED_DIE_R,
+            x: -ACTION_W / 2 + QUEUED_DIE_INSET + PARCHMENT_DIE_R,
+            y: h / 2 - QUEUED_DIE_INSET - PARCHMENT_DIE_R,
         }
-        : {
-            x: -ACTION_W / 2 + QUEUED_DIE_INSET + COMPACT_DIE_R,
-            y: -h / 2 + 10 + 12,
-        };
+        : showArt
+            ? {
+                x: -ART_W / 2 + QUEUED_DIE_INSET + QUEUED_DIE_R,
+                y: artTop + QUEUED_DIE_INSET + QUEUED_DIE_R,
+            }
+            : {
+                x: -ACTION_W / 2 + QUEUED_DIE_INSET + COMPACT_DIE_R,
+                y: -h / 2 + 10 + 12,
+            };
     const helpPos = showArt
         ? { x: ART_W / 2 - HELP_INSET, y: artTop + ART_H - HELP_INSET }
         : { x: ACTION_W / 2 - HELP_INSET, y: h / 2 - HELP_INSET };
-    return { h, showArt, artTop, artCenterY, rangesTop, diePos, dieR, helpPos };
+    return { h, showArt, parchment, artTop, artCenterY, rangesTop, diePos, dieR, helpPos };
 }
 
 /** Where a queued die sits relative to the action. */
@@ -86,14 +104,14 @@ export class Action extends Container {
     onPress: (() => void) | null = null;
     /** Pointer pressed on the queued die: the start of a drag to another action. */
     onDieGrab: ((e: FederatedPointerEvent) => void) | null = null;
-    private frame: Sprite | Graphics;
+    private frame: Container;
     private art: Sprite | Graphics | null = null;
     private nameText: Text;
     private rangeRows = new Container();
     private rangeGroups: { root: Container; index: number; }[] = [];
     private badge = new Container();
-    private helpIcon: Container;
-    private tooltip: Container;
+    private helpIcon: Container | null = null;
+    private tooltip: Container | null = null;
     private isSelected = false;
     private isQueued = false;
     private isDisabled = false;
@@ -105,17 +123,49 @@ export class Action extends Container {
         this.eventMode = 'static';
         this.cursor = 'pointer';
         this.layout = actionLayout();
-        const { h, showArt, artTop, artCenterY, rangesTop, diePos, dieR, helpPos } = this.layout;
+        const { h, parchment } = this.layout;
 
+        if (parchment) {
+            this.frame = drawParchmentFrame(ACTION_W, h);
+            this.addChild(this.frame);
+            this.nameText = this.buildParchmentBody();
+        } else {
+            this.frame = this.buildClassicFrame(assets);
+            this.nameText = this.buildClassicBody();
+        }
+
+        const { diePos, dieR } = this.layout;
+        this.badge.position.set(diePos.x, diePos.y);
+        this.badge.eventMode = 'none';
+        this.badge.cursor = 'grab';
+        this.badge.hitArea = { contains: (x: number, y: number) => Math.hypot(x, y) <= dieR + 6 } as never;
+        this.badge.on('pointerdown', (e) => {
+            e.stopPropagation();
+            this.onDieGrab?.(e);
+        });
+        this.addChild(this.badge);
+
+        this.hitArea = { contains: (x: number, y: number) => Math.abs(x) <= ACTION_W / 2 && Math.abs(y) <= h / 2 } as never;
+        this.on('pointerdown', () => {
+            if (this.isDisabled) return;
+            this.onPress?.();
+        });
+        this.on('pointerover', () => { if (!this.isDisabled && !this.isQueued) this.frame.tint = 0xffe0a0; });
+        this.on('pointerout', () => this.refreshTint());
+        this.refreshTint();
+        this.refreshRangeHighlight();
+    }
+
+    private buildClassicFrame(assets: GameAssets): Graphics {
+        const { h, showArt, artTop, artCenterY, rangesTop, helpPos } = this.layout;
         const g = new Graphics();
         g.roundRect(-ACTION_W / 2, -h / 2, ACTION_W, h, 10);
         g.fill({ color: 0x1a120c, alpha: 0.92 });
         g.stroke({ color: 0xd8c49a, width: 1.5, alpha: 0.72 });
-        this.frame = g;
-        this.addChild(this.frame);
+        this.addChild(g);
 
         if (showArt) {
-            const artTex = assets.tex(action.actionImage);
+            const artTex = assets.tex(this.action.actionImage);
             if (artTex) {
                 const sprite = new Sprite(artTex);
                 sprite.anchor.set(0.5);
@@ -132,52 +182,72 @@ export class Action extends Container {
             this.addChild(this.art);
         }
 
-        this.nameText = new Text({
-            text: action.actionName,
+        this.rangeRows.position.set(-ACTION_W / 2 + 14, rangesTop);
+        this.addChild(this.rangeRows);
+        this.buildClassicRangeGroups(this.action.actionAbilities);
+
+        this.tooltip = this.buildTooltip(this.action.actionDescription);
+        this.tooltip.visible = false;
+        this.helpIcon = this.buildHelpIcon(helpPos);
+        this.addChild(this.helpIcon);
+        this.addChild(this.tooltip);
+        return g;
+    }
+
+    private buildClassicBody(): Text {
+        const { h } = this.layout;
+        const nameText = new Text({
+            text: this.action.actionName,
             style: {
                 fontFamily: FONT_BODY, fontSize: 25, fill: COLORS.parchment, fontWeight: 'bold',
                 align: 'center',
             },
         });
-        this.nameText.anchor.set(0.5, 0);
-        this.nameText.position.set(0, -h / 2 + 10);
-        fitText(this.nameText, ACTION_W - 16);
-        this.addChild(this.nameText);
+        nameText.anchor.set(0.5, 0);
+        nameText.position.set(0, -h / 2 + 10);
+        fitText(nameText, ACTION_W - 16);
+        this.addChild(nameText);
+        return nameText;
+    }
 
-        this.rangeRows.position.set(-ACTION_W / 2 + 14, rangesTop);
+    /** Title, italic flavor, then outcomes from the highest die range down. */
+    private buildParchmentBody(): Text {
+        const { h } = this.layout;
+        const nameText = new Text({
+            text: this.action.actionName.toUpperCase(),
+            style: {
+                fontFamily: FONT_BODY, fontSize: 24, fill: PARCHMENT_INK, fontWeight: 'bold',
+                align: 'center',
+            },
+        });
+        nameText.anchor.set(0.5, 0);
+        nameText.position.set(0, -h / 2 + 20);
+        fitText(nameText, PARCHMENT_TEXT_W);
+        this.addChild(nameText);
+
+        const flavor = new Text({
+            text: this.action.actionDescription,
+            style: {
+                fontFamily: FONT_BODY, fontSize: 15, fill: 0x3a2a18, fontStyle: 'italic',
+                align: 'center', wordWrap: true, wordWrapWidth: PARCHMENT_TEXT_W,
+            },
+        });
+        flavor.anchor.set(0.5, 0);
+        flavor.position.set(0, nameText.position.y + nameText.height + 6);
+        this.addChild(flavor);
+
+        const headerRule = drawPlainRule(PARCHMENT_TEXT_W);
+        headerRule.position.set(0, flavor.position.y + flavor.height + 12);
+        this.addChild(headerRule);
+
+        this.rangeRows.position.set(0, headerRule.position.y + 16);
         this.addChild(this.rangeRows);
-        this.buildRangeGroups(action.actionAbilities);
-
-        this.badge.position.set(diePos.x, diePos.y);
-        this.badge.eventMode = 'none';
-        this.badge.cursor = 'grab';
-        this.badge.hitArea = { contains: (x: number, y: number) => Math.hypot(x, y) <= dieR + 6 } as never;
-        this.badge.on('pointerdown', (e) => {
-            e.stopPropagation();
-            this.onDieGrab?.(e);
-        });
-        this.addChild(this.badge);
-
-        this.tooltip = this.buildTooltip(action.actionDescription);
-        this.tooltip.visible = false;
-
-        this.helpIcon = this.buildHelpIcon(helpPos);
-        this.addChild(this.helpIcon);
-        this.addChild(this.tooltip);
-
-        this.hitArea = { contains: (x: number, y: number) => Math.abs(x) <= ACTION_W / 2 && Math.abs(y) <= h / 2 } as never;
-        this.on('pointerdown', () => {
-            if (this.isDisabled) return;
-            this.onPress?.();
-        });
-        this.on('pointerover', () => { if (!this.isDisabled && !this.isQueued) this.frame.tint = 0xffe0a0; });
-        this.on('pointerout', () => this.refreshTint());
-        this.refreshTint();
-        this.refreshRangeHighlight();
+        this.buildParchmentRangeGroups(this.action.actionAbilities);
+        return nameText;
     }
 
     /** One group per die range: the range on the left, its abilities stacked beside it. */
-    private buildRangeGroups(actionAbilities: AbilityTable): void {
+    private buildClassicRangeGroups(actionAbilities: AbilityTable): void {
         this.rangeRows.removeChildren().forEach((c) => c.destroy());
         this.rangeGroups = [];
         let y = 0;
@@ -206,6 +276,41 @@ export class Action extends Container {
         });
     }
 
+    /**
+     * Highest range first. A "N+" badge sits under an outcome and names the
+     * lowest roll that still earns the text above it.
+     */
+    private buildParchmentRangeGroups(actionAbilities: AbilityTable): void {
+        this.rangeRows.removeChildren().forEach((c) => c.destroy());
+        this.rangeGroups = [];
+        const ranges = rangesOf(actionAbilities);
+        let y = 0;
+        for (let i = ranges.length - 1; i >= 0; i--) {
+            const range = ranges[i];
+            const root = new Container();
+            root.position.set(0, y);
+            const line = new Text({
+                text: describeRange(range.values),
+                style: {
+                    fontFamily: FONT_BODY, fontSize: 18, fill: PARCHMENT_INK, fontWeight: 'bold',
+                    align: 'center', wordWrap: true, wordWrapWidth: PARCHMENT_TEXT_W,
+                },
+            });
+            line.anchor.set(0.5, 0);
+            root.addChild(line);
+            y += line.height + 12;
+            this.rangeRows.addChild(root);
+            this.rangeGroups.push({ root, index: i });
+
+            if (i > 0) {
+                const rule = drawThresholdRule(PARCHMENT_TEXT_W, `${range.lo}+`);
+                rule.position.set(0, y);
+                this.rangeRows.addChild(rule);
+                y += 22;
+            }
+        }
+    }
+
     private buildHelpIcon(pos: { x: number; y: number; }): Container {
         const wrap = new Container();
         const g = new Graphics();
@@ -224,8 +329,8 @@ export class Action extends Container {
         wrap.cursor = 'help';
         wrap.hitArea = { contains: (x: number, y: number) => Math.hypot(x, y) <= 16 } as never;
         wrap.on('pointerdown', (e) => e.stopPropagation());
-        wrap.on('pointerover', () => { this.tooltip.visible = true; });
-        wrap.on('pointerout', () => { this.tooltip.visible = false; });
+        wrap.on('pointerover', () => { if (this.tooltip) this.tooltip.visible = true; });
+        wrap.on('pointerout', () => { if (this.tooltip) this.tooltip.visible = false; });
         return wrap;
     }
 
@@ -290,6 +395,11 @@ export class Action extends Container {
 
     /** Keep the title clear of a queued die when the illustration is hidden. */
     private fitName(dieShown: boolean): void {
+        if (this.layout.parchment) {
+            fitText(this.nameText, PARCHMENT_TEXT_W);
+            this.nameText.position.x = 0;
+            return;
+        }
         const maxW = !this.layout.showArt && dieShown
             ? ACTION_W - 16 - this.layout.dieR * 2 - QUEUED_DIE_INSET
             : ACTION_W - 16;
