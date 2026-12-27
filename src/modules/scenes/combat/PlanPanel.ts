@@ -1,8 +1,10 @@
 // Planning dock: pick a die (tray or chip) and click an action to queue it, or drag
 // the die there. A queued die can be dragged on to another free action.
-// Queues lock permanently; the planner may reorder their own queue first.
-import { Container, Text, type DestroyOptions, type FederatedPointerEvent } from "pixi.js";
+// Once every die has an action, the Next button locks the plan for good.
+import gsap from "gsap";
+import { Container, Graphics, Text, type DestroyOptions, type FederatedPointerEvent } from "pixi.js";
 import { Action, ACTION_H, ACTION_W, QUEUED_DIE_POS, QUEUED_DIE_R } from "../../../entities/Action";
+import { drawHealthBar } from "../../../entities/HealthPlate";
 import { Button } from "../../../ui/Button";
 import { makeDieFace } from "../../../ui/DieFace";
 import { fitText } from "../../../ui/fit-text";
@@ -11,41 +13,41 @@ import { type GameAssets } from "../../../game/assets";
 import { CLASS_DEFS } from "../../0-config";
 import { type EncounterState, type HeroState } from "../../9-state";
 import { getHero } from "../../9-state";
-import { actionsFor } from "../../encounter";
+import { actionsFor, isPlanComplete } from "../../encounter";
 import { statusName } from "../../8-statuses";
 import { COLORS, FONT_BODY } from "../../../game/theme";
-import { killDeep } from "../../../game/motion";
+import { dur, killDeep } from "../../../game/motion";
 
 export interface PlanCallbacks {
     onPlanDie(dieIndex: number, actionIndex: number): void;
     /** A die was dragged onto an action; it may already be queued on another one. */
     onDropDie(dieIndex: number, actionIndex: number): void;
     onUnplanDie(dieIndex: number): void;
-    onReorder(dieIndices: number[]): void;
     onLock(): void;
     onHint(msg: string): void;
 }
 
-// Top-center window: planner name and status, dice, then the scaled board (TRAY_PLAN_RECT). Right column: the queue.
-export const PLAN_TOP = { x: 760, y: 86, w: 400, h: 350 };
-export const PLAN_RIGHT = { x: 1642, y: 760, w: 264, h: 308 };
+// Top-center window, from top to bottom: planner name, health bar, statuses, dice,
+// the scaled board (TRAY_PLAN_RECT), then the prompt or the Next button.
+export const PLAN_TOP = { x: 760, y: 86, w: 400, h: 470 };
 
-const HEADER_Y = PLAN_TOP.y + 50;
-const HEADER_W = PLAN_TOP.w - PANEL_INSET * 2;
-const CHIP_R = 40;
-const CHIP_Y = 224;
-const CHIP_GAP = 120;
+const CENTER_X = PLAN_TOP.x + PLAN_TOP.w / 2;
+const CONTENT_W = PLAN_TOP.w - PANEL_INSET * 2;
+const NAME_Y = 134;
+const HEALTH_Y = 160;
+const HEALTH_W = 240;
+const STATUS_Y = 196;
+const CHIP_R = 46;
+const CHIP_Y = 272;
+const CHIP_GAP = 136;
+const FOOTER_Y = 490;
 /** Distance between dice; more than three move closer together to stay inside the window. */
-const chipGap = (count: number) => Math.min(CHIP_GAP, (HEADER_W - CHIP_R * 2) / Math.max(count - 1, 1));
+const chipGap = (count: number) => Math.min(CHIP_GAP, (CONTENT_W - CHIP_R * 2) / Math.max(count - 1, 1));
 const chipX = (i: number, count: number) => {
-    const cx = PLAN_TOP.x + PLAN_TOP.w / 2;
-    return cx + (i - (Math.max(count, 1) - 1) / 2) * chipGap(count);
+    return CENTER_X + (i - (Math.max(count, 1) - 1) / 2) * chipGap(count);
 };
 const ACTION_Y = 1068 - ACTION_H / 2;
 const actionX = (i: number) => 508 + ACTION_W / 2 + i * (ACTION_W + 10);
-const QUEUE_X = PLAN_RIGHT.x + 16;
-const QUEUE_Y = 874;
-const QUEUE_ROW = 54;
 /** Pointer travel (design px) that turns a press on a die into a drag. */
 const DRAG_THRESHOLD = 8;
 
@@ -74,10 +76,12 @@ interface DieDrag {
 export class PlanPanel extends Container {
     private actions = new Map<number, Action>();
     private chips = new Container();
-    private queueList = new Container();
     private plannerLabel: Text;
+    private healthBar = new Graphics();
     private statusLabel: Text;
-    private lockBtn: Button;
+    private prompt: Text;
+    private nextBtn: Button;
+    private isReady = false;
     selectedDie: number | null = null;
     private diceCount = 2;
     private inFlight = new Set<string>();
@@ -93,22 +97,57 @@ export class PlanPanel extends Container {
             text: '',
             style: { fontFamily: FONT_BODY, fontSize: 34, fill: COLORS.goldBright, fontWeight: 'bold' },
         });
-        this.plannerLabel.anchor.set(0, 0.5);
-        this.plannerLabel.position.set(PLAN_TOP.x + PANEL_INSET, HEADER_Y);
-        this.addChild(this.plannerLabel);
+        this.plannerLabel.anchor.set(0.5);
+        this.plannerLabel.position.set(CENTER_X, NAME_Y);
+        this.healthBar.position.set(CENTER_X - HEALTH_W / 2, HEALTH_Y);
+        this.addChild(this.plannerLabel, this.healthBar);
         this.statusLabel = new Text({
             text: '',
-            style: { fontFamily: FONT_BODY, fontSize: 24, fill: COLORS.parchment, fontWeight: 'bold' },
+            style: { fontFamily: FONT_BODY, fontSize: 20, fill: COLORS.parchment },
         });
-        this.statusLabel.anchor.set(1, 0.5);
-        this.statusLabel.position.set(PLAN_TOP.x + PLAN_TOP.w - PANEL_INSET, HEADER_Y);
+        this.statusLabel.anchor.set(0.5);
+        this.statusLabel.position.set(CENTER_X, STATUS_Y);
         this.addChild(this.statusLabel);
         this.addChild(this.chips);
-        this.addChild(this.queueList);
-        this.lockBtn = new Button(assets, 'LOCK QUEUE', 232, 62, { gold: true, fontSize: 26 });
-        this.lockBtn.position.set(PLAN_RIGHT.x + PLAN_RIGHT.w / 2, 1024);
-        this.lockBtn.onPress = () => cb.onLock();
-        this.addChild(this.lockBtn);
+        this.prompt = new Text({
+            text: 'Select an action for each die.',
+            style: { fontFamily: FONT_BODY, fontSize: 24, fill: COLORS.parchment },
+        });
+        fitText(this.prompt, CONTENT_W);
+        this.prompt.anchor.set(0.5);
+        this.prompt.position.set(CENTER_X, FOOTER_Y);
+        this.nextBtn = new Button(assets, 'NEXT', 200, 60, { gold: true, fontSize: 28 });
+        this.nextBtn.position.set(CENTER_X, FOOTER_Y);
+        this.nextBtn.onPress = () => cb.onLock();
+        this.addChild(this.prompt, this.nextBtn);
+        this.setReady(false, true);
+    }
+
+    /** Blend between the prompt and the Next button. */
+    private setReady(isReady: boolean, isInstant = false): void {
+        if (isReady === this.isReady && !isInstant) {
+            return;
+        }
+        this.isReady = isReady;
+        // A button that is fading out must not take clicks.
+        this.nextBtn.eventMode = isReady ? 'static' : 'none';
+        const [shown, hidden] = isReady ? [this.nextBtn, this.prompt] : [this.prompt, this.nextBtn];
+        gsap.killTweensOf([shown, hidden]);
+        shown.visible = true;
+        if (isInstant) {
+            shown.alpha = 1;
+            hidden.alpha = 0;
+            hidden.visible = false;
+            return;
+        }
+        gsap.to(hidden, { alpha: 0, duration: dur(0.2), ease: 'power1.in', onComplete: () => { hidden.visible = false; } });
+        gsap.to(shown, { alpha: 1, duration: dur(0.3), delay: dur(0.18), ease: 'power1.out' });
+    }
+
+    /** Planning is over: drop any drag, and start the next round from the prompt. */
+    close(): void {
+        this.cancelDrag();
+        this.setReady(false, true);
     }
 
     getChipDesignPos(dieIndex: number): { x: number; y: number; } {
@@ -262,9 +301,13 @@ export class PlanPanel extends Container {
         }
         this.plannerLabel.text = hero ? hero.name : '';
         this.statusLabel.text = hero ? plannerStatus(hero) : '';
-        // Plain HP keeps its size; a long name or a list of statuses shrinks to share the row.
-        fitText(this.statusLabel, HEADER_W * 0.5);
-        fitText(this.plannerLabel, HEADER_W - this.statusLabel.width - 16);
+        fitText(this.plannerLabel, CONTENT_W);
+        fitText(this.statusLabel, CONTENT_W);
+        this.healthBar.clear();
+        if (hero) {
+            drawHealthBar(this.healthBar, HEALTH_W, hero.hp, hero.maxHp);
+        }
+        this.setReady(!!hero && isPlanComplete(hero));
         this.diceCount = hero?.dice.length ?? 2;
         this.chips.removeChildren().forEach((c) => c.destroy());
         // Rebuild actions for the planner's class.
@@ -314,7 +357,6 @@ export class PlanPanel extends Container {
             chip.position.set(chipX(i, hero.dice.length), CHIP_Y);
             this.chips.addChild(chip);
         });
-        this.refreshQueueList(enc, hero);
         // Rebuilt mid-drag: show the drag on the new actions.
         this.showDragOnActions(hero);
     }
@@ -357,85 +399,14 @@ export class PlanPanel extends Container {
         return wrap;
     }
 
-    private displayOrder(hero: HeroState): number[] {
-        const plannedIdx = hero.planned.map((p, i) => (p ? i : -1)).filter((i) => i >= 0);
-        const order = (hero as HeroState & { order?: number[]; }).order;
-        if (order && order.length === plannedIdx.length && plannedIdx.every((i) => order.includes(i))) {
-            return [...order];
-        }
-        return plannedIdx;
-    }
-
-    private refreshQueueList(enc: EncounterState, hero: HeroState): void {
-        void enc;
-        this.queueList.removeChildren().forEach((c) => c.destroy());
-        const title = new Text({
-            text: 'Queue — resolves in this order',
-            style: { fontFamily: FONT_BODY, fontSize: 21, fill: COLORS.goldBright, fontWeight: 'bold', wordWrap: true, wordWrapWidth: PLAN_RIGHT.w - 32 },
-        });
-        title.position.set(QUEUE_X, 790);
-        this.queueList.addChild(title);
-        
-        const order = this.displayOrder(hero);
-        order.forEach(
-            (dieIdx, pos) => {
-                const actionDef = actionsFor(hero.classId)[hero.planned[dieIdx]!.actionIndex];
-                const rowY = QUEUE_Y + pos * QUEUE_ROW;
-                const die = makeDieFace(hero.dice[dieIdx], 20, { rimColor: CLASS_DEFS[hero.classId].rimColor });
-                die.position.set(QUEUE_X + 42, rowY);
-                this.queueList.addChild(die);
-                const place = new Text({
-                    text: `${pos + 1}.`,
-                    style: { fontFamily: FONT_BODY, fontSize: 22, fill: COLORS.parchment },
-                });
-                place.anchor.set(0, 0.5);
-                place.position.set(QUEUE_X, rowY);
-                this.queueList.addChild(place);
-                const row = new Text({
-                    text: actionDef.actionName,
-                    style: { fontFamily: FONT_BODY, fontSize: 20, fill: COLORS.parchment, wordWrap: true, wordWrapWidth: 96 },
-                });
-                row.anchor.set(0, 0.5);
-                row.position.set(QUEUE_X + 70, rowY);
-                this.queueList.addChild(row);
-                const up = new Button(this.assets, '↑', 34, 34, { fontSize: 20 });
-                // A lone arrow sits at the right edge.
-                up.position.set(pos < order.length - 1 ? 1844 : 1882, rowY);
-                up.visible = pos > 0;
-                up.onPress = () => this.swap(hero, order, pos, pos - 1);
-                this.queueList.addChild(up);
-                const down = new Button(this.assets, '↓', 34, 34, { fontSize: 20 });
-                down.position.set(1882, rowY);
-                down.visible = pos < order.length - 1;
-                down.onPress = () => this.swap(hero, order, pos, pos + 1);
-                this.queueList.addChild(down);
-            }
-        );
-        
-        const unused = hero.dice.length - order.length;
-        if (unused > 0) {
-            const note = new Text({
-                text: `${unused} unspent ${unused === 1 ? 'die' : 'dice'} will be lost.`,
-                style: { fontFamily: FONT_BODY, fontSize: 20, fill: COLORS.parchmentDim },
-            });
-            note.position.set(QUEUE_X, QUEUE_Y - 14 + order.length * QUEUE_ROW);
-            this.queueList.addChild(note);
-        }
-    }
-
-    private swap(_hero: HeroState, order: number[], a: number, b: number): void {
-        const next = [...order];
-        [next[a], next[b]] = [next[b], next[a]];
-        this.cb.onReorder(next);
-    }
-
     dispose(): void {
         killDeep(this);
     }
 }
 
+/** Block and statuses such as bleeding; empty for most turns. */
 function plannerStatus(hero: HeroState): string {
-    const parts = [`HP ${hero.hp}/${hero.maxHp}`];
+    const parts: string[] = [];
     if (hero.block) {
         parts.push(`Block ${hero.block}`);
     }
