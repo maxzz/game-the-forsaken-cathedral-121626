@@ -39,6 +39,9 @@ export interface OverlayActions {
     getIntentVisible(): boolean;
     /** Show or hide the boss intent panel. */
     setIntentVisible(visible: boolean): void;
+    getActionArtVisible(): boolean;
+    /** Show or hide the illustrations on planning actions. */
+    setActionArtVisible(visible: boolean): void;
 }
 
 //---------------------------------------------------------------------------
@@ -201,24 +204,54 @@ export class DebugOverlay {
         }
 
         //-------------------------------------------------------------------
-        // Intent panel visibility
+        // Intent panel and action image visibility
 
         panel.append(this.intentToggle());
+        panel.append(this.actionArtToggle());
     }
 
     /** Checkbox at the bottom of the panel: show or hide the boss intent window. */
     private intentToggle(): HTMLElement {
+        return this.checkboxRow(
+            'Intent panel',
+            'Show or hide the boss intent panel.',
+            this.actions.getIntentVisible(),
+            (on) => this.actions.setIntentVisible(on),
+            true,
+        );
+    }
+
+    /** Checkbox under the intent toggle: show or hide planning-action illustrations. */
+    private actionArtToggle(): HTMLElement {
+        return this.checkboxRow(
+            'Action images',
+            'Show or hide the illustrations on planning actions. Hidden images shorten each action.',
+            this.actions.getActionArtVisible(),
+            (on) => this.actions.setActionArtVisible(on),
+            false,
+        );
+    }
+
+    private checkboxRow(
+        label: string,
+        title: string,
+        checked: boolean,
+        onChange: (on: boolean) => void,
+        first: boolean,
+    ): HTMLElement {
         const row = this.doc.createElement('label');
-        row.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:8px;border-top:1px solid #6b4f1d;cursor:pointer';
-        row.title = 'Show or hide the boss intent panel.';
+        row.style.cssText = first
+            ? 'display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:8px;border-top:1px solid #6b4f1d;cursor:pointer'
+            : 'display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer';
+        row.title = title;
         const box = this.doc.createElement('input');
         box.type = 'checkbox';
-        box.checked = this.actions.getIntentVisible();
+        box.checked = checked;
         box.style.cssText = 'width:14px;height:14px;accent-color:#e0b860;cursor:pointer';
         box.addEventListener('change', () => {
-            this.actions.setIntentVisible(box.checked);
+            onChange(box.checked);
         });
-        row.append(box, this.el('span', 'Intent panel', ''));
+        row.append(box, this.el('span', label, ''));
         return row;
     }
 

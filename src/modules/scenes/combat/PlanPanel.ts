@@ -3,7 +3,7 @@
 // Once every die has an action, the Next button locks the plan for good.
 import gsap from "gsap";
 import { Container, Graphics, Text, type DestroyOptions, type FederatedPointerEvent } from "pixi.js";
-import { Action, ACTION_H, ACTION_W, QUEUED_DIE_POS, QUEUED_DIE_R } from "../../../entities/Action";
+import { Action, ACTION_W, actionHeight, queuedDiePos, queuedDieRadius } from "../../../entities/Action";
 import { drawHealthBar } from "../../../entities/HealthPlate";
 import { Button } from "../../../ui/Button";
 import { makeDieFace } from "../../../ui/DieFace";
@@ -46,7 +46,8 @@ const chipGap = (count: number) => Math.min(CHIP_GAP, (CONTENT_W - CHIP_R * 2) /
 const chipX = (i: number, count: number) => {
     return CENTER_X + (i - (Math.max(count, 1) - 1) / 2) * chipGap(count);
 };
-const ACTION_Y = 1068 - ACTION_H / 2;
+const ACTION_BOTTOM = 1068;
+const actionY = () => ACTION_BOTTOM - actionHeight() / 2;
 const actionX = (i: number) => 508 + ACTION_W / 2 + i * (ACTION_W + 10);
 /** Pointer travel (design px) that turns a press on a die into a drag. */
 const DRAG_THRESHOLD = 8;
@@ -156,7 +157,8 @@ export class PlanPanel extends Container {
 
     /** Where a die lands when queued onto an action. */
     getActionDesignPos(actionIndex: number): { x: number; y: number; } {
-        return { x: actionX(actionIndex) + QUEUED_DIE_POS.x, y: ACTION_Y + QUEUED_DIE_POS.y };
+        const die = queuedDiePos();
+        return { x: actionX(actionIndex) + die.x, y: actionY() + die.y };
     }
 
     /** While a die flies to its action, the action waits to show the die's face. */
@@ -199,7 +201,7 @@ export class PlanPanel extends Container {
             return;
         }
         const fromAction = hero.planned[dieIndex]?.actionIndex ?? null;
-        const ghost = makeDieFace(hero.dice[dieIndex], QUEUED_DIE_R, {
+        const ghost = makeDieFace(hero.dice[dieIndex], queuedDieRadius(), {
             rimColor: CLASS_DEFS[hero.classId].rimColor,
             glowColor: COLORS.goldBright,
         });
@@ -264,7 +266,7 @@ export class PlanPanel extends Container {
 
     private actionAt(p: Point): number | null {
         for (const i of this.actions.keys()) {
-            if (Math.abs(p.x - actionX(i)) <= ACTION_W / 2 && Math.abs(p.y - ACTION_Y) <= ACTION_H / 2) {
+            if (Math.abs(p.x - actionX(i)) <= ACTION_W / 2 && Math.abs(p.y - actionY()) <= actionHeight() / 2) {
                 return i;
             }
         }
@@ -326,7 +328,7 @@ export class PlanPanel extends Container {
         actions.forEach(
             (actionDef, i) => {
                 const action = new Action(this.assets, actionDef, i, def.rimColor);
-                action.position.set(actionX(i), ACTION_Y);
+                action.position.set(actionX(i), actionY());
                 action.onPress = () => {
                     if (this.selectedDie === null) {
                         this.cb.onHint('Pick one of your dice first.');
