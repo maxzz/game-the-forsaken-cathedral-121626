@@ -5,10 +5,11 @@
 import { type Store } from "../game/store";
 import { beginCampaign, type AppState } from "../modules/app";
 import { ChordBuffer, isChordPress } from "./chord";
-import { clearScene, browserStorage, readFlag, readIntentVisible, readSceneRaw, readSlowdown, writeFlag, writeIntentVisible, writeSceneRaw, writeSlowdown, type KeyValue } from "./8-1-storage";
+import { clearScene, browserStorage, readActionArtVisible, readFlag, readIntentVisible, readSceneRaw, readSlowdown, writeActionArtVisible, writeFlag, writeIntentVisible, writeSceneRaw, writeSlowdown, type KeyValue } from "./8-1-storage";
 import { captureSnapshot, parseSnapshot } from "./8-2-snapshot";
 import { clampSlowdown, defeatBoss, jumpToChest, jumpToFinale, jumpToRoom, jumpToRoster, reloadScene, restoreSnapshot, setBossHp, setHeroHp } from "./apply";
 import { type CampaignState } from "../modules/campaign";
+import { setActionArtVisible as applyActionArtVisible } from "../game/action-art";
 import { setIntentPanelVisible } from "../game/intent-panel";
 import { setAttackSlowdown } from "../game/motion";
 import { DebugOverlay } from "./0-overlay";
@@ -42,11 +43,13 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
     let enabled = readFlag(kv);
     let lastRaw: string | null = null;
 
-    // The saved attack slowdown and intent-panel checkbox apply only while debug mode is on.
+    // The saved attack slowdown, intent-panel checkbox, and action-image checkbox apply only while debug mode is on.
     let slowdown = clampSlowdown(readSlowdown(kv));
     let intentVisible = readIntentVisible(kv);
+    let actionArtVisible = readActionArtVisible(kv);
     setAttackSlowdown(enabled ? slowdown : 1);
     setIntentPanelVisible(enabled ? intentVisible : true);
+    applyActionArtVisible(enabled ? actionArtVisible : true);
 
     const state = (): AppState => store.state;
 
@@ -160,6 +163,13 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
             setIntentPanelVisible(visible);
             store.notify();
         },
+        getActionArtVisible: () => actionArtVisible,
+        setActionArtVisible(visible) {
+            actionArtVisible = visible;
+            writeActionArtVisible(kv, visible);
+            applyActionArtVisible(visible);
+            store.notify();
+        },
     });
     overlay.setVisible(enabled);
 
@@ -171,6 +181,7 @@ export function installDebug(host: DebugHost, options: DebugOptions = {}): void 
         else clearScene(kv);
         setAttackSlowdown(on ? slowdown : 1);
         setIntentPanelVisible(on ? intentVisible : true);
+        applyActionArtVisible(on ? actionArtVisible : true);
         overlay.setVisible(on);
         store.notify();
     };

@@ -7,7 +7,7 @@ import {
 } from "../../src/debug/apply";
 import { applyUpgrade, chestOptions, type CampaignState } from "../../src/modules/campaign";
 import { captureSnapshot, parseSnapshot } from "../../src/debug/8-2-snapshot";
-import { INTENT_KEY, SLOWDOWN_KEY, readIntentVisible, readSlowdown, writeIntentVisible, writeSlowdown } from "../../src/debug/8-1-storage";
+import { ACTION_ART_KEY, INTENT_KEY, SLOWDOWN_KEY, readActionArtVisible, readIntentVisible, readSlowdown, writeActionArtVisible, writeIntentVisible, writeSlowdown } from "../../src/debug/8-1-storage";
 
 function startedCampaign(): AppState {
     const state = createAppState();
@@ -84,6 +84,24 @@ describe('intent panel visibility', () => {
         writeIntentVisible(kv, false);
         expect(map.has(INTENT_KEY)).toBe(false);
         expect(readIntentVisible(kv)).toBe(false);
+    });
+});
+
+describe('action image visibility', () => {
+    it('defaults to shown and saves only the hidden state', () => {
+        const map = new Map<string, string>();
+        const kv = {
+            getItem: (k: string) => map.get(k) ?? null,
+            setItem: (k: string, v: string) => void map.set(k, v),
+            removeItem: (k: string) => void map.delete(k),
+        };
+        expect(readActionArtVisible(kv)).toBe(true);
+        writeActionArtVisible(kv, false);
+        expect(readActionArtVisible(kv)).toBe(false);
+        expect(map.get(ACTION_ART_KEY)).toBe('0');
+        writeActionArtVisible(kv, true);
+        expect(map.has(ACTION_ART_KEY)).toBe(false);
+        expect(readActionArtVisible(kv)).toBe(true);
     });
 });
 
