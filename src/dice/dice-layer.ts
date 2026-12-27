@@ -18,9 +18,9 @@ export const TRAY_RECT: TrayRect = { x: 470, y: 548, w: 980, h: 312 };
  * The same frame (same aspect) once the throw is over: a smaller board under the planner's dice.
  * The visible board is about a third of the frame's width, so the frame is wider than the window around it.
  */
-const PLAN_TRAY_W = 880;
+const PLAN_TRAY_W = 700;
 const PLAN_TRAY_H = PLAN_TRAY_W * TRAY_ASPECT;
-const PLAN_TRAY_CENTER = { x: 960, y: 354 };
+const PLAN_TRAY_CENTER = { x: 960, y: 410 };
 export const TRAY_PLAN_RECT: TrayRect = {
     x: PLAN_TRAY_CENTER.x - PLAN_TRAY_W / 2,
     y: PLAN_TRAY_CENTER.y - PLAN_TRAY_H / 2,

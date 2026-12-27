@@ -205,33 +205,21 @@ export function unplanDie(enc: EncounterState, heroId: string, dieIndex: number)
     hero.planned[dieIndex] = null;
 }
 
-/** Reorder the planning hero's own queue (by dieIndex order list). */
-export function reorderQueue(enc: EncounterState, heroId: string, dieIndices: number[]): void {
-    if (enc.phase !== 'plan' || enc.plannerId !== heroId) {
-        return;
-    }
-    const hero = getHero(enc, heroId);
-    if (!hero) {
-        return;
-    }
-    // planned is indexed by die; reorder is expressed as the order dice will resolve,
-    // stored on a parallel array the resolution builder reads.
-    (hero as HeroState & { order?: number[]; }).order = dieIndices;
+/** True once every die of the hero has an action. */
+export function isPlanComplete(hero: HeroState): boolean {
+    return hero.planned.length > 0 && hero.planned.every((p) => p !== null);
 }
 
-/** Lock the planner's queue permanently; pass planning to the next living acolyte. */
+/** Lock the planner's queue permanently, resolving in dice order; pass planning to the next living acolyte. */
 export function lockQueue(enc: EncounterState, heroId: string): string | null {
     if (enc.phase !== 'plan') return 'Not planning right now.';
     if (enc.plannerId !== heroId) return 'Only the planning acolyte can lock.';
     const hero = getHero(enc, heroId);
     if (!hero) return 'No such acolyte.';
-    const order = (hero as HeroState & { order?: number[]; }).order;
     const plannedIdx = hero.planned.map((p, i) => (p ? i : -1)).filter((i) => i >= 0);
-    const seq = order && order.length === plannedIdx.length && plannedIdx.every((i) => order.includes(i)) ? order : plannedIdx;
-    hero.queue = seq.map((i) => ({ dieIndex: i, actionIndex: hero.planned[i]!.actionIndex, die: hero.dice[i] }));
+    hero.queue = plannedIdx.map((i) => ({ dieIndex: i, actionIndex: hero.planned[i]!.actionIndex, die: hero.dice[i] }));
     hero.planned = hero.dice.map(() => null);
     hero.locked = true;
-    delete (hero as HeroState & { order?: number[]; }).order;
     const actions = actionsFor(hero.classId);
     pushLog(enc, `${hero.name} locks the queue: ${hero.queue.map((q) => actions[q.actionIndex].actionName).join(' → ') || '(nothing — dice lost)'}.`);
     // Next planner = first living hero (roster order) whose queue is not locked.

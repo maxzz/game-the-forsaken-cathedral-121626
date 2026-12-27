@@ -14,7 +14,8 @@ interface DieMap { heroId: string | null; dieIndex: number; }
 
 /** Size of a queued die relative to one lying on the planning board, matching its face on the action. */
 const ACTION_DIE_SCALE = 1.7 * (1300 / TRAY_PLAN_RECT.w);
-const ZONE_RADIUS = 28;
+/** Click radius of a die on the planning board (design px); larger would cover its neighbours. */
+const ZONE_RADIUS = 20;
 
 export class DiceDirector {
     readonly layer = new DiceLayer();

@@ -20,7 +20,7 @@ import { DEFEAT_LINES } from "../0-config";
 import { combatCardById } from "../../entities/8-cards-definitions";
 import { abilitiesFor } from "../8-effects";
 import { isFinalScene } from "../campaign";
-import { confirmOrder, finishIntro, heroAttacksAgain, lockQueue, movePlannedDie, planDie, resolveNext, reorderQueue, rollRound, setTurnOrder, unplanDie, type ResolutionEvent } from "../encounter";
+import { confirmOrder, finishIntro, heroAttacksAgain, isPlanComplete, lockQueue, movePlannedDie, planDie, resolveNext, rollRound, setTurnOrder, unplanDie, type ResolutionEvent } from "../encounter";
 import { type EncounterState } from "../9-state";
 import { getHero } from "../9-state";
 import { seededRng, type Rng } from "../dice-random";
@@ -156,13 +156,6 @@ export class CombatScene extends Scene {
             onPlanDie: (dieIndex, actionIndex) => this.handlePlan(dieIndex, actionIndex),
             onDropDie: (dieIndex, actionIndex) => this.handleDrop(dieIndex, actionIndex),
             onUnplanDie: (dieIndex) => this.handleUnplan(dieIndex),
-            onReorder: (order) => {
-                const planner = enc.plannerId;
-                if (planner) {
-                    reorderQueue(enc, planner, order);
-                }
-                this.refresh();
-            },
             onLock: () => this.doLock(),
             onConfirm: () => this.doConfirm(),
             onStep: () => void this.runResolve(false),
@@ -398,6 +391,11 @@ export class CombatScene extends Scene {
         }
         const enc = this.enc;
         if (enc.phase !== 'plan' || !enc.plannerId) {
+            return;
+        }
+        // Enter and Space also land here before the Next button is shown; the window's prompt says what is missing.
+        const planner = getHero(enc, enc.plannerId);
+        if (!planner || !isPlanComplete(planner)) {
             return;
         }
         const err = lockQueue(enc, enc.plannerId);
