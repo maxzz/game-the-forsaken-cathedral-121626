@@ -7,7 +7,7 @@ import {
 } from "../../src/debug/apply";
 import { applyUpgrade, chestOptions, type CampaignState } from "../../src/modules/campaign";
 import { captureSnapshot, parseSnapshot } from "../../src/debug/8-2-snapshot";
-import { ACTION_ART_KEY, INTENT_KEY, SLOWDOWN_KEY, readActionArtVisible, readIntentVisible, readSlowdown, writeActionArtVisible, writeIntentVisible, writeSlowdown } from "../../src/debug/8-1-storage";
+import { ACTION_ART_KEY, CLASSIC_CARDS_KEY, INTENT_KEY, SLOWDOWN_KEY, readActionArtVisible, readClassicCards, readIntentVisible, readSlowdown, writeActionArtVisible, writeClassicCards, writeIntentVisible, writeSlowdown } from "../../src/debug/8-1-storage";
 
 function startedCampaign(): AppState {
     const state = createAppState();
@@ -102,6 +102,24 @@ describe('action image visibility', () => {
         writeActionArtVisible(kv, true);
         expect(map.has(ACTION_ART_KEY)).toBe(false);
         expect(readActionArtVisible(kv)).toBe(true);
+    });
+});
+
+describe('classic action cards', () => {
+    it('defaults to parchment and saves only the classic state', () => {
+        const map = new Map<string, string>();
+        const kv = {
+            getItem: (k: string) => map.get(k) ?? null,
+            setItem: (k: string, v: string) => void map.set(k, v),
+            removeItem: (k: string) => void map.delete(k),
+        };
+        expect(readClassicCards(kv)).toBe(false);
+        writeClassicCards(kv, true);
+        expect(readClassicCards(kv)).toBe(true);
+        expect(map.get(CLASSIC_CARDS_KEY)).toBe('1');
+        writeClassicCards(kv, false);
+        expect(map.has(CLASSIC_CARDS_KEY)).toBe(false);
+        expect(readClassicCards(kv)).toBe(false);
     });
 });
 

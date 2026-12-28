@@ -9,6 +9,7 @@ export const SCENE_KEY = 'forsaken-cathedral-debug-scene';
 export const SLOWDOWN_KEY = 'forsaken-cathedral-debug-slowdown';
 export const INTENT_KEY = 'forsaken-cathedral-debug-intent';
 export const ACTION_ART_KEY = 'forsaken-cathedral-debug-action-art';
+export const CLASSIC_CARDS_KEY = 'forsaken-cathedral-debug-classic-cards';
 
 export interface KeyValue {
     getItem(key: string): string | null;
@@ -120,6 +121,26 @@ export function writeActionArtVisible(kv: KeyValue | null, on: boolean): void {
     try {
         if (on) kv?.removeItem(ACTION_ART_KEY);
         else kv?.setItem(ACTION_ART_KEY, '0');
+    } catch {
+        /* ignore */
+    }
+}
+
+//---------------------------------------------------------------------------
+
+/** True only when the saved classic-cards checkbox is on. Default is parchment. */
+export function readClassicCards(kv: KeyValue | null): boolean {
+    try {
+        return kv?.getItem(CLASSIC_CARDS_KEY) === '1';
+    } catch {
+        return false;
+    }
+}
+
+export function writeClassicCards(kv: KeyValue | null, on: boolean): void {
+    try {
+        if (on) kv?.setItem(CLASSIC_CARDS_KEY, '1');
+        else kv?.removeItem(CLASSIC_CARDS_KEY);
     } catch {
         /* ignore */
     }

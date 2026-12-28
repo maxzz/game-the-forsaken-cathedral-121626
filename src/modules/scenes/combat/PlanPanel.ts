@@ -3,7 +3,7 @@
 // Once every die has an action, the Next button locks the plan for good.
 import gsap from "gsap";
 import { Container, Graphics, Text, type DestroyOptions, type FederatedPointerEvent } from "pixi.js";
-import { Action, ACTION_W, actionHeight, queuedDiePos, queuedDieRadius } from "../../../entities/Action";
+import { Action, actionHeight, actionWidth, queuedDiePos, queuedDieRadius } from "../../../entities/Action";
 import { drawHealthBar } from "../../../entities/HealthPlate";
 import { Button } from "../../../ui/Button";
 import { makeDieFace } from "../../../ui/DieFace";
@@ -15,7 +15,9 @@ import { type EncounterState, type HeroState } from "../../9-state";
 import { getHero } from "../../9-state";
 import { actionsFor, isPlanComplete } from "../../encounter";
 import { statusName } from "../../8-statuses";
-import { COLORS, FONT_BODY } from "../../../game/theme";
+import { isClassicActionCards } from "../../../game/action-style";
+import { COLORS, DESIGN_W, FONT_BODY } from "../../../game/theme";
+import { PARCHMENT_CARD_GAP } from "../../../ui/parchment-size";
 import { dur, killDeep } from "../../../game/motion";
 
 export interface PlanCallbacks {
@@ -47,8 +49,18 @@ const chipX = (i: number, count: number) => {
     return CENTER_X + (i - (Math.max(count, 1) - 1) / 2) * chipGap(count);
 };
 const ACTION_BOTTOM = 1068;
+const CLASSIC_ACTION_LEFT = 508;
+const CLASSIC_ACTION_GAP = 10;
 const actionY = () => ACTION_BOTTOM - actionHeight() / 2;
-const actionX = (i: number) => 508 + ACTION_W / 2 + i * (ACTION_W + 10);
+const actionX = (i: number) => {
+    const w = actionWidth();
+    if (isClassicActionCards()) {
+        return CLASSIC_ACTION_LEFT + w / 2 + i * (w + CLASSIC_ACTION_GAP);
+    }
+    const total = 5 * w + 4 * PARCHMENT_CARD_GAP;
+    const left = (DESIGN_W - total) / 2;
+    return left + w / 2 + i * (w + PARCHMENT_CARD_GAP);
+};
 /** Pointer travel (design px) that turns a press on a die into a drag. */
 const DRAG_THRESHOLD = 8;
 
@@ -266,7 +278,7 @@ export class PlanPanel extends Container {
 
     private actionAt(p: Point): number | null {
         for (const i of this.actions.keys()) {
-            if (Math.abs(p.x - actionX(i)) <= ACTION_W / 2 && Math.abs(p.y - actionY()) <= actionHeight() / 2) {
+            if (Math.abs(p.x - actionX(i)) <= actionWidth() / 2 && Math.abs(p.y - actionY()) <= actionHeight() / 2) {
                 return i;
             }
         }

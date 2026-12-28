@@ -17,4 +17,4 @@ export const COLORS = {
 
 export const FONT_TITLE = 'Almendra, serif';
 export const FONT_BODY = 'Almendra, serif';
-export const FONT_FACES = ['400 16px Almendra', '700 16px Almendra'] as const;
+export const FONT_FACES = ['400 16px Almendra', '700 16px Almendra', 'italic 400 16px Almendra'] as const;
