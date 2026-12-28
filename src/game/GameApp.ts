@@ -21,6 +21,7 @@ import { CathedralFinaleScene } from "../modules/scenes/3-0-scene-cathedral-fina
 import { EndingScene } from "../modules/scenes/3-1-scene-ending";
 import { killDeep } from "./motion";
 import { installDebug } from "../debug/1-install";
+import { parchmentCardSize } from "../ui/parchment-size";
 
 const BACKDROP_KEY: Record<string, string> = { cave1: 'backdrop_cave1', cave2: 'backdrop_cave2', lakeside: 'backdrop_lakeside' };
 const POOL_COLOR: Record<string, number> = { cave1: 0x2fd8c8, cave2: 0x37e08a, lakeside: 0x7fb8d8 };
@@ -44,6 +45,7 @@ export class GameApp {
 
     async init(): Promise<void> {
         await Promise.all(FONT_FACES.map((face) => document.fonts.load(face)));
+        await document.fonts.ready;
         await this.app.init({
             backgroundColor: 0x0a0806,
             antialias: true,
@@ -51,6 +53,7 @@ export class GameApp {
             autoDensity: true,
         });
         this.host.appendChild(this.app.canvas);
+        parchmentCardSize();
         this.app.stage.addChild(this.stageBox);
         this.viewport = new Viewport(this.stageBox);
         this.stageBox.addChild(this.sceneHolder);

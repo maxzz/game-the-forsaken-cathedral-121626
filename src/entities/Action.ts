@@ -16,10 +16,13 @@ import { killDeep } from "../game/motion";
 import {
     PARCHMENT_INK, describeRange, drawParchmentFrame, drawPlainRule, drawThresholdRule,
 } from "../ui/parchment-card";
+import {
+    PARCHMENT_FLAVOR_SIZE, PARCHMENT_OUTCOME_SIZE, PARCHMENT_TITLE_SIZE,
+    PARCHMENT_TITLE_TOP, parchmentCardSize, parchmentTextWidth,
+} from "../ui/parchment-size";
 
 export const ACTION_W = 216;
 export const ACTION_H = 472;
-export const PARCHMENT_H = 448;
 
 // The illustrations are 3:4, so the art box keeps that ratio.
 const ART_W = 196;
@@ -37,8 +40,6 @@ const RANGE_LINE = 21;
 const RANGE_GAP = 5;
 const RANGE_VALUE_X = 60;
 const HELP_INSET = 18;
-const PARCHMENT_PAD = 22;
-const PARCHMENT_TEXT_W = ACTION_W - PARCHMENT_PAD * 2;
 
 const ABILITY_ORDER: Abilities[] = ['damage', 'heal', 'treat', 'bleeding', 'weaken', 'augury'];
 
@@ -54,12 +55,21 @@ interface ActionLayout {
     helpPos: { x: number; y: number; };
 }
 
-/** Illustrated height, parchment height, or the shorter classic height when illustrations are hidden. */
+/** Classic width, or the shared parchment width derived from the tallest hero card. */
+export function actionWidth(): number {
+    return isClassicActionCards() ? ACTION_W : parchmentCardSize().w;
+}
+
+/** Illustrated height, parchment height from the tallest hero card, or the shorter classic height when illustrations are hidden. */
 export function actionHeight(): number {
     if (!isClassicActionCards()) {
-        return PARCHMENT_H;
+        return parchmentCardSize().h;
     }
     return isActionArtVisible() ? ACTION_H : ACTION_H - ART_H;
+}
+
+function parchmentTextW(): number {
+    return parchmentTextWidth(parchmentCardSize().w);
 }
 
 function actionLayout(): ActionLayout {
@@ -72,7 +82,7 @@ function actionLayout(): ActionLayout {
     const dieR = parchment ? PARCHMENT_DIE_R : showArt ? QUEUED_DIE_R : COMPACT_DIE_R;
     const diePos = parchment
         ? {
-            x: -ACTION_W / 2 + QUEUED_DIE_INSET + PARCHMENT_DIE_R,
+            x: -actionWidth() / 2 + QUEUED_DIE_INSET + PARCHMENT_DIE_R,
             y: h / 2 - QUEUED_DIE_INSET - PARCHMENT_DIE_R,
         }
         : showArt
@@ -125,8 +135,9 @@ export class Action extends Container {
         this.layout = actionLayout();
         const { h, parchment } = this.layout;
 
+        const w = actionWidth();
         if (parchment) {
-            this.frame = drawParchmentFrame(ACTION_W, h);
+            this.frame = drawParchmentFrame(w, h);
             this.addChild(this.frame);
             this.nameText = this.buildParchmentBody();
         } else {
@@ -145,7 +156,7 @@ export class Action extends Container {
         });
         this.addChild(this.badge);
 
-        this.hitArea = { contains: (x: number, y: number) => Math.abs(x) <= ACTION_W / 2 && Math.abs(y) <= h / 2 } as never;
+        this.hitArea = { contains: (x: number, y: number) => Math.abs(x) <= w / 2 && Math.abs(y) <= h / 2 } as never;
         this.on('pointerdown', () => {
             if (this.isDisabled) return;
             this.onPress?.();
@@ -213,30 +224,31 @@ export class Action extends Container {
     /** Title, italic flavor, then outcomes from the highest die range down. */
     private buildParchmentBody(): Text {
         const { h } = this.layout;
+        const textW = parchmentTextW();
         const nameText = new Text({
             text: this.action.actionName.toUpperCase(),
             style: {
-                fontFamily: FONT_BODY, fontSize: 24, fill: PARCHMENT_INK, fontWeight: 'bold',
+                fontFamily: FONT_BODY, fontSize: PARCHMENT_TITLE_SIZE, fill: PARCHMENT_INK, fontWeight: 'bold',
                 align: 'center',
             },
         });
         nameText.anchor.set(0.5, 0);
-        nameText.position.set(0, -h / 2 + 20);
-        fitText(nameText, PARCHMENT_TEXT_W);
+        nameText.position.set(0, -h / 2 + PARCHMENT_TITLE_TOP);
+        fitText(nameText, textW);
         this.addChild(nameText);
 
         const flavor = new Text({
             text: this.action.actionDescription,
             style: {
-                fontFamily: FONT_BODY, fontSize: 15, fill: 0x3a2a18, fontStyle: 'italic',
-                align: 'center', wordWrap: true, wordWrapWidth: PARCHMENT_TEXT_W,
+                fontFamily: FONT_BODY, fontSize: PARCHMENT_FLAVOR_SIZE, fill: 0x3a2a18, fontStyle: 'italic',
+                align: 'center', wordWrap: true, wordWrapWidth: textW,
             },
         });
         flavor.anchor.set(0.5, 0);
         flavor.position.set(0, nameText.position.y + nameText.height + 6);
         this.addChild(flavor);
 
-        const headerRule = drawPlainRule(PARCHMENT_TEXT_W);
+        const headerRule = drawPlainRule(textW);
         headerRule.position.set(0, flavor.position.y + flavor.height + 12);
         this.addChild(headerRule);
 
@@ -292,8 +304,8 @@ export class Action extends Container {
             const line = new Text({
                 text: describeRange(range.values),
                 style: {
-                    fontFamily: FONT_BODY, fontSize: 18, fill: PARCHMENT_INK, fontWeight: 'bold',
-                    align: 'center', wordWrap: true, wordWrapWidth: PARCHMENT_TEXT_W,
+                    fontFamily: FONT_BODY, fontSize: PARCHMENT_OUTCOME_SIZE, fill: PARCHMENT_INK, fontWeight: 'bold',
+                    align: 'center', wordWrap: true, wordWrapWidth: parchmentTextW(),
                 },
             });
             line.anchor.set(0.5, 0);
@@ -303,7 +315,7 @@ export class Action extends Container {
             this.rangeGroups.push({ root, index: i });
 
             if (i > 0) {
-                const rule = drawThresholdRule(PARCHMENT_TEXT_W, `${range.lo}+`);
+                const rule = drawThresholdRule(parchmentTextW(), `${range.lo}+`);
                 rule.position.set(0, y);
                 this.rangeRows.addChild(rule);
                 y += 22;
@@ -396,7 +408,7 @@ export class Action extends Container {
     /** Keep the title clear of a queued die when the illustration is hidden. */
     private fitName(dieShown: boolean): void {
         if (this.layout.parchment) {
-            fitText(this.nameText, PARCHMENT_TEXT_W);
+            fitText(this.nameText, parchmentTextW());
             this.nameText.position.x = 0;
             return;
         }
