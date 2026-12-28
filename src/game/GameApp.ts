@@ -7,7 +7,7 @@ import gsap from "gsap";
 import { Store } from "./store";
 import { Viewport } from "./viewport";
 import { loadGameAssets, type GameAssets } from "./assets";
-import { setParchmentTexture } from "../ui/parchment-card";
+import { setDividerTexture, setParchmentTexture } from "../ui/parchment-card";
 import { AudioDirector } from "./audio";
 import { Toast } from "../ui/Toast";
 import { COLORS, DESIGN_H, DESIGN_W, FONT_FACES, FONT_TITLE } from "./theme";
@@ -76,6 +76,10 @@ export class GameApp {
         const parchment = this.assets.tex('parchment_card');
         if (parchment) {
             setParchmentTexture(parchment);
+        }
+        const divider = this.assets.tex('parchment_divider');
+        if (divider) {
+            setDividerTexture(divider);
         }
         loading.destroy();
 

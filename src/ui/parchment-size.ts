@@ -5,14 +5,14 @@ import { heroActionDefs, type HeroAction } from "../entities/8-actions-definitio
 import { rangesOf } from "../modules/8-effects";
 import { DESIGN_W, FONT_BODY } from "../game/theme";
 import { fitText } from "./fit-text";
-import { describeRange } from "./parchment-card";
+import { describeRange, PARCHMENT_DIVIDER_H } from "./parchment-card";
 
 export const PARCHMENT_PAD = 22;
 export const PARCHMENT_TITLE_TOP = 18;
 export const PARCHMENT_TITLE_SIZE = 26;
 export const PARCHMENT_FLAVOR_SIZE = 15;
 export const PARCHMENT_OUTCOME_SIZE = 18;
-export const PARCHMENT_PAD_BOTTOM = 36;
+export const PARCHMENT_PAD_BOTTOM = 46;
 /** Poker-card width / height. */
 export const PARCHMENT_RATIO = 2.5 / 3.5;
 
@@ -109,7 +109,7 @@ export function measureParchmentContent(action: HeroAction, cardW: number): numb
         y += line.height + 12;
         line.destroy();
         if (i > 0) {
-            y += 22;
+            y += PARCHMENT_DIVIDER_H;
         }
     }
     return y + PARCHMENT_PAD_BOTTOM;

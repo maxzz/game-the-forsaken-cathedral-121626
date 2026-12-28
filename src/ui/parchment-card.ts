@@ -5,21 +5,27 @@ import { type AbilityValues, type Abilities } from "../entities/8-actions-defini
 import { FONT_BODY } from "../game/theme";
 
 const INK = 0x2a1c10;
-const RULE = 0x8a6a32;
 const GOLD = 0xd4b15a;
 const GOLD_BRIGHT = 0xf0d78a;
 const PURPLE = 0x3a1d4a;
 const PURPLE_DEEP = 0x24102e;
-const BADGE = 0x4a2158;
-const BADGE_INK = 0xf3e4c0;
-
 const ABILITY_ORDER: Abilities[] = ['damage', 'heal', 'treat', 'bleeding', 'weaken', 'augury'];
 
 let parchmentTex: Texture | null = null;
+let dividerTex: Texture | null = null;
+let bodyGlowTex: Texture | null = null;
+
+/** Vertical space reserved for one golden threshold divider. */
+export const PARCHMENT_DIVIDER_H = 28;
 
 /** Use the generated parchment scan once the game assets have loaded. */
 export function setParchmentTexture(tex: Texture): void {
     parchmentTex = tex;
+}
+
+/** Use the generated golden divider ornament once the game assets have loaded. */
+export function setDividerTexture(tex: Texture): void {
+    dividerTex = tex;
 }
 
 /** Aged paper fill. Prefers the generated scan; falls back to a plain wash. */
@@ -114,6 +120,42 @@ export function drawParchmentHeader(w: number, h: number, bottomY: number): Cont
     return wrap;
 }
 
+/** Soft radial highlight for the card body beneath the header. */
+export function drawBodyGlow(w: number, h: number, headerBottom: number): Sprite {
+    const top = headerBottom + 2;
+    const bottom = h / 2 - 14;
+    const bodyH = Math.max(24, bottom - top);
+    const sprite = new Sprite(bodyGlowTexture());
+    sprite.anchor.set(0.5);
+    sprite.width = w - 30;
+    sprite.height = bodyH;
+    sprite.position.set(0, top + bodyH / 2);
+    sprite.alpha = 0.92;
+    return sprite;
+}
+
+function bodyGlowTexture(): Texture {
+    if (bodyGlowTex) {
+        return bodyGlowTex;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+        bodyGlowTex = Texture.WHITE;
+        return bodyGlowTex;
+    }
+    const glow = ctx.createRadialGradient(128, 118, 12, 128, 128, 128);
+    glow.addColorStop(0, 'rgba(255, 248, 226, 0.88)');
+    glow.addColorStop(0.42, 'rgba(255, 238, 200, 0.38)');
+    glow.addColorStop(1, 'rgba(255, 238, 200, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 256, 256);
+    bodyGlowTex = Texture.from(canvas);
+    return bodyGlowTex;
+}
+
 function cornerFlourishes(w: number, h: number): Graphics {
     const g = new Graphics();
     const inset = 18;
@@ -134,32 +176,32 @@ function cornerFlourishes(w: number, h: number): Graphics {
     return g;
 }
 
-/** Divider with a purple "N+" badge, matching the parchment card design. */
+/** Golden swirled divider with the threshold label on the central plaque. */
 export function drawThresholdRule(width: number, label: string): Container {
     const wrap = new Container();
-    const g = new Graphics();
-    const half = width / 2;
-    const gap = 28;
-    g.moveTo(-half, 0);
-    g.lineTo(-gap, 0);
-    g.moveTo(gap, 0);
-    g.lineTo(half, 0);
-    g.stroke({ color: RULE, width: 1.4, alpha: 0.95 });
-    for (const x of [-half, half]) {
-        g.poly([x, -3.2, x + 3.2, 0, x, 3.2, x - 3.2, 0]);
-        g.fill({ color: GOLD });
+    if (dividerTex) {
+        const ornament = new Sprite(dividerTex);
+        ornament.anchor.set(0.5);
+        ornament.width = width;
+        ornament.height = width * (dividerTex.height / Math.max(dividerTex.width, 1));
+        wrap.addChild(ornament);
+    } else {
+        const g = new Graphics();
+        const half = width / 2;
+        g.moveTo(-half, 0);
+        g.lineTo(-34, 0);
+        g.moveTo(34, 0);
+        g.lineTo(half, 0);
+        g.stroke({ color: GOLD, width: 1.6, alpha: 0.95 });
+        g.roundRect(-32, -11, 64, 22, 6);
+        g.fill({ color: 0xc9a24a });
+        g.stroke({ color: GOLD_BRIGHT, width: 1.4 });
+        wrap.addChild(g);
     }
-    wrap.addChild(g);
-
-    const badge = new Graphics();
-    badge.poly([-24, 0, -14, -11, 14, -11, 24, 0, 14, 11, -14, 11]);
-    badge.fill({ color: BADGE });
-    badge.stroke({ color: GOLD, width: 1.6 });
-    wrap.addChild(badge);
 
     const text = new Text({
         text: label,
-        style: { fontFamily: FONT_BODY, fontSize: 15, fill: BADGE_INK, fontWeight: 'bold' },
+        style: { fontFamily: FONT_BODY, fontSize: 13, fill: INK, fontWeight: 'bold' },
     });
     text.anchor.set(0.5);
     wrap.addChild(text);

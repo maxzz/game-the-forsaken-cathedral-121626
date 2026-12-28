@@ -14,7 +14,8 @@ import { makeDieFace } from "../ui/DieFace";
 import { fitText } from "../ui/fit-text";
 import { killDeep } from "../game/motion";
 import {
-    PARCHMENT_INK, describeRange, drawParchmentFrame, drawParchmentHeader, drawThresholdRule,
+    PARCHMENT_DIVIDER_H, PARCHMENT_INK, describeRange, drawBodyGlow, drawParchmentFrame,
+    drawParchmentHeader, drawThresholdRule,
 } from "../ui/parchment-card";
 import {
     PARCHMENT_FLAVOR_SIZE, PARCHMENT_OUTCOME_SIZE, PARCHMENT_TITLE_SIZE,
@@ -250,6 +251,7 @@ export class Action extends Container {
 
         const headerBottom = flavor.position.y + flavor.height + 10;
         this.addChildAt(drawParchmentHeader(actionWidth(), h, headerBottom), 1);
+        this.addChildAt(drawBodyGlow(actionWidth(), h, headerBottom), 2);
 
         this.rangeRows.position.set(0, headerBottom + 14);
         this.addChild(this.rangeRows);
@@ -315,9 +317,9 @@ export class Action extends Container {
 
             if (i > 0) {
                 const rule = drawThresholdRule(parchmentTextW(), `${range.lo}+`);
-                rule.position.set(0, y);
+                rule.position.set(0, y + PARCHMENT_DIVIDER_H / 2);
                 this.rangeRows.addChild(rule);
-                y += 22;
+                y += PARCHMENT_DIVIDER_H;
             }
         }
     }
