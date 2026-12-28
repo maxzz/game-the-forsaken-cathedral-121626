@@ -17,7 +17,12 @@ const ABILITY_ORDER: Abilities[] = ['damage', 'heal', 'treat', 'bleeding', 'weak
 
 let parchmentTex: Texture | null = null;
 
-/** Aged paper fill, generated once and reused by every parchment card. */
+/** Use the generated parchment scan once the game assets have loaded. */
+export function setParchmentTexture(tex: Texture): void {
+    parchmentTex = tex;
+}
+
+/** Aged paper fill. Prefers the generated scan; falls back to a plain wash. */
 export function parchmentTexture(): Texture {
     if (parchmentTex) {
         return parchmentTex;
@@ -36,37 +41,6 @@ export function parchmentTexture(): Texture {
     wash.addColorStop(1, '#d4b57a');
     ctx.fillStyle = wash;
     ctx.fillRect(0, 0, 256, 512);
-
-    for (let i = 0; i < 3200; i++) {
-        const x = (i * 73) % 256;
-        const y = (i * 149) % 512;
-        const a = 0.04 + ((i * 17) % 10) / 140;
-        ctx.fillStyle = i % 3 === 0 ? `rgba(120,82,36,${a})` : `rgba(255,244,214,${a})`;
-        ctx.fillRect(x, y, 1 + (i % 2), 1);
-    }
-
-    const stains: Array<[number, number, number, number, string]> = [
-        [38, 70, 46, 28, 'rgba(150,104,48,0.16)'],
-        [190, 140, 52, 34, 'rgba(132,88,40,0.14)'],
-        [70, 280, 60, 40, 'rgba(120,78,34,0.13)'],
-        [200, 390, 48, 36, 'rgba(140,96,42,0.15)'],
-        [120, 460, 70, 30, 'rgba(110,72,30,0.14)'],
-        [30, 430, 40, 26, 'rgba(160,112,52,0.12)'],
-        [128, 40, 80, 22, 'rgba(170,120,55,0.10)'],
-    ];
-    for (const [x, y, rx, ry, color] of stains) {
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.ellipse(x, y, rx, ry, 0.4, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    const vignette = ctx.createRadialGradient(128, 240, 80, 128, 256, 280);
-    vignette.addColorStop(0, 'rgba(90,58,22,0)');
-    vignette.addColorStop(1, 'rgba(90,58,22,0.28)');
-    ctx.fillStyle = vignette;
-    ctx.fillRect(0, 0, 256, 512);
-
     parchmentTex = Texture.from(canvas);
     return parchmentTex;
 }
@@ -74,10 +48,15 @@ export function parchmentTexture(): Texture {
 /** Purple outer frame, gold lining, parchment fill, and corner flourishes. */
 export function drawParchmentFrame(w: number, h: number): Container {
     const wrap = new Container();
-    const g = new Graphics();
     const hw = w / 2;
     const hh = h / 2;
 
+    const shadow = new Graphics();
+    shadow.roundRect(-hw + 4, -hh + 7, w, h, 16);
+    shadow.fill({ color: 0x000000, alpha: 0.38 });
+    wrap.addChild(shadow);
+
+    const g = new Graphics();
     g.roundRect(-hw, -hh, w, h, 16);
     g.fill({ color: PURPLE_DEEP });
     g.roundRect(-hw + 2, -hh + 2, w - 4, h - 4, 14);
@@ -86,7 +65,6 @@ export function drawParchmentFrame(w: number, h: number): Container {
     g.stroke({ color: GOLD, width: 2.6 });
     g.roundRect(-hw + 8, -hh + 8, w - 16, h - 16, 10);
     g.stroke({ color: GOLD_BRIGHT, width: 1.2, alpha: 0.85 });
-
     wrap.addChild(g);
 
     const paper = new Sprite(parchmentTexture());
@@ -95,12 +73,44 @@ export function drawParchmentFrame(w: number, h: number): Container {
     paper.height = h - 22;
     wrap.addChild(paper);
 
+    const shade = new Graphics();
+    shade.roundRect(-hw + 11, -hh + 11, w - 22, h - 22, 7);
+    shade.stroke({ color: 0x3a2410, width: 10, alpha: 0.2 });
+    wrap.addChild(shade);
+
     const trim = new Graphics();
     trim.roundRect(-hw + 11, -hh + 11, w - 22, h - 22, 7);
     trim.stroke({ color: 0x6a4a22, width: 1.2, alpha: 0.55 });
     wrap.addChild(trim);
 
     wrap.addChild(cornerFlourishes(w, h));
+    return wrap;
+}
+
+/**
+ * Darker title band with a rule underneath, matching the reference card header.
+ * `bottomY` is in card-local coordinates, origin at the card center.
+ */
+export function drawParchmentHeader(w: number, h: number, bottomY: number): Container {
+    const wrap = new Container();
+    const inset = 12;
+    const top = -h / 2 + inset;
+    const bandH = Math.max(0, bottomY - top);
+    const g = new Graphics();
+    g.rect(-w / 2 + inset, top, w - inset * 2, bandH);
+    g.fill({ color: 0xa87432, alpha: 0.42 });
+    g.rect(-w / 2 + inset, top, w - inset * 2, bandH);
+    g.fill({ color: 0x5a3814, alpha: 0.16 });
+    wrap.addChild(g);
+
+    const rule = new Graphics();
+    rule.moveTo(-w / 2 + 18, bottomY);
+    rule.lineTo(w / 2 - 18, bottomY);
+    rule.stroke({ color: 0x4a3014, width: 1.8, alpha: 0.9 });
+    rule.moveTo(-w / 2 + 18, bottomY + 1.6);
+    rule.lineTo(w / 2 - 18, bottomY + 1.6);
+    rule.stroke({ color: 0xe8d09a, width: 1, alpha: 0.45 });
+    wrap.addChild(rule);
     return wrap;
 }
 
@@ -120,20 +130,6 @@ function cornerFlourishes(w: number, h: number): Graphics {
         g.stroke({ color: GOLD, width: 1.6, alpha: 0.9 });
         g.circle(x + sx * 5, y + sy * 5, 1.6);
         g.fill({ color: GOLD_BRIGHT, alpha: 0.9 });
-    }
-    return g;
-}
-
-/** Thin rule with diamond ends, used under the flavor text. */
-export function drawPlainRule(width: number): Graphics {
-    const g = new Graphics();
-    const half = width / 2;
-    g.moveTo(-half, 0);
-    g.lineTo(half, 0);
-    g.stroke({ color: RULE, width: 1.4, alpha: 0.9 });
-    for (const x of [-half, half]) {
-        g.poly([x, -3.2, x + 3.2, 0, x, 3.2, x - 3.2, 0]);
-        g.fill({ color: GOLD });
     }
     return g;
 }

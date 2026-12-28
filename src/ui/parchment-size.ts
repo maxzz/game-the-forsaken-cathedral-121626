@@ -8,8 +8,8 @@ import { fitText } from "./fit-text";
 import { describeRange } from "./parchment-card";
 
 export const PARCHMENT_PAD = 22;
-export const PARCHMENT_TITLE_TOP = 20;
-export const PARCHMENT_TITLE_SIZE = 24;
+export const PARCHMENT_TITLE_TOP = 18;
+export const PARCHMENT_TITLE_SIZE = 26;
 export const PARCHMENT_FLAVOR_SIZE = 15;
 export const PARCHMENT_OUTCOME_SIZE = 18;
 export const PARCHMENT_PAD_BOTTOM = 36;
@@ -93,7 +93,7 @@ export function measureParchmentContent(action: HeroAction, cardW: number): numb
             align: 'center', wordWrap: true, wordWrapWidth: textW,
         },
     });
-    let y = PARCHMENT_TITLE_TOP + nameText.height + 6 + flavor.height + 12 + 16;
+    let y = PARCHMENT_TITLE_TOP + nameText.height + 5 + flavor.height + 10 + 14;
     nameText.destroy();
     flavor.destroy();
 
