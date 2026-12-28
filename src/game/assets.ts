@@ -67,6 +67,8 @@ export async function loadGameAssets(onProgress?: (p: number) => void): Promise<
         { alias: 'card_frame', src: '/assets/ui/card_frame.webp' },
         { alias: 'parchment_card', src: '/assets/ui/parchment_card.webp' },
         { alias: 'parchment_divider', src: '/assets/ui/parchment_divider.webp' },
+        { alias: 'parchment_frame', src: '/assets/ui/parchment_frame.webp' },
+        { alias: 'parchment_frame_selected', src: '/assets/ui/parchment_frame_selected.webp' },
     ];
 
     const optionalArt: AssetDef[] = [

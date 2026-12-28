@@ -13,19 +13,29 @@ const ABILITY_ORDER: Abilities[] = ['damage', 'heal', 'treat', 'bleeding', 'weak
 
 let parchmentTex: Texture | null = null;
 let dividerTex: Texture | null = null;
+let frameTex: Texture | null = null;
+let selectedFrameTex: Texture | null = null;
 let bodyGlowTex: Texture | null = null;
 
-/** Vertical space reserved for one golden threshold divider. */
-export const PARCHMENT_DIVIDER_H = 28;
+/** Vertical space reserved for one threshold divider. */
+export const PARCHMENT_DIVIDER_H = 26;
+const FRAME_LABEL = 'parchment-frame';
+const BADGE_INK = 0xf4ead0;
 
 /** Use the generated parchment scan once the game assets have loaded. */
 export function setParchmentTexture(tex: Texture): void {
     parchmentTex = tex;
 }
 
-/** Use the generated golden divider ornament once the game assets have loaded. */
+/** Use the generated threshold divider once the game assets have loaded. */
 export function setDividerTexture(tex: Texture): void {
     dividerTex = tex;
+}
+
+/** Use the generated card frames once the game assets have loaded. */
+export function setParchmentFrameTextures(normal: Texture, selected: Texture | null): void {
+    frameTex = normal;
+    selectedFrameTex = selected;
 }
 
 /** Aged paper fill. Prefers the generated scan; falls back to a plain wash. */
@@ -51,7 +61,7 @@ export function parchmentTexture(): Texture {
     return parchmentTex;
 }
 
-/** Purple outer frame, gold lining, parchment fill, and corner flourishes. */
+/** Parchment fill under a generated outer rim and gold inner border. */
 export function drawParchmentFrame(w: number, h: number): Container {
     const wrap = new Container();
     const hw = w / 2;
@@ -61,6 +71,27 @@ export function drawParchmentFrame(w: number, h: number): Container {
     shadow.roundRect(-hw + 4, -hh + 7, w, h, 16);
     shadow.fill({ color: 0x000000, alpha: 0.38 });
     wrap.addChild(shadow);
+
+    const paper = new Sprite(parchmentTexture());
+    paper.anchor.set(0.5);
+    paper.width = w - 8;
+    paper.height = h - 8;
+    wrap.addChild(paper);
+
+    const shade = new Graphics();
+    shade.roundRect(-hw + 16, -hh + 16, w - 32, h - 32, 8);
+    shade.stroke({ color: 0x3a2410, width: 8, alpha: 0.16 });
+    wrap.addChild(shade);
+
+    if (frameTex) {
+        const frame = new Sprite(frameTex);
+        frame.label = FRAME_LABEL;
+        frame.anchor.set(0.5);
+        frame.width = w;
+        frame.height = h;
+        wrap.addChild(frame);
+        return wrap;
+    }
 
     const g = new Graphics();
     g.roundRect(-hw, -hh, w, h, 16);
@@ -72,51 +103,36 @@ export function drawParchmentFrame(w: number, h: number): Container {
     g.roundRect(-hw + 8, -hh + 8, w - 16, h - 16, 10);
     g.stroke({ color: GOLD_BRIGHT, width: 1.2, alpha: 0.85 });
     wrap.addChild(g);
-
-    const paper = new Sprite(parchmentTexture());
-    paper.anchor.set(0.5);
-    paper.width = w - 22;
-    paper.height = h - 22;
-    wrap.addChild(paper);
-
-    const shade = new Graphics();
-    shade.roundRect(-hw + 11, -hh + 11, w - 22, h - 22, 7);
-    shade.stroke({ color: 0x3a2410, width: 10, alpha: 0.2 });
-    wrap.addChild(shade);
-
-    const trim = new Graphics();
-    trim.roundRect(-hw + 11, -hh + 11, w - 22, h - 22, 7);
-    trim.stroke({ color: 0x6a4a22, width: 1.2, alpha: 0.55 });
-    wrap.addChild(trim);
-
     wrap.addChild(cornerFlourishes(w, h));
     return wrap;
 }
 
+/** Swap in the thicker selected frame when that texture is available. */
+export function setParchmentFrameSelected(frame: Container, selected: boolean): void {
+    const sprite = frame.getChildByLabel(FRAME_LABEL);
+    if (!(sprite instanceof Sprite) || !frameTex) {
+        return;
+    }
+    sprite.texture = selected && selectedFrameTex ? selectedFrameTex : frameTex;
+}
+
 /**
- * Darker title band with a rule underneath, matching the reference card header.
+ * Boxed title panel with a gold inner border, matching the reference card header.
  * `bottomY` is in card-local coordinates, origin at the card center.
  */
 export function drawParchmentHeader(w: number, h: number, bottomY: number): Container {
     const wrap = new Container();
-    const inset = 12;
+    const inset = 18;
     const top = -h / 2 + inset;
     const bandH = Math.max(0, bottomY - top);
     const g = new Graphics();
-    g.rect(-w / 2 + inset, top, w - inset * 2, bandH);
-    g.fill({ color: 0xa87432, alpha: 0.42 });
-    g.rect(-w / 2 + inset, top, w - inset * 2, bandH);
-    g.fill({ color: 0x5a3814, alpha: 0.16 });
+    g.roundRect(-w / 2 + inset, top, w - inset * 2, bandH, 4);
+    g.fill({ color: 0xc9a05a, alpha: 0.22 });
+    g.roundRect(-w / 2 + inset, top, w - inset * 2, bandH, 4);
+    g.stroke({ color: 0x8a6230, width: 2.2, alpha: 0.95 });
+    g.roundRect(-w / 2 + inset + 2, top + 2, w - inset * 2 - 4, Math.max(0, bandH - 4), 3);
+    g.stroke({ color: 0xe8d09a, width: 1, alpha: 0.45 });
     wrap.addChild(g);
-
-    const rule = new Graphics();
-    rule.moveTo(-w / 2 + 18, bottomY);
-    rule.lineTo(w / 2 - 18, bottomY);
-    rule.stroke({ color: 0x4a3014, width: 1.8, alpha: 0.9 });
-    rule.moveTo(-w / 2 + 18, bottomY + 1.6);
-    rule.lineTo(w / 2 - 18, bottomY + 1.6);
-    rule.stroke({ color: 0xe8d09a, width: 1, alpha: 0.45 });
-    wrap.addChild(rule);
     return wrap;
 }
 
@@ -176,32 +192,32 @@ function cornerFlourishes(w: number, h: number): Graphics {
     return g;
 }
 
-/** Golden swirled divider with the threshold label on the central plaque. */
+/** Thin gold rule with a dark badge for the threshold label. */
 export function drawThresholdRule(width: number, label: string): Container {
     const wrap = new Container();
     if (dividerTex) {
         const ornament = new Sprite(dividerTex);
         ornament.anchor.set(0.5);
         ornament.width = width;
-        ornament.height = width * (dividerTex.height / Math.max(dividerTex.width, 1));
+        ornament.height = Math.max(22, width * (dividerTex.height / Math.max(dividerTex.width, 1)));
         wrap.addChild(ornament);
     } else {
         const g = new Graphics();
         const half = width / 2;
         g.moveTo(-half, 0);
-        g.lineTo(-34, 0);
-        g.moveTo(34, 0);
+        g.lineTo(-28, 0);
+        g.moveTo(28, 0);
         g.lineTo(half, 0);
         g.stroke({ color: GOLD, width: 1.6, alpha: 0.95 });
-        g.roundRect(-32, -11, 64, 22, 6);
-        g.fill({ color: 0xc9a24a });
+        g.roundRect(-26, -10, 52, 20, 4);
+        g.fill({ color: 0x1c2a44 });
         g.stroke({ color: GOLD_BRIGHT, width: 1.4 });
         wrap.addChild(g);
     }
 
     const text = new Text({
         text: label,
-        style: { fontFamily: FONT_BODY, fontSize: 13, fill: INK, fontWeight: 'bold' },
+        style: { fontFamily: FONT_BODY, fontSize: 13, fill: BADGE_INK, fontWeight: 'bold' },
     });
     text.anchor.set(0.5);
     wrap.addChild(text);

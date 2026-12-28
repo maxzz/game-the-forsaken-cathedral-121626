@@ -15,7 +15,7 @@ import { fitText } from "../ui/fit-text";
 import { killDeep } from "../game/motion";
 import {
     PARCHMENT_DIVIDER_H, PARCHMENT_INK, describeRange, drawBodyGlow, drawParchmentFrame,
-    drawParchmentHeader, drawThresholdRule,
+    drawParchmentHeader, drawThresholdRule, setParchmentFrameSelected,
 } from "../ui/parchment-card";
 import {
     PARCHMENT_FLAVOR_SIZE, PARCHMENT_OUTCOME_SIZE, PARCHMENT_TITLE_SIZE,
@@ -316,7 +316,7 @@ export class Action extends Container {
             this.rangeGroups.push({ root, index: i });
 
             if (i > 0) {
-                const rule = drawThresholdRule(parchmentTextW(), `${range.lo}+`);
+                const rule = drawThresholdRule(actionWidth() - 28, `${range.lo}+`);
                 rule.position.set(0, y + PARCHMENT_DIVIDER_H / 2);
                 this.rangeRows.addChild(rule);
                 y += PARCHMENT_DIVIDER_H;
@@ -366,7 +366,12 @@ export class Action extends Container {
     }
 
     private refreshTint(): void {
-        this.frame.tint = this.isQueued ? 0xffd27a : this.isSelected ? 0xffe9a8 : this.isDisabled ? 0x6a6258 : 0xffffff;
+        if (this.layout.parchment) {
+            setParchmentFrameSelected(this.frame, this.isSelected || this.isQueued);
+            this.frame.tint = this.isDisabled ? 0x6a6258 : 0xffffff;
+        } else {
+            this.frame.tint = this.isQueued ? 0xffd27a : this.isSelected ? 0xffe9a8 : this.isDisabled ? 0x6a6258 : 0xffffff;
+        }
         this.alpha = this.isDisabled ? 0.62 : 1;
         this.cursor = this.isDisabled ? 'default' : 'pointer';
     }

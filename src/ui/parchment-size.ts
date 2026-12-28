@@ -7,12 +7,12 @@ import { DESIGN_W, FONT_BODY } from "../game/theme";
 import { fitText } from "./fit-text";
 import { describeRange, PARCHMENT_DIVIDER_H } from "./parchment-card";
 
-export const PARCHMENT_PAD = 22;
-export const PARCHMENT_TITLE_TOP = 18;
+export const PARCHMENT_PAD = 28;
+export const PARCHMENT_TITLE_TOP = 26;
 export const PARCHMENT_TITLE_SIZE = 26;
 export const PARCHMENT_FLAVOR_SIZE = 15;
 export const PARCHMENT_OUTCOME_SIZE = 18;
-export const PARCHMENT_PAD_BOTTOM = 46;
+export const PARCHMENT_PAD_BOTTOM = 50;
 /** Poker-card width / height. */
 export const PARCHMENT_RATIO = 2.5 / 3.5;
 
