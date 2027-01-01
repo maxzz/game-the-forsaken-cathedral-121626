@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "cleric_walk_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_walk_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 466,
+    "image": "walk_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 256,
+      "y": 496
+    },
+    "alignMode": "ground",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 85,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 493,
+          "contactX": 309.9,
+          "contactSpan": 18,
+          "appliedDx": 0,
+          "appliedDy": 3,
+          "driftX": 54.2,
+          "driftY": -3
+        },
+        {
+          "frame": 1,
+          "groundY": 490,
+          "contactX": 191.6,
+          "contactSpan": 31,
+          "appliedDx": 0,
+          "appliedDy": 6,
+          "driftX": -64.1,
+          "driftY": -6
+        },
+        {
+          "frame": 2,
+          "groundY": 497,
+          "contactX": 255.6,
+          "contactSpan": 34,
+          "appliedDx": 0,
+          "appliedDy": -1,
+          "driftX": -0.2,
+          "driftY": 1
+        },
+        {
+          "frame": 3,
+          "groundY": 497,
+          "contactX": 258.4,
+          "contactSpan": 35,
+          "appliedDx": 0,
+          "appliedDy": -1,
+          "driftX": 2.7,
+          "driftY": 1
+        },
+        {
+          "frame": 4,
+          "groundY": 491,
+          "contactX": 317.3,
+          "contactSpan": 17,
+          "appliedDx": 0,
+          "appliedDy": 5,
+          "driftX": 61.6,
+          "driftY": -5
+        },
+        {
+          "frame": 5,
+          "groundY": 493,
+          "contactX": 179.4,
+          "contactSpan": 33,
+          "appliedDx": 0,
+          "appliedDy": 3,
+          "driftX": -76.3,
+          "driftY": -3
+        },
+        {
+          "frame": 6,
+          "groundY": 498,
+          "contactX": 243.8,
+          "contactSpan": 35,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": -11.9,
+          "driftY": 2
+        },
+        {
+          "frame": 7,
+          "groundY": 498,
+          "contactX": 257.1,
+          "contactSpan": 35,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 1.4,
+          "driftY": 2
+        },
+        {
+          "frame": 8,
+          "groundY": 498,
+          "contactX": 261.2,
+          "contactSpan": 37,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 5.5,
+          "driftY": 2
+        },
+        {
+          "frame": 9,
+          "groundY": 492,
+          "contactX": 171.8,
+          "contactSpan": 29,
+          "appliedDx": 0,
+          "appliedDy": 4,
+          "driftX": -83.9,
+          "driftY": -4
+        },
+        {
+          "frame": 10,
+          "groundY": 492,
+          "contactX": 171.2,
+          "contactSpan": 28,
+          "appliedDx": 0,
+          "appliedDy": 4,
+          "driftX": -84.5,
+          "driftY": -4
+        },
+        {
+          "frame": 11,
+          "groundY": 498,
+          "contactX": 258.2,
+          "contactSpan": 36,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 2.5,
+          "driftY": 2
+        },
+        {
+          "frame": 12,
+          "groundY": 497,
+          "contactX": 255.9,
+          "contactSpan": 34,
+          "appliedDx": 0,
+          "appliedDy": -1,
+          "driftX": 0.2,
+          "driftY": 1
+        },
+        {
+          "frame": 13,
+          "groundY": 498,
+          "contactX": 296.7,
+          "contactSpan": 35,
+          "appliedDx": 0,
+          "appliedDy": -2,
+          "driftX": 41,
+          "driftY": 2
+        },
+        {
+          "frame": 14,
+          "groundY": 494,
+          "contactX": 194.5,
+          "contactSpan": 31,
+          "appliedDx": 0,
+          "appliedDy": 2,
+          "driftX": -61.2,
+          "driftY": -2
+        },
+        {
+          "frame": 15,
+          "groundY": 493,
+          "contactX": 195.1,
+          "contactSpan": 28,
+          "appliedDx": 0,
+          "appliedDy": 3,
+          "driftX": -60.6,
+          "driftY": -3
+        }
+      ]
+    }
+  }
+}

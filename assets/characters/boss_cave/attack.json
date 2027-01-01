@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "boss_cave_attack_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_cave_attack_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 463,
+    "image": "attack_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 373,
+      "y": 493
+    },
+    "alignMode": "feet",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 224,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 493,
+          "contactX": 370.3,
+          "contactSpan": 237,
+          "appliedDx": 3,
+          "appliedDy": 0,
+          "driftX": -2.7,
+          "driftY": 0
+        },
+        {
+          "frame": 1,
+          "groundY": 493,
+          "contactX": 372.8,
+          "contactSpan": 248,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.2,
+          "driftY": 0
+        },
+        {
+          "frame": 2,
+          "groundY": 493,
+          "contactX": 371.3,
+          "contactSpan": 251,
+          "appliedDx": 2,
+          "appliedDy": 0,
+          "driftX": -1.7,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 493,
+          "contactX": 373.2,
+          "contactSpan": 250,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.2,
+          "driftY": 0
+        },
+        {
+          "frame": 4,
+          "groundY": 493,
+          "contactX": 377.7,
+          "contactSpan": 245,
+          "appliedDx": -5,
+          "appliedDy": 0,
+          "driftX": 4.7,
+          "driftY": 0
+        },
+        {
+          "frame": 5,
+          "groundY": 493,
+          "contactX": 377.7,
+          "contactSpan": 245,
+          "appliedDx": -5,
+          "appliedDy": 0,
+          "driftX": 4.6,
+          "driftY": 0
+        },
+        {
+          "frame": 6,
+          "groundY": 496,
+          "contactX": 149.2,
+          "contactSpan": 39,
+          "appliedDx": 26,
+          "appliedDy": -3,
+          "driftX": -223.9,
+          "driftY": 3
+        },
+        {
+          "frame": 7,
+          "groundY": 493,
+          "contactX": 365.5,
+          "contactSpan": 293,
+          "appliedDx": 8,
+          "appliedDy": 0,
+          "driftX": -7.6,
+          "driftY": 0
+        },
+        {
+          "frame": 8,
+          "groundY": 493,
+          "contactX": 367.3,
+          "contactSpan": 297,
+          "appliedDx": 6,
+          "appliedDy": 0,
+          "driftX": -5.7,
+          "driftY": 0
+        },
+        {
+          "frame": 9,
+          "groundY": 493,
+          "contactX": 372.7,
+          "contactSpan": 246,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.4,
+          "driftY": 0
+        },
+        {
+          "frame": 10,
+          "groundY": 493,
+          "contactX": 372.5,
+          "contactSpan": 246,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -0.5,
+          "driftY": 0
+        },
+        {
+          "frame": 11,
+          "groundY": 493,
+          "contactX": 374.5,
+          "contactSpan": 246,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 1.5,
+          "driftY": 0
+        },
+        {
+          "frame": 12,
+          "groundY": 493,
+          "contactX": 377,
+          "contactSpan": 242,
+          "appliedDx": -4,
+          "appliedDy": 0,
+          "driftX": 4,
+          "driftY": 0
+        },
+        {
+          "frame": 13,
+          "groundY": 493,
+          "contactX": 380.4,
+          "contactSpan": 242,
+          "appliedDx": -7,
+          "appliedDy": 0,
+          "driftX": 7.4,
+          "driftY": 0
+        },
+        {
+          "frame": 14,
+          "groundY": 493,
+          "contactX": 378.8,
+          "contactSpan": 242,
+          "appliedDx": -6,
+          "appliedDy": 0,
+          "driftX": 5.8,
+          "driftY": 0
+        },
+        {
+          "frame": 15,
+          "groundY": 493,
+          "contactX": 379.5,
+          "contactSpan": 242,
+          "appliedDx": -6,
+          "appliedDy": 0,
+          "driftX": 6.4,
+          "driftY": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "cleric_idle_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_idle_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 469,
+    "image": "idle_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 8,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 225,
+      "y": 501
+    },
+    "alignMode": "feet",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 1,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 501,
+          "contactX": 224.8,
+          "contactSpan": 35,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.1,
+          "driftY": 0
+        },
+        {
+          "frame": 1,
+          "groundY": 501,
+          "contactX": 224.4,
+          "contactSpan": 36,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.5,
+          "driftY": 0
+        },
+        {
+          "frame": 2,
+          "groundY": 501,
+          "contactX": 224.5,
+          "contactSpan": 36,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.3,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 501,
+          "contactX": 224.5,
+          "contactSpan": 36,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.3,
+          "driftY": 0
+        },
+        {
+          "frame": 4,
+          "groundY": 501,
+          "contactX": 224.1,
+          "contactSpan": 36,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -0.7,
+          "driftY": 0
+        },
+        {
+          "frame": 5,
+          "groundY": 501,
+          "contactX": 224.1,
+          "contactSpan": 36,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -0.7,
+          "driftY": 0
+        },
+        {
+          "frame": 6,
+          "groundY": 501,
+          "contactX": 223.8,
+          "contactSpan": 37,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -1,
+          "driftY": 0
+        },
+        {
+          "frame": 7,
+          "groundY": 501,
+          "contactX": 224.1,
+          "contactSpan": 36,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -0.7,
+          "driftY": 0
+        },
+        {
+          "frame": 8,
+          "groundY": 501,
+          "contactX": 225,
+          "contactSpan": 35,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.1,
+          "driftY": 0
+        },
+        {
+          "frame": 9,
+          "groundY": 501,
+          "contactX": 225.3,
+          "contactSpan": 33,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.4,
+          "driftY": 0
+        },
+        {
+          "frame": 10,
+          "groundY": 501,
+          "contactX": 225.2,
+          "contactSpan": 33,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.4,
+          "driftY": 0
+        },
+        {
+          "frame": 11,
+          "groundY": 501,
+          "contactX": 225,
+          "contactSpan": 33,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.2,
+          "driftY": 0
+        },
+        {
+          "frame": 12,
+          "groundY": 500,
+          "contactX": 225.4,
+          "contactSpan": 34,
+          "appliedDx": -1,
+          "appliedDy": 1,
+          "driftX": 0.6,
+          "driftY": -1
+        },
+        {
+          "frame": 13,
+          "groundY": 500,
+          "contactX": 225.3,
+          "contactSpan": 33,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": 0.5,
+          "driftY": -1
+        },
+        {
+          "frame": 14,
+          "groundY": 500,
+          "contactX": 225.3,
+          "contactSpan": 34,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": 0.5,
+          "driftY": -1
+        },
+        {
+          "frame": 15,
+          "groundY": 500,
+          "contactX": 225,
+          "contactSpan": 33,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": 0.1,
+          "driftY": -1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+node_modules
+.env
+.env.local
+dist
+assets/source/temp/
+assets/source/ui/

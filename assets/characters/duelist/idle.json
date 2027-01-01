@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "duelist_idle_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_idle_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 458,
+    "image": "idle_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 8,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 221,
+      "y": 497
+    },
+    "alignMode": "feet",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 1,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 497,
+          "contactX": 220.4,
+          "contactSpan": 34,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -0.6,
+          "driftY": 0
+        },
+        {
+          "frame": 1,
+          "groundY": 497,
+          "contactX": 220.3,
+          "contactSpan": 34,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -0.7,
+          "driftY": 0
+        },
+        {
+          "frame": 2,
+          "groundY": 497,
+          "contactX": 220.3,
+          "contactSpan": 34,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -0.7,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 497,
+          "contactX": 220.7,
+          "contactSpan": 33,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.3,
+          "driftY": 0
+        },
+        {
+          "frame": 4,
+          "groundY": 497,
+          "contactX": 221,
+          "contactSpan": 32,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0,
+          "driftY": 0
+        },
+        {
+          "frame": 5,
+          "groundY": 496,
+          "contactX": 220.4,
+          "contactSpan": 36,
+          "appliedDx": 1,
+          "appliedDy": 1,
+          "driftX": -0.6,
+          "driftY": -1
+        },
+        {
+          "frame": 6,
+          "groundY": 497,
+          "contactX": 220.5,
+          "contactSpan": 32,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.5,
+          "driftY": 0
+        },
+        {
+          "frame": 7,
+          "groundY": 497,
+          "contactX": 220.8,
+          "contactSpan": 31,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.2,
+          "driftY": 0
+        },
+        {
+          "frame": 8,
+          "groundY": 497,
+          "contactX": 221.1,
+          "contactSpan": 32,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.1,
+          "driftY": 0
+        },
+        {
+          "frame": 9,
+          "groundY": 497,
+          "contactX": 221,
+          "contactSpan": 31,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0,
+          "driftY": 0
+        },
+        {
+          "frame": 10,
+          "groundY": 497,
+          "contactX": 221.3,
+          "contactSpan": 32,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.3,
+          "driftY": 0
+        },
+        {
+          "frame": 11,
+          "groundY": 497,
+          "contactX": 221.4,
+          "contactSpan": 32,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.4,
+          "driftY": 0
+        },
+        {
+          "frame": 12,
+          "groundY": 497,
+          "contactX": 221.5,
+          "contactSpan": 32,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 0.5,
+          "driftY": 0
+        },
+        {
+          "frame": 13,
+          "groundY": 497,
+          "contactX": 221.4,
+          "contactSpan": 32,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.4,
+          "driftY": 0
+        },
+        {
+          "frame": 14,
+          "groundY": 497,
+          "contactX": 221.5,
+          "contactSpan": 32,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 0.5,
+          "driftY": 0
+        },
+        {
+          "frame": 15,
+          "groundY": 497,
+          "contactX": 221.2,
+          "contactSpan": 30,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.2,
+          "driftY": 0
+        }
+      ]
+    }
+  }
+}

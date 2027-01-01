@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "duelist_walk_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "duelist_walk_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 446,
+    "image": "walk_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 260,
+      "y": 493
+    },
+    "alignMode": "ground",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 94,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 492,
+          "contactX": 322.4,
+          "contactSpan": 10,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": 62.5,
+          "driftY": -1
+        },
+        {
+          "frame": 1,
+          "groundY": 498,
+          "contactX": 256.7,
+          "contactSpan": 30,
+          "appliedDx": 0,
+          "appliedDy": -5,
+          "driftX": -3.1,
+          "driftY": 5
+        },
+        {
+          "frame": 2,
+          "groundY": 493,
+          "contactX": 267.5,
+          "contactSpan": 31,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 7.6,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 493,
+          "contactX": 269,
+          "contactSpan": 32,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 9.1,
+          "driftY": 0
+        },
+        {
+          "frame": 4,
+          "groundY": 497,
+          "contactX": 268.9,
+          "contactSpan": 34,
+          "appliedDx": 0,
+          "appliedDy": -4,
+          "driftX": 9,
+          "driftY": 4
+        },
+        {
+          "frame": 5,
+          "groundY": 497,
+          "contactX": 254,
+          "contactSpan": 32,
+          "appliedDx": 0,
+          "appliedDy": -4,
+          "driftX": -5.9,
+          "driftY": 4
+        },
+        {
+          "frame": 6,
+          "groundY": 490,
+          "contactX": 171.3,
+          "contactSpan": 190,
+          "appliedDx": 0,
+          "appliedDy": 3,
+          "driftX": -88.5,
+          "driftY": -3
+        },
+        {
+          "frame": 7,
+          "groundY": 492,
+          "contactX": 180,
+          "contactSpan": 174,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": -79.8,
+          "driftY": -1
+        },
+        {
+          "frame": 8,
+          "groundY": 491,
+          "contactX": 294.2,
+          "contactSpan": 164,
+          "appliedDx": 0,
+          "appliedDy": 2,
+          "driftX": 34.4,
+          "driftY": -2
+        },
+        {
+          "frame": 9,
+          "groundY": 498,
+          "contactX": 256.6,
+          "contactSpan": 31,
+          "appliedDx": 0,
+          "appliedDy": -5,
+          "driftX": -3.2,
+          "driftY": 5
+        },
+        {
+          "frame": 10,
+          "groundY": 498,
+          "contactX": 261.6,
+          "contactSpan": 31,
+          "appliedDx": 0,
+          "appliedDy": -5,
+          "driftX": 1.8,
+          "driftY": 5
+        },
+        {
+          "frame": 11,
+          "groundY": 499,
+          "contactX": 256.8,
+          "contactSpan": 27,
+          "appliedDx": 0,
+          "appliedDy": -6,
+          "driftX": -3.1,
+          "driftY": 6
+        },
+        {
+          "frame": 12,
+          "groundY": 498,
+          "contactX": 258.1,
+          "contactSpan": 30,
+          "appliedDx": 0,
+          "appliedDy": -5,
+          "driftX": -1.8,
+          "driftY": 5
+        },
+        {
+          "frame": 13,
+          "groundY": 493,
+          "contactX": 276.4,
+          "contactSpan": 29,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 16.6,
+          "driftY": 0
+        },
+        {
+          "frame": 14,
+          "groundY": 492,
+          "contactX": 165.8,
+          "contactSpan": 24,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": -94.1,
+          "driftY": -1
+        },
+        {
+          "frame": 15,
+          "groundY": 491,
+          "contactX": 324.4,
+          "contactSpan": 14,
+          "appliedDx": 0,
+          "appliedDy": 2,
+          "driftX": 64.6,
+          "driftY": -2
+        }
+      ]
+    }
+  }
+}

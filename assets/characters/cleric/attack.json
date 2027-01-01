@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "cleric_attack_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "cleric_attack_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 454,
+    "image": "attack_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 177,
+      "y": 496
+    },
+    "alignMode": "feet",
+    "qa": {
+      "pass": false,
+      "maxFeetDriftPx": 66,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 499,
+          "contactX": 224.4,
+          "contactSpan": 33,
+          "appliedDx": -26,
+          "appliedDy": -3,
+          "driftX": 47.3,
+          "driftY": 3
+        },
+        {
+          "frame": 1,
+          "groundY": 497,
+          "contactX": 179.6,
+          "contactSpan": 21,
+          "appliedDx": -3,
+          "appliedDy": -1,
+          "driftX": 2.5,
+          "driftY": 1
+        },
+        {
+          "frame": 2,
+          "groundY": 496,
+          "contactX": 171.3,
+          "contactSpan": 6,
+          "appliedDx": 6,
+          "appliedDy": 0,
+          "driftX": -5.8,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 494,
+          "contactX": 170.8,
+          "contactSpan": 5,
+          "appliedDx": 6,
+          "appliedDy": 2,
+          "driftX": -6.3,
+          "driftY": -2
+        },
+        {
+          "frame": 4,
+          "groundY": 493,
+          "contactX": 170.4,
+          "contactSpan": 4,
+          "appliedDx": 7,
+          "appliedDy": 3,
+          "driftX": -6.7,
+          "driftY": -3
+        },
+        {
+          "frame": 5,
+          "groundY": 452,
+          "contactX": 234.4,
+          "contactSpan": 6,
+          "appliedDx": -26,
+          "appliedDy": 44,
+          "driftX": 57.3,
+          "driftY": -44
+        },
+        {
+          "frame": 6,
+          "groundY": 430,
+          "contactX": 170.1,
+          "contactSpan": 3,
+          "appliedDx": 7,
+          "appliedDy": 66,
+          "driftX": -7,
+          "driftY": -66
+        },
+        {
+          "frame": 7,
+          "groundY": 430,
+          "contactX": 169.7,
+          "contactSpan": 2,
+          "appliedDx": 7,
+          "appliedDy": 66,
+          "driftX": -7.4,
+          "driftY": -66
+        },
+        {
+          "frame": 8,
+          "groundY": 496,
+          "contactX": 172.9,
+          "contactSpan": 10,
+          "appliedDx": 4,
+          "appliedDy": 0,
+          "driftX": -4.2,
+          "driftY": 0
+        },
+        {
+          "frame": 9,
+          "groundY": 496,
+          "contactX": 175.5,
+          "contactSpan": 15,
+          "appliedDx": 2,
+          "appliedDy": 0,
+          "driftX": -1.6,
+          "driftY": 0
+        },
+        {
+          "frame": 10,
+          "groundY": 496,
+          "contactX": 176.5,
+          "contactSpan": 17,
+          "appliedDx": 1,
+          "appliedDy": 0,
+          "driftX": -0.6,
+          "driftY": 0
+        },
+        {
+          "frame": 11,
+          "groundY": 496,
+          "contactX": 177.7,
+          "contactSpan": 19,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 0.6,
+          "driftY": 0
+        },
+        {
+          "frame": 12,
+          "groundY": 499,
+          "contactX": 180.1,
+          "contactSpan": 22,
+          "appliedDx": -3,
+          "appliedDy": -3,
+          "driftX": 3,
+          "driftY": 3
+        },
+        {
+          "frame": 13,
+          "groundY": 500,
+          "contactX": 194.3,
+          "contactSpan": 21,
+          "appliedDx": -17,
+          "appliedDy": -4,
+          "driftX": 17.2,
+          "driftY": 4
+        },
+        {
+          "frame": 14,
+          "groundY": 500,
+          "contactX": 197.7,
+          "contactSpan": 22,
+          "appliedDx": -21,
+          "appliedDy": -4,
+          "driftX": 20.6,
+          "driftY": 4
+        },
+        {
+          "frame": 15,
+          "groundY": 500,
+          "contactX": 205.7,
+          "contactSpan": 23,
+          "appliedDx": -26,
+          "appliedDy": -4,
+          "driftX": 28.6,
+          "driftY": 4
+        }
+      ]
+    }
+  }
+}

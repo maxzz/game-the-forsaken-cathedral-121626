@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "boss_deep_death_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_deep_death_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 363,
+    "image": "death_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 239,
+      "y": 491
+    },
+    "alignMode": "ground",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 161,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 491,
+          "contactX": 311.5,
+          "contactSpan": 209,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 72.6,
+          "driftY": 0
+        },
+        {
+          "frame": 1,
+          "groundY": 491,
+          "contactX": 364.7,
+          "contactSpan": 62,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 125.8,
+          "driftY": 0
+        },
+        {
+          "frame": 2,
+          "groundY": 491,
+          "contactX": 383.5,
+          "contactSpan": 59,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 144.6,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 490,
+          "contactX": 399.6,
+          "contactSpan": 283,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": 160.7,
+          "driftY": -1
+        },
+        {
+          "frame": 4,
+          "groundY": 491,
+          "contactX": 149.5,
+          "contactSpan": 6,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -89.4,
+          "driftY": 0
+        },
+        {
+          "frame": 5,
+          "groundY": 485,
+          "contactX": 398.4,
+          "contactSpan": 261,
+          "appliedDx": 0,
+          "appliedDy": 6,
+          "driftX": 159.5,
+          "driftY": -6
+        },
+        {
+          "frame": 6,
+          "groundY": 483,
+          "contactX": 349.1,
+          "contactSpan": 278,
+          "appliedDx": 0,
+          "appliedDy": 8,
+          "driftX": 110.2,
+          "driftY": -8
+        },
+        {
+          "frame": 7,
+          "groundY": 494,
+          "contactX": 273.3,
+          "contactSpan": 12,
+          "appliedDx": 0,
+          "appliedDy": -3,
+          "driftX": 34.4,
+          "driftY": 3
+        },
+        {
+          "frame": 8,
+          "groundY": 500,
+          "contactX": 147.7,
+          "contactSpan": 2,
+          "appliedDx": 0,
+          "appliedDy": -9,
+          "driftX": -91.2,
+          "driftY": 9
+        },
+        {
+          "frame": 9,
+          "groundY": 502,
+          "contactX": 246.9,
+          "contactSpan": 13,
+          "appliedDx": 0,
+          "appliedDy": -11,
+          "driftX": 8,
+          "driftY": 11
+        },
+        {
+          "frame": 10,
+          "groundY": 499,
+          "contactX": 221.1,
+          "contactSpan": 12,
+          "appliedDx": 0,
+          "appliedDy": -8,
+          "driftX": -17.8,
+          "driftY": 8
+        },
+        {
+          "frame": 11,
+          "groundY": 492,
+          "contactX": 230.9,
+          "contactSpan": 12,
+          "appliedDx": 0,
+          "appliedDy": -1,
+          "driftX": -8,
+          "driftY": 1
+        },
+        {
+          "frame": 12,
+          "groundY": 491,
+          "contactX": 220.1,
+          "contactSpan": 61,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -18.8,
+          "driftY": 0
+        },
+        {
+          "frame": 13,
+          "groundY": 491,
+          "contactX": 221.8,
+          "contactSpan": 60,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -17.1,
+          "driftY": 0
+        },
+        {
+          "frame": 14,
+          "groundY": 490,
+          "contactX": 182.6,
+          "contactSpan": 21,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": -56.3,
+          "driftY": -1
+        },
+        {
+          "frame": 15,
+          "groundY": 490,
+          "contactX": 186.7,
+          "contactSpan": 25,
+          "appliedDx": 0,
+          "appliedDy": 1,
+          "driftX": -52.2,
+          "driftY": -1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "frames": {
+    "boss_lake_hurt_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_01.png": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_02.png": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_03.png": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_04.png": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_05.png": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_06.png": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_07.png": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_08.png": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_09.png": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_10.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_11.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_12.png": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_13.png": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_14.png": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "boss_lake_hurt_15.png": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "meta": {
+    "figureHeight": 447,
+    "image": "hurt_atlas.webp",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1",
+    "frameRate": 12,
+    "grid": {
+      "cols": 4,
+      "rows": 4,
+      "cellW": 512,
+      "cellH": 512
+    },
+    "feetAnchor": {
+      "x": 323,
+      "y": 490
+    },
+    "alignMode": "feet",
+    "qa": {
+      "pass": true,
+      "maxFeetDriftPx": 10,
+      "driftLimitPx": 18,
+      "framesReport": [
+        {
+          "frame": 0,
+          "groundY": 491,
+          "contactX": 322.1,
+          "contactSpan": 42,
+          "appliedDx": 1,
+          "appliedDy": -1,
+          "driftX": -1.1,
+          "driftY": 1
+        },
+        {
+          "frame": 1,
+          "groundY": 491,
+          "contactX": 318.9,
+          "contactSpan": 42,
+          "appliedDx": 4,
+          "appliedDy": -1,
+          "driftX": -4.3,
+          "driftY": 1
+        },
+        {
+          "frame": 2,
+          "groundY": 490,
+          "contactX": 321.2,
+          "contactSpan": 47,
+          "appliedDx": 2,
+          "appliedDy": 0,
+          "driftX": -2,
+          "driftY": 0
+        },
+        {
+          "frame": 3,
+          "groundY": 490,
+          "contactX": 323.8,
+          "contactSpan": 48,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 0.6,
+          "driftY": 0
+        },
+        {
+          "frame": 4,
+          "groundY": 490,
+          "contactX": 323.9,
+          "contactSpan": 46,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 0.7,
+          "driftY": 0
+        },
+        {
+          "frame": 5,
+          "groundY": 490,
+          "contactX": 323.7,
+          "contactSpan": 46,
+          "appliedDx": -1,
+          "appliedDy": 0,
+          "driftX": 0.5,
+          "driftY": 0
+        },
+        {
+          "frame": 6,
+          "groundY": 490,
+          "contactX": 325,
+          "contactSpan": 44,
+          "appliedDx": -2,
+          "appliedDy": 0,
+          "driftX": 1.8,
+          "driftY": 0
+        },
+        {
+          "frame": 7,
+          "groundY": 490,
+          "contactX": 322.9,
+          "contactSpan": 46,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": -0.3,
+          "driftY": 0
+        },
+        {
+          "frame": 8,
+          "groundY": 490,
+          "contactX": 325.7,
+          "contactSpan": 45,
+          "appliedDx": -2,
+          "appliedDy": 0,
+          "driftX": 2.5,
+          "driftY": 0
+        },
+        {
+          "frame": 9,
+          "groundY": 490,
+          "contactX": 325,
+          "contactSpan": 78,
+          "appliedDx": -2,
+          "appliedDy": 0,
+          "driftX": 1.8,
+          "driftY": 0
+        },
+        {
+          "frame": 10,
+          "groundY": 490,
+          "contactX": 325.1,
+          "contactSpan": 71,
+          "appliedDx": -2,
+          "appliedDy": 0,
+          "driftX": 1.9,
+          "driftY": 0
+        },
+        {
+          "frame": 11,
+          "groundY": 490,
+          "contactX": 323.5,
+          "contactSpan": 45,
+          "appliedDx": 0,
+          "appliedDy": 0,
+          "driftX": 0.3,
+          "driftY": 0
+        },
+        {
+          "frame": 12,
+          "groundY": 491,
+          "contactX": 321.9,
+          "contactSpan": 44,
+          "appliedDx": 1,
+          "appliedDy": -1,
+          "driftX": -1.3,
+          "driftY": 1
+        },
+        {
+          "frame": 13,
+          "groundY": 491,
+          "contactX": 321.2,
+          "contactSpan": 45,
+          "appliedDx": 2,
+          "appliedDy": -1,
+          "driftX": -2,
+          "driftY": 1
+        },
+        {
+          "frame": 14,
+          "groundY": 491,
+          "contactX": 321.2,
+          "contactSpan": 45,
+          "appliedDx": 2,
+          "appliedDy": -1,
+          "driftX": -2,
+          "driftY": 1
+        },
+        {
+          "frame": 15,
+          "groundY": 491,
+          "contactX": 313,
+          "contactSpan": 62,
+          "appliedDx": 10,
+          "appliedDy": -1,
+          "driftX": -10.2,
+          "driftY": 1
+        }
+      ]
+    }
+  }
+}
