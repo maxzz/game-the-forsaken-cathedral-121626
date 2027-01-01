@@ -22,6 +22,7 @@
         "dev": "vite --port 3000",
         "tsc": "tsc --noEmit --watch",
         "build": "tsc --noEmit && vite build",
+        "to-npm": "pnpm build && gh-pages -d dist",
         "typecheck": "tsc --noEmit",
         "test": "vitest run",
         "slice": "node tools/slicer/slice.mjs"
