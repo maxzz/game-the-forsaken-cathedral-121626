@@ -1,5 +1,6 @@
 // Audio director: ambient loops per scene, one-shot SFX pool, mute memory.
 // Browsers require a first gesture before playback; unlock() is wired to it.
+import { assetUrl } from "./asset-url";
 
 export type SfxName =
     | 'sword' | 'duelist' | 'spell' | 'holy' | 'heal' | 'guard' | 'block'
@@ -62,7 +63,7 @@ export class AudioDirector {
             return;
         }
         this.ambientName = src;
-        const el = new Audio(src);
+        const el = new Audio(assetUrl(src));
         el.loop = true;
         el.volume = 0.55;
         el.muted = this.muted;
@@ -86,7 +87,7 @@ export class AudioDirector {
         }
         let el = arr.find((a) => a.ended || a.paused);
         if (!el) {
-            el = new Audio(`/assets/audio/sfx_${name}.mp3`);
+            el = new Audio(assetUrl(`/assets/audio/sfx_${name}.mp3`));
             arr.push(el);
         }
         el.volume = Math.max(0, Math.min(1, volume));
@@ -99,7 +100,7 @@ export class AudioDirector {
         if (this.muted || !this.unlocked) {
             return;
         }
-        const el = new Audio(src);
+        const el = new Audio(assetUrl(src));
         el.volume = volume;
         void el.play().catch(() => undefined);
     }

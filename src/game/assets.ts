@@ -3,6 +3,7 @@
 import { Assets, Spritesheet, Texture } from "pixi.js";
 import { bossActionDefs, heroActionDefs } from "../entities/8-actions-definitions";
 import { CARD_BACK_IMAGE, CARD_FRAME_IMAGE, combatCardDefs } from "../entities/8-cards-definitions";
+import { assetUrl } from "./asset-url";
 
 export const CHARACTERS = ['knight', 'battle_mage', 'duelist', 'cleric', 'boss_cave', 'boss_deep', 'boss_lake'] as const;
 export const HERO_ANIMS = ['idle', 'attack', 'walk', 'death'] as const;
@@ -96,7 +97,7 @@ export async function loadGameAssets(onProgress?: (p: number) => void): Promise<
         }
     }
 
-    const all = [...singles, ...sheetDefs];
+    const all = [...singles, ...sheetDefs].map((def) => ({ alias: def.alias, src: assetUrl(def.src) }));
     await Assets.init({
         manifest: { bundles: [{ name: 'game', assets: all }] },
     });
@@ -117,7 +118,7 @@ export async function loadGameAssets(onProgress?: (p: number) => void): Promise<
     await Promise.all(optionalArt.map(
         async (def) => {
             try {
-                const res = await Assets.load(def.src);
+                const res = await Assets.load(assetUrl(def.src));
                 if (res instanceof Texture) out.singles.set(def.alias, res);
             } catch {
                 // Action and card art is optional until the generated files are in place.
